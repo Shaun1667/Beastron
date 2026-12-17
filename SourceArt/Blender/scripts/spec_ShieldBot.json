@@ -1,0 +1,17 @@
+{
+ "unit": "ShieldBot",
+ "height": 2.6,
+ "parts": [
+  {"file": "BST_RB_ShieldBot_10_Foot.glb", "name": "Foot", "scale": 0.55, "rot": [0,0,0], "loc": [-0.34,-0.06,0.24], "mirror": true, "group": "Legs"},
+  {"file": "BST_RB_ShieldBot_09_Shin.glb", "name": "Shin", "scale": [0.95,0.95,0.7], "rot": [0,0,0], "loc": [-0.33,0,0.74], "mirror": true, "group": "Legs"},
+  {"file": "BST_RB_ShieldBot_08_Thigh.glb", "name": "Thigh", "scale": [0.85,0.95,0.58], "rot": [0,0,0], "loc": [-0.29,0,1.27], "mirror": true, "group": "Legs"},
+  {"file": "BST_RB_ShieldBot_03_Pelvis.glb", "name": "Pelvis", "scale": 0.78, "rot": [0,0,0], "loc": [0,0,1.6], "group": "Torso"},
+  {"file": "BST_RB_ShieldBot_02_Torso.glb", "name": "Torso", "scale": 1.12, "rot": [0,0,0], "loc": [0,0,2.2], "group": "Torso"},
+  {"file": "BST_RB_ShieldBot_01_Head.glb", "name": "Head", "scale": 0.5, "rot": [0,0,0], "loc": [0,0.04,2.82], "group": "Torso"},
+  {"file": "BST_RB_ShieldBot_04_Pauldron.glb", "name": "Pauldron", "scale": 0.62, "rot": [0,0,0], "loc": [-0.65,0,2.42], "mirror": true, "group": "Arms"},
+  {"file": "BST_RB_ShieldBot_05_UpperArm.glb", "name": "UpperArm", "scale": 0.55, "rot": [0,0,0], "loc": [-0.66,0,2.2], "mirror": true, "group": "Arms"},
+  {"file": "BST_RB_ShieldBot_06_Forearm.glb", "name": "Forearm", "scale": 0.54, "rot": [-90,0,0], "loc": [-0.66,-0.22,1.95], "mirror": true, "group": "Arms"},
+  {"file": "BST_RB_ShieldBot_07_Hand.glb", "name": "Hand", "scale": 0.34, "rot": [0,0,0], "loc": [-0.64,-0.5,1.92], "mirror": true, "group": "Arms"},
+  {"file": "BST_RB_ShieldBot_11_Shield.glb", "name": "Shield", "scale": [2.5,0.75,2.0], "rot": [0,0,0], "loc": [0,-0.73,1.05], "group": "Weapon"}
+ ]
+}

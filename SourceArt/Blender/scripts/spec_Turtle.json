@@ -1,0 +1,13 @@
+{
+ "unit": "Turtle",
+ "height": 2.2,
+ "parts": [
+  {"file": "BST_BS_Turtle_01_Body.glb", "name": "Body", "scale": 2.6, "rot": [0,0,0], "loc": [0,0,1.09], "group": "Body"},
+  {"file": "BST_BS_Turtle_02_Helmet.glb", "name": "Helmet", "scale": 0.48, "rot": [0,0,0], "loc": [0,-0.3,2.03], "group": "Gear"},
+  {"file": "BST_BS_Turtle_03_Harness.glb", "name": "Harness", "scale": 1.15, "rot": [0,-35,0], "loc": [0,0.1,1.4], "group": "Gear"},
+  {"file": "BST_BS_Turtle_04_Belt.glb", "name": "Belt", "scale": [0.92,0.78,0.85], "rot": [0,0,0], "loc": [0,0.09,0.91], "group": "Gear"},
+  {"file": "BST_BS_Turtle_05_Tabard.glb", "name": "Tabard", "scale": 0.7, "rot": [0,0,0], "loc": [0,-0.31,0.58], "group": "Gear"},
+  {"file": "BST_BS_Turtle_07_Mace.glb", "name": "Mace", "scale": 0.95, "rot": [0,0,0], "loc": [-1.25,-0.05,1.92], "group": "Weapon"},
+  {"file": "BST_BS_Turtle_06_Shield.glb", "name": "Shield", "scale": 0.86, "rot": [0,0,0], "loc": [1.18,-0.2,1.68], "group": "Weapon"}
+ ]
+}
