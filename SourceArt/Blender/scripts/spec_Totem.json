@@ -1,0 +1,141 @@
+{
+ "unit": "Totem",
+ "height": 3.6,
+ "parts": [
+  {
+   "file": "BST_BS_Totem_01_StoneBase.glb",
+   "name": "StoneBase",
+   "scale": 1.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.3
+   ],
+   "mirror": false,
+   "group": "Base"
+  },
+  {
+   "file": "BST_BS_Totem_02_Bear.glb",
+   "name": "Bear",
+   "scale": 0.93,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.01
+   ],
+   "mirror": false,
+   "group": "Pole"
+  },
+  {
+   "file": "BST_BS_Totem_03_Wolf.glb",
+   "name": "Wolf",
+   "scale": 1.02,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.96
+   ],
+   "mirror": false,
+   "group": "Pole"
+  },
+  {
+   "file": "BST_BS_Totem_04_Ram.glb",
+   "name": "Ram",
+   "scale": 1.14,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    3.02
+   ],
+   "mirror": false,
+   "group": "Pole"
+  },
+  {
+   "file": "BST_BS_Totem_06_Band.glb",
+   "name": "Band",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.47
+   ],
+   "mirror": false,
+   "group": "Deco",
+   "copies": [
+    {
+     "loc": [
+      0,
+      0,
+      2.46
+     ]
+    },
+    {
+     "loc": [
+      0,
+      0,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "file": "BST_BS_Totem_05_Horn.glb",
+   "name": "Horn",
+   "scale": 0.9,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.66,
+    0.05,
+    2.81
+   ],
+   "mirror": true,
+   "group": "Deco"
+  },
+  {
+   "file": "BST_BS_Totem_07_Charm.glb",
+   "name": "Charm",
+   "scale": 0.7,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.5,
+    0.05,
+    2.37
+   ],
+   "mirror": true,
+   "group": "Deco"
+  }
+ ]
+}

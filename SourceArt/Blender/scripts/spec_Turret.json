@@ -1,0 +1,158 @@
+{
+ "unit": "Turret",
+ "height": 2.45,
+ "parts": [
+  {
+   "file": "BST_RB_Turret_01_Base.glb",
+   "name": "Base",
+   "scale": [
+    2.0,
+    2.0,
+    2.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.65
+   ],
+   "mirror": false,
+   "group": "Base"
+  },
+  {
+   "file": "BST_RB_Turret_02_Leg.glb",
+   "name": "Leg",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    1.29,
+    0.4
+   ],
+   "mirror": false,
+   "group": "Base",
+   "copies": [
+    {
+     "rot": [
+      0,
+      0,
+      180
+     ],
+     "loc": [
+      0,
+      -1.29,
+      0.4
+     ]
+    },
+    {
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "loc": [
+      -1.29,
+      0,
+      0.4
+     ]
+    },
+    {
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "loc": [
+      1.29,
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "file": "BST_RB_Turret_03_Pedestal.glb",
+   "name": "Pedestal",
+   "scale": [
+    1.15,
+    1.15,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.41
+   ],
+   "mirror": false,
+   "group": "Base"
+  },
+  {
+   "file": "BST_RB_Turret_04_Head.glb",
+   "name": "Head",
+   "scale": 1.35,
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "loc": [
+    0,
+    0,
+    2.22
+   ],
+   "mirror": false,
+   "group": "Gun"
+  },
+  {
+   "file": "BST_RB_Turret_05_Barrel.glb",
+   "name": "Barrel",
+   "scale": [
+    1.6,
+    1.1,
+    1.1
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -0.16,
+    -1.4,
+    2.38
+   ],
+   "mirror": true,
+   "group": "Gun"
+  },
+  {
+   "file": "BST_RB_Turret_06_VentPack.glb",
+   "name": "VentPack",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    0,
+    0.83,
+    2.25
+   ],
+   "mirror": false,
+   "group": "Gun"
+  }
+ ]
+}

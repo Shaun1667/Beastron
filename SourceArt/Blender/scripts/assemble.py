@@ -6,6 +6,7 @@ spec = {"unit": "HeavyBot", "height": 2.4,
                    "rot": [0,0,0], "loc": [0,0,2.1], "mirror": false, "group": "Body"}]}
 - every Varco GLB is normalized to a 1m box at the origin, so 'scale' = size of its longest side in m
 - coordinates: +Z up, front faces -Y, character's RIGHT side is -X (viewer's left in front view)
+- copies: optional list of {"loc", "rot"?, "scale"?} for extra linked duplicates
 - mirror: also place a copy reflected across the YZ plane (character's other side), sharing mesh data
 """
 import bpy, sys, os, json, math
@@ -57,7 +58,16 @@ for p in spec["parts"]:
         for c in o.users_collection:
             c.objects.unlink(o)
         col.objects.link(o)
-        o.matrix_world = M @ o.matrix_world
+        base = o.matrix_world.copy()
+        o.matrix_world = M @ base
+        # copies: extra linked duplicates of this part, each with its own loc/rot (and optional scale)
+        for k, cp in enumerate(p.get("copies", [])):
+            cs = cp.get("scale", s)
+            CS = Matrix.Diagonal(Vector(list(cs) + [1])) if isinstance(cs, list) else Matrix.Scale(cs, 4)
+            CR = Euler([math.radians(a) for a in cp.get("rot", p.get("rot", [0, 0, 0]))], 'XYZ').to_matrix().to_4x4()
+            c = o.copy(); col.objects.link(c)
+            c.matrix_world = Matrix.Translation(Vector(cp["loc"])) @ CR @ CS @ base
+            c.name = f"{unit}_{p['name']}.{k + 2:02d}"
         o.name = f"{unit}_{p['name']}" + (f".{side}" if side else "") + (f"_{i}" if len(meshes) > 1 else "")
         if p.get("mirror"):
             m = o.copy()  # linked duplicate (shares mesh + textures)
