@@ -1,0 +1,133 @@
+{
+ "unit": "Hyena",
+ "height": 2.1,
+ "parts": [
+  {
+   "file": "BST_BS_Hyena_01_Body.glb",
+   "name": "Body",
+   "scale": 2.1,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.05
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_Hyena_02_ShoulderWrap.glb",
+   "name": "ShoulderWrap",
+   "scale": 0.48,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.09,
+    1.7
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Hyena_03_Sash.glb",
+   "name": "Sash",
+   "scale": [
+    0.53,
+    0.47,
+    0.38
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.0,
+    -0.053,
+    1.113
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Hyena_04_Loincloth.glb",
+   "name": "Loincloth",
+   "scale": 0.52,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.0,
+    -0.298,
+    0.861
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Hyena_07_Pouch.glb",
+   "name": "Pouch",
+   "scale": 0.15,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.242,
+    -0.063,
+    1.05
+   ],
+   "mirror": true,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Hyena_05_ArmWrap.glb",
+   "name": "ArmWrap",
+   "scale": [
+    0.34,
+    0.34,
+    0.24
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "loc": [
+    -0.693,
+    -0.137,
+    1.628
+   ],
+   "mirror": true,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Hyena_06_Dagger.glb",
+   "name": "Dagger",
+   "scale": 0.55,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.945,
+    -0.252,
+    1.768
+   ],
+   "mirror": false,
+   "group": "Weapon"
+  }
+ ]
+}
