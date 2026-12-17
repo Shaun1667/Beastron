@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,sys.argv[1])
+from PIL import Image, ImageDraw, ImageFont
+U=[('HeavyBot',2.4,'헤비봇'),('Walker',2.5,'워커'),('Titan',3.9,'타이탄'),('Drone',0.9,'드론'),('DrillBot',1.7,'드릴봇'),('RepairBot',1.9,'수리봇'),('SniperBot',2.7,'저격봇'),('FlameBot',2.7,'화염봇'),
+   ('Bear',2.4,'곰'),('Boar',2.3,'멧돼지'),('Wolf',2.1,'늑대'),('Rabbit',1.6,'토끼'),('Fox',1.7,'여우'),('Eagle',3.0,'독수리'),('Rhino',2.4,'코뿔소'),('Dragon',4.0,'드래곤')]
+PX=100; G=30; font=ImageFont.truetype('C:/Windows/Fonts/malgunbd.ttf',22)
+rows=[]
+for view in ('front','34'):
+    ims=[]
+    for n,h,k in U:
+        im=Image.open(f'asm/{n}_final_{view}.png').convert('RGBA'); bb=im.getbbox(); im=im.crop(bb)
+        s=h*PX/im.height; ims.append((im.resize((max(1,int(im.width*s)),int(h*PX))),f'{k} {h}m'))
+    rows.append(ims)
+W=max(sum(i.width for i,_ in r)+G*(len(r)+1) for r in rows); RH=int(4.0*PX)+50
+out=Image.new('RGB',(W,RH*2+20),'black'); d=ImageDraw.Draw(out)
+for ri,r in enumerate(rows):
+    x=G; base=ri*RH+10+int(4.0*PX)
+    for im,lab in r:
+        out.paste(im,(x,base-im.height),im)
+        tw=d.textlength(lab,font=font); d.text((x+(im.width-tw)/2,base+8),lab,fill='white',font=font)
+        x+=im.width+G
+out.save(sys.argv[2]); print(out.size)

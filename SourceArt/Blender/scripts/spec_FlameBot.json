@@ -1,0 +1,235 @@
+{
+ "unit": "FlameBot",
+ "height": 2.5,
+ "parts": [
+  {
+   "file": "BST_RB_FlameBot_11_Foot.glb",
+   "name": "Foot",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.27,
+    -0.08,
+    0.128
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_FlameBot_10_Shin.glb",
+   "name": "Shin",
+   "scale": 0.65,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.27,
+    0,
+    0.56
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_FlameBot_09_Thigh.glb",
+   "name": "Thigh",
+   "scale": [
+    1.0,
+    0.7,
+    0.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.004,
+    0,
+    1.08
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_FlameBot_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.36
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_FlameBot_02_Torso.glb",
+   "name": "Torso",
+   "scale": 0.9,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.95
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_FlameBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.36,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.05,
+    2.42
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_FlameBot_04_Pauldron.glb",
+   "name": "Pauldron",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.5,
+    0,
+    2.3
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_FlameBot_05_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.63,
+    0,
+    2.17
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_FlameBot_06_FlameCannon.glb",
+   "name": "FlameCannon",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -1.08,
+    0,
+    2.17
+   ],
+   "mirror": false,
+   "group": "Weapon"
+  },
+  {
+   "file": "BST_RB_FlameBot_07_Forearm.glb",
+   "name": "Forearm",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    1.05,
+    0,
+    2.17
+   ],
+   "mirror": false,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_FlameBot_08_Hand.glb",
+   "name": "Hand",
+   "scale": 0.3,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    1.39,
+    0,
+    2.17
+   ],
+   "mirror": false,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_FlameBot_12_FuelTanks.glb",
+   "name": "FuelTanks",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.52,
+    2.25
+   ],
+   "mirror": false,
+   "group": "Back"
+  },
+  {
+   "file": "BST_RB_FlameBot_13_Hose.glb",
+   "name": "Hose",
+   "scale": [
+    1.0,
+    0.75,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "loc": [
+    -0.565,
+    0.25,
+    2.52
+   ],
+   "mirror": false,
+   "group": "Back"
+  }
+ ]
+}
