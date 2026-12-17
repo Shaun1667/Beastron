@@ -1,0 +1,221 @@
+{
+ "unit": "HeavyBot",
+ "height": 2.4,
+ "parts": [
+  {
+   "file": "BST_RB_HeavyBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.34,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.06,
+    2.1
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HeavyBot_02_Chest.glb",
+   "name": "Chest",
+   "scale": 0.86,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.78
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HeavyBot_03_Reactor.glb",
+   "name": "Reactor",
+   "scale": 0.8,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.3,
+    1.98
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HeavyBot_04_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.4
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HeavyBot_05_HipPlate.glb",
+   "name": "HipPlate",
+   "scale": 0.26,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.24,
+    1.36
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HeavyBot_06_Shoulder.glb",
+   "name": "Shoulder",
+   "scale": 0.52,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.52,
+    0,
+    2.02
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_HeavyBot_07_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": 0.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.58,
+    0,
+    1.84
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_HeavyBot_08_Forearm.glb",
+   "name": "Forearm",
+   "scale": 0.36,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.84,
+    0,
+    1.82
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_HeavyBot_09_Hand.glb",
+   "name": "Hand",
+   "scale": 0.25,
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "loc": [
+    -1.08,
+    0,
+    1.8
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_HeavyBot_10_Thigh.glb",
+   "name": "Thigh",
+   "scale": 0.56,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.25,
+    0,
+    1.12
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_HeavyBot_11_Shin.glb",
+   "name": "Shin",
+   "scale": 0.68,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.32,
+    0,
+    0.66
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_HeavyBot_12_Foot.glb",
+   "name": "Foot",
+   "scale": 0.56,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.32,
+    -0.05,
+    0.2
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_HeavyBot_13_Shield.glb",
+   "name": "Shield",
+   "scale": 0.98,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    1.06,
+    -0.05,
+    1.74
+   ],
+   "group": "Weapon"
+  }
+ ]
+}

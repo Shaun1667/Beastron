@@ -1,0 +1,242 @@
+{
+ "unit": "Titan",
+ "height": 3.9,
+ "parts": [
+  {
+   "file": "BST_RB_Titan_01_Head.glb",
+   "name": "Head",
+   "scale": 0.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.12,
+    3.08
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_Titan_02_Chest.glb",
+   "name": "Chest",
+   "scale": 1.44,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.74
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_Titan_03_Reactor.glb",
+   "name": "Reactor",
+   "scale": 0.57,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    0,
+    -0.48,
+    2.68
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_Titan_04_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 1.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.02
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_Titan_05_Shoulder.glb",
+   "name": "Shoulder",
+   "scale": 1.06,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.8,
+    0,
+    3.06
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Titan_06_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": [
+    0.85,
+    0.5,
+    0.85
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -0.92,
+    0,
+    2.8
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Titan_07_Forearm.glb",
+   "name": "Forearm",
+   "scale": [
+    1.2,
+    0.5,
+    1.0
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -1.35,
+    0,
+    2.78
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Titan_08_Fist.glb",
+   "name": "Fist",
+   "scale": [
+    0.9,
+    0.55,
+    0.9
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -1.75,
+    0,
+    2.7
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Titan_09_Thigh.glb",
+   "name": "Thigh",
+   "scale": [
+    1.6,
+    1.3,
+    1.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.44,
+    0,
+    1.62
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Titan_10_Shin.glb",
+   "name": "Shin",
+   "scale": [
+    1.75,
+    1.35,
+    1.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.47,
+    0,
+    0.86
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Titan_11_Foot.glb",
+   "name": "Foot",
+   "scale": 1.2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.5,
+    -0.15,
+    0.26
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Titan_12_Cannon.glb",
+   "name": "Cannon",
+   "scale": 0.9,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.73,
+    0.05,
+    3.55
+   ],
+   "group": "Weapon"
+  },
+  {
+   "file": "BST_RB_Titan_13_Exhaust.glb",
+   "name": "Exhaust",
+   "scale": 0.8,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.31,
+    0.35,
+    3.2
+   ],
+   "group": "Torso",
+   "mirror": true
+  }
+ ]
+}

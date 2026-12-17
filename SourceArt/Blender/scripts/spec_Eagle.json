@@ -1,0 +1,227 @@
+{
+ "unit": "Eagle",
+ "height": 2.2,
+ "parts": [
+  {
+   "file": "BST_BS_Eagle_01_Body.glb",
+   "name": "Body",
+   "scale": 2.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.08
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_Eagle_02_Wing.glb",
+   "name": "Wing",
+   "scale": 2.0,
+   "rot": [
+    -25,
+    0,
+    -90
+   ],
+   "loc": [
+    -1.08,
+    0.3,
+    2.26
+   ],
+   "mirror": true,
+   "group": "Wings"
+  },
+  {
+   "file": "BST_BS_Eagle_03_Crest.glb",
+   "name": "Crest",
+   "scale": 0.27,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.05,
+    2.17
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_13_Necklace.glb",
+   "name": "Necklace",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.17,
+    1.78
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_04_Harness.glb",
+   "name": "Harness",
+   "scale": 0.55,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.07,
+    1.6
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_05_Pauldron.glb",
+   "name": "Pauldron",
+   "scale": 0.3,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    0.36,
+    0.03,
+    1.82
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_06_Belt.glb",
+   "name": "Belt",
+   "scale": 0.46,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.07,
+    1.32
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_07_Kilt.glb",
+   "name": "Kilt",
+   "scale": 0.7,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.05,
+    0.97
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_08_Bracer.glb",
+   "name": "Bracer",
+   "scale": 0.32,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.95,
+    0.05,
+    1.756
+   ],
+   "mirror": true,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_09_ShinGuard.glb",
+   "name": "ShinGuard",
+   "scale": 0.58,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.235,
+    0.1,
+    0.52
+   ],
+   "mirror": true,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Eagle_10_SpearShaft.glb",
+   "name": "SpearShaft",
+   "scale": 2.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.22,
+    -0.02,
+    1.4
+   ],
+   "mirror": false,
+   "group": "Weapon"
+  },
+  {
+   "file": "BST_BS_Eagle_11_SpearHead.glb",
+   "name": "SpearHead",
+   "scale": 0.45,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.22,
+    -0.02,
+    2.8
+   ],
+   "mirror": false,
+   "group": "Weapon"
+  },
+  {
+   "file": "BST_BS_Eagle_12_Shield.glb",
+   "name": "Shield",
+   "scale": 0.65,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    1.0,
+    -0.15,
+    1.7
+   ],
+   "mirror": false,
+   "group": "Weapon"
+  }
+ ]
+}

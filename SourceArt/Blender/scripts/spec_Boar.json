@@ -1,0 +1,185 @@
+{
+ "unit": "Boar",
+ "height": 2.3,
+ "parts": [
+  {
+   "file": "BST_BS_Boar_01_Body.glb",
+   "name": "Body",
+   "scale": 2.34,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.15
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_Boar_02_Helmet.glb",
+   "name": "Helmet",
+   "scale": 0.48,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.22,
+    2.02
+   ],
+   "group": "Armor"
+  },
+  {
+   "file": "BST_BS_Boar_03_ChestArmor.glb",
+   "name": "ChestArmor",
+   "scale": 0.72,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.05,
+    1.55
+   ],
+   "group": "Armor"
+  },
+  {
+   "file": "BST_BS_Boar_04_RamShield.glb",
+   "name": "RamShield",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.55,
+    -0.02,
+    1.66
+   ],
+   "group": "Armor"
+  },
+  {
+   "file": "BST_BS_Boar_05_Gauntlet.glb",
+   "name": "Gauntlet",
+   "scale": 0.4,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -0.85,
+    0,
+    1.56
+   ],
+   "mirror": true,
+   "group": "Armor"
+  },
+  {
+   "file": "BST_BS_Boar_06_Belt.glb",
+   "name": "Belt",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.02,
+    1.04
+   ],
+   "group": "Armor"
+  },
+  {
+   "file": "BST_BS_Boar_07_Sash.glb",
+   "name": "Sash",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.02,
+    1.13
+   ],
+   "group": "Cloth"
+  },
+  {
+   "file": "BST_BS_Boar_08_KneeGuard.glb",
+   "name": "KneeGuard",
+   "scale": 0.32,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.27,
+    -0.05,
+    0.63
+   ],
+   "mirror": true,
+   "group": "Armor"
+  },
+  {
+   "file": "BST_BS_Boar_09_AnkleBand.glb",
+   "name": "AnkleBand",
+   "scale": 0.22,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "loc": [
+    -0.34,
+    0,
+    0.19
+   ],
+   "mirror": true,
+   "group": "Armor"
+  },
+  {
+   "file": "BST_BS_Boar_10_FlailHandle.glb",
+   "name": "FlailHandle",
+   "scale": 0.35,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.08,
+    -0.08,
+    1.42
+   ],
+   "group": "Weapon"
+  },
+  {
+   "file": "BST_BS_Boar_11_FlailBall.glb",
+   "name": "FlailBall",
+   "scale": 0.35,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.08,
+    -0.08,
+    0.88
+   ],
+   "group": "Weapon"
+  }
+ ]
+}

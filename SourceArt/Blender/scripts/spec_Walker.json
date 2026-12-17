@@ -1,0 +1,174 @@
+{
+ "unit": "Walker",
+ "height": 2.5,
+ "parts": [
+  {
+   "file": "BST_RB_Walker_01_Cockpit.glb",
+   "name": "Cockpit",
+   "scale": 0.78,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.98
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_Walker_04_MissilePod.glb",
+   "name": "MissilePod",
+   "scale": 0.48,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.3,
+    0.05,
+    2.3
+   ],
+   "mirror": true,
+   "group": "Weapons"
+  },
+  {
+   "file": "BST_RB_Walker_02_GunArm.glb",
+   "name": "GunArm",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "loc": [
+    -0.48,
+    0,
+    1.86
+   ],
+   "mirror": true,
+   "group": "Weapons"
+  },
+  {
+   "file": "BST_RB_Walker_03_GatlingBarrel.glb",
+   "name": "GatlingBarrel",
+   "scale": 0.55,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.48,
+    -0.5,
+    1.86
+   ],
+   "mirror": true,
+   "group": "Weapons"
+  },
+  {
+   "file": "BST_RB_Walker_05_AmmoDrum.glb",
+   "name": "AmmoDrum",
+   "scale": 0.35,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.56,
+    0.16,
+    2.1
+   ],
+   "mirror": true,
+   "group": "Weapons"
+  },
+  {
+   "file": "BST_RB_Walker_06_AmmoBelt.glb",
+   "name": "AmmoBelt",
+   "scale": 0.45,
+   "rot": [
+    0,
+    90,
+    90
+   ],
+   "loc": [
+    -0.58,
+    -0.02,
+    1.98
+   ],
+   "mirror": true,
+   "group": "Weapons"
+  },
+  {
+   "file": "BST_RB_Walker_07_Hip.glb",
+   "name": "Hip",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.02,
+    1.49
+   ],
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_Walker_08_Thigh.glb",
+   "name": "Thigh",
+   "scale": 0.66,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.3,
+    0,
+    1.2
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_Walker_09_Shin.glb",
+   "name": "Shin",
+   "scale": 0.76,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.33,
+    0,
+    0.66
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_Walker_10_Foot.glb",
+   "name": "Foot",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.33,
+    -0.08,
+    0.25
+   ],
+   "mirror": true,
+   "group": "Legs"
+  }
+ ]
+}

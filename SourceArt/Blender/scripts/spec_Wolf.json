@@ -1,0 +1,168 @@
+{
+ "unit": "Wolf",
+ "height": 2.1,
+ "parts": [
+  {
+   "file": "BST_BS_Wolf_01_Body.glb",
+   "name": "Body",
+   "scale": 2.1,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.05
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_Wolf_10_Tail.glb",
+   "name": "Tail",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.03,
+    0.22,
+    0.845
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_Wolf_02_Mantle.glb",
+   "name": "Mantle",
+   "scale": 0.88,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.04,
+    1.43
+   ],
+   "group": "Cloth"
+  },
+  {
+   "file": "BST_BS_Wolf_03_Necklace.glb",
+   "name": "Necklace",
+   "scale": 0.44,
+   "rot": [
+    -15,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.24,
+    1.58
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Wolf_04_ShoulderGuard.glb",
+   "name": "ShoulderGuard",
+   "scale": 0.32,
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "loc": [
+    0.44,
+    0,
+    1.64
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Wolf_05_WristWrap.glb",
+   "name": "WristWrap",
+   "scale": 0.25,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.78,
+    0,
+    1.585
+   ],
+   "group": "Gear",
+   "mirror": true
+  },
+  {
+   "file": "BST_BS_Wolf_06_Belt.glb",
+   "name": "Belt",
+   "scale": 0.48,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.01,
+    1.08
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Wolf_07_LoinCloth.glb",
+   "name": "LoinCloth",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.19,
+    0.77
+   ],
+   "group": "Cloth"
+  },
+  {
+   "file": "BST_BS_Wolf_08_ShinWrap.glb",
+   "name": "ShinWrap",
+   "scale": 0.34,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.14,
+    -0.02,
+    0.44
+   ],
+   "group": "Gear",
+   "mirror": true
+  },
+  {
+   "file": "BST_BS_Wolf_09_Sword.glb",
+   "name": "Sword",
+   "scale": 1.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.93,
+    -0.03,
+    1.94
+   ],
+   "group": "Weapon"
+  }
+ ]
+}

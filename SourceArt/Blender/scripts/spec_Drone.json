@@ -1,0 +1,157 @@
+{
+ "unit": "Drone",
+ "height": 0.9,
+ "parts": [
+  {
+   "file": "BST_RB_Drone_01_Hull.glb",
+   "name": "Hull",
+   "scale": 1.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.6
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_Drone_02_Eye.glb",
+   "name": "Eye",
+   "scale": 0.3,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.44,
+    0.58
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_Drone_03_Arm.glb",
+   "name": "ArmFront",
+   "scale": 0.45,
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "loc": [
+    -0.41,
+    -0.41,
+    0.62
+   ],
+   "group": "Rotors",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Drone_03_Arm.glb",
+   "name": "ArmBack",
+   "scale": 0.45,
+   "rot": [
+    0,
+    0,
+    -135
+   ],
+   "loc": [
+    -0.41,
+    0.41,
+    0.62
+   ],
+   "group": "Rotors",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Drone_04_FanRing.glb",
+   "name": "RingFront",
+   "scale": 0.75,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.79,
+    -0.79,
+    0.62
+   ],
+   "group": "Rotors",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Drone_04_FanRing.glb",
+   "name": "RingBack",
+   "scale": 0.75,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.79,
+    0.79,
+    0.62
+   ],
+   "group": "Rotors",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Drone_05_FanBlade.glb",
+   "name": "BladeFront",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.79,
+    -0.79,
+    0.62
+   ],
+   "group": "Rotors",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Drone_05_FanBlade.glb",
+   "name": "BladeBack",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.79,
+    0.79,
+    0.62
+   ],
+   "group": "Rotors",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_Drone_06_Gun.glb",
+   "name": "Gun",
+   "scale": 0.4,
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "loc": [
+    -0.14,
+    -0.25,
+    0.22
+   ],
+   "group": "Weapon",
+   "mirror": true
+  }
+ ]
+}

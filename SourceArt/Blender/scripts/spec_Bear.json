@@ -1,0 +1,18 @@
+{
+ "unit": "Bear",
+ "height": 2.4,
+ "parts": [
+  {"file": "BST_BS_Bear_21_Body.glb",       "name": "Body",       "scale": 2.64, "rot": [0,0,0],   "loc": [0, 0, 1.20],        "group": "Body"},
+  {"file": "BST_BS_Bear_22_Pauldron.glb",   "name": "Pauldron",   "scale": 0.50, "rot": [0,0,0],   "loc": [-0.46, 0, 1.95],    "mirror": true, "group": "Armor"},
+  {"file": "BST_BS_Bear_23_ChestArmor.glb", "name": "ChestArmor", "scale": 0.66, "rot": [0,0,0],   "loc": [0, -0.05, 1.71],    "group": "Armor"},
+  {"file": "BST_BS_Bear_24_Bracer.glb",     "name": "Bracer",     "scale": 0.30, "rot": [0,0,0],   "loc": [-0.96, 0, 1.75],    "mirror": true, "group": "Armor"},
+  {"file": "BST_BS_Bear_25_Belt.glb",       "name": "Belt",       "scale": 0.62, "rot": [0,0,0],   "loc": [0, -0.02, 1.37],    "group": "Armor"},
+  {"file": "BST_BS_Bear_26_ShinGuard.glb",  "name": "ShinGuard",  "scale": 0.55, "rot": [0,0,0],   "loc": [-0.31, 0, 0.45],    "mirror": true, "group": "Armor"},
+  {"file": "BST_BS_Bear_27_Cloak.glb",      "name": "Cloak",      "scale": 1.50, "rot": [0,0,0],   "loc": [0, 0.25, 1.19],     "group": "Cloth"},
+  {"file": "BST_BS_Bear_28_FrontFlap.glb",  "name": "FrontFlap",  "scale": 1.08, "rot": [0,0,0],   "loc": [0, -0.28, 0.84],    "group": "Cloth"},
+  {"file": "BST_BS_Bear_29_SideFlap.glb",   "name": "SideFlap",   "scale": 0.60, "rot": [0,0,-20], "loc": [-0.39, -0.18, 1.04],"mirror": true, "group": "Cloth"},
+  {"file": "BST_BS_Bear_30_BackFlap.glb",   "name": "BackFlap",   "scale": 1.00, "rot": [0,0,0],   "loc": [0, 0.30, 0.87],     "group": "Cloth"},
+  {"file": "BST_BS_Bear_31_Necklace.glb",   "name": "Necklace",   "scale": 0.45, "rot": [-60,0,0], "loc": [0, -0.12, 1.95],    "group": "Armor"},
+  {"file": "BST_BS_Bear_32_Hammer.glb",     "name": "Hammer",     "scale": 1.25, "rot": [0,0,0],   "loc": [-1.15, -0.05, 1.78],"group": "Weapon"}
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "unit": "Dragon",
+ "height": 4.0,
+ "parts": [
+  {
+   "file": "BST_BS_Dragon_01_Body.glb",
+   "name": "Body",
+   "scale": 4.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.84
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_Dragon_02_Wing.glb",
+   "name": "Wing",
+   "scale": 3.0,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -1.7,
+    -0.25,
+    2.67
+   ],
+   "mirror": true,
+   "group": "Wings"
+  },
+  {
+   "file": "BST_BS_Dragon_03_Harness.glb",
+   "name": "Harness",
+   "scale": 1.3,
+   "rot": [
+    20,
+    0,
+    0
+   ],
+   "loc": [
+    -0.08,
+    -0.42,
+    2.24
+   ],
+   "mirror": false,
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Dragon_04_Banner.glb",
+   "name": "Banner",
+   "scale": 1.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.08,
+    -1.12,
+    1.25
+   ],
+   "mirror": false,
+   "group": "Gear"
+  }
+ ]
+}

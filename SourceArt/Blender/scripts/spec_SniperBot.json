@@ -1,0 +1,227 @@
+{
+ "unit": "SniperBot",
+ "height": 2.7,
+ "parts": [
+  {
+   "file": "BST_RB_SniperBot_10_Foot.glb",
+   "name": "Foot",
+   "scale": 0.36,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.17,
+    -0.065,
+    0.14
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SniperBot_09_Shin.glb",
+   "name": "Shin",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.17,
+    0,
+    0.5
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SniperBot_08_Thigh.glb",
+   "name": "Thigh",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.17,
+    0,
+    1.12
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SniperBot_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.45
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_SniperBot_02_Torso.glb",
+   "name": "Torso",
+   "scale": 0.8,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.95
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_SniperBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.5
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_SniperBot_04_Pauldron.glb",
+   "name": "Pauldron",
+   "scale": 0.27,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.38,
+    0,
+    2.2
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_SniperBot_05_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": 0.45,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.525,
+    0,
+    2.15
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_SniperBot_06_Forearm.glb",
+   "name": "Forearm",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.96,
+    0,
+    2.15
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_SniperBot_07_Hand.glb",
+   "name": "Hand",
+   "scale": 0.26,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -1.28,
+    0,
+    2.15
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_SniperBot_11_Stabilizer.glb",
+   "name": "Stabilizer",
+   "scale": 1.0,
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "loc": [
+    -0.2,
+    0.28,
+    1.8
+   ],
+   "mirror": true,
+   "group": "Back"
+  },
+  {
+   "file": "BST_RB_SniperBot_13_PowerPack.glb",
+   "name": "PowerPack",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.32,
+    2.0
+   ],
+   "mirror": false,
+   "group": "Back"
+  },
+  {
+   "file": "BST_RB_SniperBot_12_Railgun.glb",
+   "name": "Railgun",
+   "scale": 1.7,
+   "rot": [
+    -90,
+    0,
+    90
+   ],
+   "loc": [
+    -1.28,
+    -0.02,
+    1.73
+   ],
+   "mirror": false,
+   "group": "Weapon"
+  }
+ ]
+}

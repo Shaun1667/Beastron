@@ -1,0 +1,108 @@
+{
+ "unit": "DrillBot",
+ "height": 1.7,
+ "parts": [
+  {
+   "file": "BST_RB_DrillBot_04_Tracks.glb",
+   "name": "Tracks",
+   "scale": 2.08,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    0,
+    0,
+    0.45
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_DrillBot_01_Hull.glb",
+   "name": "Hull",
+   "scale": 1.92,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.88
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_DrillBot_03_DrillMotor.glb",
+   "name": "DrillMotor",
+   "scale": 1.28,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    0,
+    -0.75,
+    0.8
+   ],
+   "mirror": false,
+   "group": "Drill"
+  },
+  {
+   "file": "BST_RB_DrillBot_02_DrillBit.glb",
+   "name": "DrillBit",
+   "scale": 1.5,
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "loc": [
+    0,
+    -2.04,
+    0.8
+   ],
+   "mirror": false,
+   "group": "Drill"
+  },
+  {
+   "file": "BST_RB_DrillBot_05_Cupola.glb",
+   "name": "Cupola",
+   "scale": 0.56,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.08,
+    1.52
+   ],
+   "mirror": false,
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_DrillBot_06_Exhaust.glb",
+   "name": "Exhaust",
+   "scale": 0.35,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.2,
+    0.55,
+    1.45
+   ],
+   "mirror": true,
+   "group": "Body"
+  }
+ ]
+}

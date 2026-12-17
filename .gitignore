@@ -136,3 +136,10 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Blender source files (large, kept locally)
+*.blend
+*.blend[0-9]
+
+# Varco 3D source meshes (large, kept locally)
+SourceArt/Varco/**/*.glb
