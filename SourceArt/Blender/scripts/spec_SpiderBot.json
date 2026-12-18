@@ -1,0 +1,278 @@
+{
+ "unit": "SpiderBot",
+ "height": 1.4,
+ "parts": [
+  {
+   "file": "BST_RB_SpiderBot_02_Thorax.glb",
+   "name": "Thorax",
+   "scale": 0.9,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.85
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_SpiderBot_01_Head.glb",
+   "name": "Head",
+   "scale": [
+    0.95,
+    0.42,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.6,
+    0.87
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_SpiderBot_03_Abdomen.glb",
+   "name": "Abdomen",
+   "scale": 0.8,
+   "rot": [
+    -10,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.78,
+    0.9099999999999999
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_RB_SpiderBot_04_LegUpper.glb",
+   "name": "LegUpper1",
+   "scale": [
+    0.7163323782234957,
+    0.15759312320916904,
+    0.7163323782234957
+   ],
+   "rot": [
+    0.0,
+    -40.0,
+    -128.0
+   ],
+   "loc": [
+    -0.423,
+    -0.542,
+    0.971
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_05_LegLower.glb",
+   "name": "LegLower1",
+   "scale": 1.263,
+   "rot": [
+    16.11,
+    0.0,
+    142.0
+   ],
+   "loc": [
+    -0.708,
+    -0.906,
+    0.606
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_06_Knee.glb",
+   "name": "Knee1",
+   "scale": 0.17,
+   "rot": [
+    -0.0,
+    -180.0,
+    52.0
+   ],
+   "loc": [
+    -0.6,
+    -0.768,
+    1.212
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_04_LegUpper.glb",
+   "name": "LegUpper2",
+   "scale": [
+    0.7163323782234957,
+    0.15759312320916904,
+    0.7163323782234957
+   ],
+   "rot": [
+    0.0,
+    -40.0,
+    -162.0
+   ],
+   "loc": [
+    -0.654,
+    -0.212,
+    0.971
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_05_LegLower.glb",
+   "name": "LegLower2",
+   "scale": 1.263,
+   "rot": [
+    16.11,
+    -0.0,
+    108.0
+   ],
+   "loc": [
+    -1.093,
+    -0.355,
+    0.606
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_06_Knee.glb",
+   "name": "Knee2",
+   "scale": 0.17,
+   "rot": [
+    -0.0,
+    -180.0,
+    18.0
+   ],
+   "loc": [
+    -0.927,
+    -0.301,
+    1.212
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_04_LegUpper.glb",
+   "name": "LegUpper3",
+   "scale": [
+    0.7163323782234957,
+    0.15759312320916904,
+    0.7163323782234957
+   ],
+   "rot": [
+    0.0,
+    -40.0,
+    162.0
+   ],
+   "loc": [
+    -0.654,
+    0.212,
+    0.971
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_05_LegLower.glb",
+   "name": "LegLower3",
+   "scale": 1.263,
+   "rot": [
+    16.11,
+    0.0,
+    72.0
+   ],
+   "loc": [
+    -1.093,
+    0.355,
+    0.606
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_06_Knee.glb",
+   "name": "Knee3",
+   "scale": 0.17,
+   "rot": [
+    0.0,
+    -180.0,
+    -18.0
+   ],
+   "loc": [
+    -0.927,
+    0.301,
+    1.212
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_04_LegUpper.glb",
+   "name": "LegUpper4",
+   "scale": [
+    0.7163323782234957,
+    0.15759312320916904,
+    0.7163323782234957
+   ],
+   "rot": [
+    0.0,
+    -40.0,
+    128.0
+   ],
+   "loc": [
+    -0.423,
+    0.542,
+    0.971
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_05_LegLower.glb",
+   "name": "LegLower4",
+   "scale": 1.263,
+   "rot": [
+    16.11,
+    -0.0,
+    38.0
+   ],
+   "loc": [
+    -0.708,
+    0.906,
+    0.606
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_SpiderBot_06_Knee.glb",
+   "name": "Knee4",
+   "scale": 0.17,
+   "rot": [
+    0.0,
+    -180.0,
+    -52.0
+   ],
+   "loc": [
+    -0.6,
+    0.768,
+    1.212
+   ],
+   "mirror": true,
+   "group": "Legs"
+  }
+ ]
+}
