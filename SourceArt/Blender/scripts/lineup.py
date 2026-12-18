@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,sys.argv[1])
 from PIL import Image, ImageDraw, ImageFont
-U=[('HeavyBot',2.4,'헤비봇'),('Walker',2.5,'워커'),('Titan',3.9,'타이탄'),('Drone',0.9,'드론'),('DrillBot',1.7,'드릴봇'),('RepairBot',1.9,'수리봇'),('SniperBot',2.7,'저격봇'),('FlameBot',2.7,'화염봇'),('Turret',2.7,'포탑'),('BombBot',1.4,'자폭봇'),('ShieldBot',2.6,'방패봇'),('ElectroBot',2.4,'전기봇'),
-   ('Bear',2.4,'곰'),('Boar',2.3,'멧돼지'),('Wolf',2.1,'늑대'),('Rabbit',1.6,'토끼'),('Fox',1.7,'여우'),('Hyena',2.1,'하이에나'),('Eagle',3.0,'독수리'),('Rhino',2.4,'코뿔소'),('Totem',3.6,'토템'),('Turtle',2.2,'거북'),('Owl',2.0,'올빼미'),('Dragon',4.0,'드래곤')]
+U=[('HeavyBot',2.4,'헤비봇'),('Walker',2.5,'워커'),('Titan',3.9,'타이탄'),('Drone',0.9,'드론'),('DrillBot',1.7,'드릴봇'),('RepairBot',1.9,'수리봇'),('SniperBot',2.7,'저격봇'),('FlameBot',2.7,'화염봇'),('Turret',2.7,'포탑'),('BombBot',1.4,'자폭봇'),('ShieldBot',2.6,'방패봇'),('ElectroBot',2.4,'전기봇'),('MissileBot',3.3,'미사일봇'),
+   ('Bear',2.4,'곰'),('Boar',2.3,'멧돼지'),('Wolf',2.1,'늑대'),('Rabbit',1.6,'토끼'),('Fox',1.7,'여우'),('Hyena',2.1,'하이에나'),('Eagle',3.0,'독수리'),('Rhino',2.4,'코뿔소'),('Totem',3.6,'토템'),('Turtle',2.2,'거북'),('Owl',2.0,'올빼미'),('Elephant',2.8,'코끼리'),('Dragon',4.0,'드래곤')]
 PX=100; G=30; font=ImageFont.truetype('C:/Windows/Fonts/malgunbd.ttf',22)
 rows=[]
 for view in ('front','34'):

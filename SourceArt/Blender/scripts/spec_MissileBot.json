@@ -1,0 +1,210 @@
+{
+ "unit": "MissileBot",
+ "height": 2.8,
+ "parts": [
+  {
+   "file": "BST_RB_MissileBot_11_Foot.glb",
+   "name": "Foot",
+   "scale": 0.75,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.3,
+    -0.06,
+    0.18
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_MissileBot_10_Shin.glb",
+   "name": "Shin",
+   "scale": [
+    0.95,
+    0.95,
+    0.62
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.29,
+    0,
+    0.67
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_MissileBot_09_Thigh.glb",
+   "name": "Thigh",
+   "scale": [
+    0.95,
+    0.95,
+    0.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.28,
+    0,
+    1.26
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_MissileBot_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 1.05,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.68
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_MissileBot_02_Torso.glb",
+   "name": "Torso",
+   "scale": [
+    1.5,
+    1.1,
+    1.25
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.35
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_MissileBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.44,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.2,
+    2.88
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_MissileBot_04_RocketPod.glb",
+   "name": "RocketPod",
+   "scale": 1.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.5,
+    0.1,
+    3.02
+   ],
+   "mirror": true,
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_MissileBot_05_Pauldron.glb",
+   "name": "Pauldron",
+   "scale": 0.7,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.8,
+    0,
+    2.5
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_MissileBot_06_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": [
+    1.6,
+    0.62,
+    0.7
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "loc": [
+    -0.8,
+    0,
+    2.14
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_MissileBot_07_Forearm.glb",
+   "name": "Forearm",
+   "scale": [
+    0.75,
+    0.75,
+    0.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.81,
+    0,
+    1.64
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_MissileBot_08_Fist.glb",
+   "name": "Fist",
+   "scale": 0.42,
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "loc": [
+    -0.81,
+    -0.02,
+    1.2
+   ],
+   "mirror": true,
+   "group": "Arms"
+  }
+ ]
+}
