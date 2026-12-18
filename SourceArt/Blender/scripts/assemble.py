@@ -6,6 +6,8 @@ spec = {"unit": "HeavyBot", "height": 2.4,
                    "rot": [0,0,0], "loc": [0,0,2.1], "mirror": false, "group": "Body"}]}
 - every Varco GLB is normalized to a 1m box at the origin, so 'scale' = size of its longest side in m
 - coordinates: +Z up, front faces -Y, character's RIGHT side is -X (viewer's left in front view)
+- cut: optional {"line": [[z,|x|],...]} removes both sleeves outside that armhole line, keeping the largest piece
+- bend: optional {"x","z","angle","blend","zmin","straighten"} raises (+) or lowers (-) both sleeves/arms around a shoulder pivot; straighten unrolls the sleeve so its top edge is a straight horizontal line
 - copies: optional list of {"loc", "rot"?, "scale"?} for extra linked duplicates
 - mirror: also place a copy reflected across the YZ plane (character's other side), sharing mesh data
 """
@@ -59,6 +61,77 @@ for p in spec["parts"]:
             c.objects.unlink(o)
         col.objects.link(o)
         base = o.matrix_world.copy()
+        # cut: remove both sleeves in the part's normalized space. "line" is the armhole as [[z, |x|], ...]
+        # (ascending z): everything outside it and above "zmin" is deleted. Of the pieces left, the largest
+        # is kept and so is any piece near the centre line; loose sleeve ends further out go too.
+        if p.get("cut"):
+            import bmesh, numpy as np
+            lz, lx = zip(*p["cut"]["line"]); cz = p["cut"].get("zmin", lz[0])
+            me = o.data; n = len(me.vertices)
+            co = np.empty(n * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+            B = np.array(base); w = co @ B[:3, :3].T + B[:3, 3]
+            dead = (w[:, 2] > cz) & (np.abs(w[:, 0]) > np.interp(w[:, 2], lz, lx))
+            # Varco meshes are split along UV seams, so connect vertices by position, not by index
+            _, pid = np.unique(np.round(w, 5), axis=0, return_inverse=True); pid = pid.ravel()
+            ed = np.empty(len(me.edges) * 2, dtype=np.int64); me.edges.foreach_get("vertices", ed); ed = ed.reshape(-1, 2)
+            ed = ed[~dead[ed[:, 0]] & ~dead[ed[:, 1]]]
+            pe = np.unique(np.sort(pid[ed], axis=1), axis=0)
+            par = list(range(pid.max() + 1))
+            def find(i):
+                while par[i] != i:
+                    par[i] = par[par[i]]; i = par[i]
+                return i
+            for i, j in pe.tolist():
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    par[ri] = rj
+            rt = np.array([find(i) for i in range(len(par))])[pid]
+            live = ~dead
+            roots, cnt = np.unique(rt[live], return_counts=True)
+            big = roots[np.argmax(cnt)]
+            mx = np.zeros(len(par)); np.add.at(mx, rt[live], np.abs(w[live, 0]))
+            keep = {r for r, c in zip(roots.tolist(), cnt.tolist()) if r == big or mx[r] / c < p["cut"].get("keep_x", 0.12)}
+            dead |= ~np.isin(rt, list(keep))
+            bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.nonzero(dead)[0].tolist()], context='VERTS')
+            bm.to_mesh(o.data); bm.free(); o.data.update()
+        # bend: raise (+) or lower (-) both sleeves/arms around a shoulder pivot, in the part's normalized
+        # space: {"x": pivot |x|, "z": pivot z, "angle": deg, "blend": falloff width along x}
+        if p.get("bend"):
+            import numpy as np
+            b = p["bend"]
+            n = len(o.data.vertices)
+            co = np.empty(n * 3); o.data.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+            B = np.array(base); Bi = np.linalg.inv(B)
+            w = co @ B[:3, :3].T + B[:3, 3]
+            sgn = np.where(w[:, 0] >= 0, 1.0, -1.0)
+            t = np.clip((np.abs(w[:, 0]) - b["x"]) / b.get("blend", 0.05), 0, 1)
+            a = math.radians(b["angle"]) * t * t * (3 - 2 * t)
+            dx = np.abs(w[:, 0]) - b["x"]; dz = w[:, 2] - b["z"]
+            m = (t > 0) & (w[:, 2] > b.get("zmin", -1e9))  # zmin keeps a flared skirt out of the bend
+            nx = dx * np.cos(a) - dz * np.sin(a); nz = dx * np.sin(a) + dz * np.cos(a)
+            if b.get("straighten"):
+                # unroll the sleeve along its own top edge so that edge becomes one straight horizontal line
+                ax = np.abs(w[:, 0]); step = 0.008
+                xs, zs = [], []
+                for lo in np.arange(b["x"], ax[m].max(), step):
+                    s = m & (ax >= lo) & (ax < lo + step)
+                    if s.sum() > 50:
+                        xs.append(lo + step / 2); zs.append(np.percentile(w[s, 2], 99.5))
+                xs = np.array(xs); zs = np.convolve(np.pad(zs, 2, mode="edge"), np.ones(5) / 5, mode="valid")
+                P = np.stack([xs, zs], 1)
+                seg = np.diff(P, axis=0); arc = np.concatenate([[0], np.cumsum(np.linalg.norm(seg, axis=1))])
+                tan = np.gradient(P, axis=0); tan /= np.linalg.norm(tan, axis=1)[:, None]
+                nor = np.stack([-tan[:, 1], tan[:, 0]], 1)
+                q = np.stack([ax[m], w[m, 2]], 1)
+                i = np.argmin(((q[:, None, :] - P[None, :, :]) ** 2).sum(2), axis=1)
+                d = q - P[i]
+                sx = (xs[0] - b["x"]) + arc[i] + (d * tan[i]).sum(1); sz = (d * nor[i]).sum(1)
+                k = (t * t * (3 - 2 * t))[m]
+                nx[m] = dx[m] * (1 - k) + sx * k; nz[m] = dz[m] * (1 - k) + (zs[0] - b["z"] + sz) * k
+            w[m, 0] = sgn[m] * (b["x"] + nx[m]); w[m, 2] = b["z"] + nz[m]
+            co = w @ Bi[:3, :3].T + Bi[:3, 3]
+            o.data.vertices.foreach_set("co", co.ravel()); o.data.update()
         o.matrix_world = M @ base
         # copies: extra linked duplicates of this part, each with its own loc/rot (and optional scale)
         for k, cp in enumerate(p.get("copies", [])):
