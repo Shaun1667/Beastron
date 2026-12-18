@@ -1,0 +1,228 @@
+{
+ "unit": "CryoBot",
+ "height": 2.6,
+ "parts": [
+  {
+   "file": "BST_RB_CryoBot_11_Foot.glb",
+   "name": "Foot",
+   "scale": 0.75,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.32,
+    -0.08,
+    0.23
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_CryoBot_10_Shin.glb",
+   "name": "Shin",
+   "scale": [
+    0.9,
+    0.9,
+    0.62
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.32,
+    0,
+    0.69
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_CryoBot_09_Thigh.glb",
+   "name": "Thigh",
+   "scale": [
+    0.95,
+    0.85,
+    0.58
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.31,
+    0,
+    1.24
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_CryoBot_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.62
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_CryoBot_02_Torso.glb",
+   "name": "Torso",
+   "scale": [
+    1.45,
+    1.2,
+    1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.48
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_CryoBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.08,
+    3.18
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_CryoBot_04_Tank.glb",
+   "name": "Tank",
+   "scale": 0.75,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.26,
+    0.5,
+    3.0
+   ],
+   "group": "Torso",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_CryoBot_05_Pauldron.glb",
+   "name": "Pauldron",
+   "scale": [
+    1.3,
+    0.65,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.74,
+    0,
+    2.86
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_CryoBot_06_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": [
+    0.95,
+    0.95,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.8,
+    0,
+    2.5
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_CryoBot_12_Nozzle.glb",
+   "name": "Nozzle",
+   "scale": 1.0,
+   "rot": [
+    0,
+    0,
+    70
+   ],
+   "loc": [
+    -0.97,
+    -0.42,
+    2.08
+   ],
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_CryoBot_07_Forearm.glb",
+   "name": "Forearm",
+   "scale": [
+    0.9,
+    0.9,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.8,
+    0,
+    1.82
+   ],
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_CryoBot_08_Hand.glb",
+   "name": "Hand",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.8,
+    -0.02,
+    1.22
+   ],
+   "group": "Arms"
+  }
+ ]
+}
