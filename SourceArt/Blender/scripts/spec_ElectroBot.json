@@ -1,0 +1,198 @@
+{
+ "unit": "ElectroBot",
+ "height": 2.4,
+ "parts": [
+  {
+   "file": "BST_RB_ElectroBot_11_Foot.glb",
+   "name": "Foot",
+   "scale": 0.55,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.23,
+    -0.06,
+    0.2
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_ElectroBot_10_Shin.glb",
+   "name": "Shin",
+   "scale": [
+    0.85,
+    0.85,
+    0.58
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.22,
+    0,
+    0.62
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_ElectroBot_09_Thigh.glb",
+   "name": "Thigh",
+   "scale": [
+    0.85,
+    0.85,
+    0.52
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.21,
+    0,
+    1.08
+   ],
+   "mirror": true,
+   "group": "Legs"
+  },
+  {
+   "file": "BST_RB_ElectroBot_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 0.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.4
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_ElectroBot_02_Torso.glb",
+   "name": "Torso",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.93
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_ElectroBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.02,
+    2.5
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_ElectroBot_04_TeslaCoil.glb",
+   "name": "TeslaCoil",
+   "scale": 0.8,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.24,
+    0.28,
+    2.5
+   ],
+   "mirror": true,
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_ElectroBot_05_Pauldron.glb",
+   "name": "Pauldron",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.52,
+    0,
+    2.21
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_ElectroBot_06_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.55,
+    0,
+    1.93
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_ElectroBot_07_Forearm.glb",
+   "name": "Forearm",
+   "scale": 0.48,
+   "rot": [
+    -90,
+    0,
+    -50
+   ],
+   "loc": [
+    -0.734,
+    -0.154,
+    1.68
+   ],
+   "mirror": true,
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_ElectroBot_08_Emitter.glb",
+   "name": "Emitter",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    -140
+   ],
+   "loc": [
+    -1.071,
+    -0.437,
+    1.68
+   ],
+   "mirror": true,
+   "group": "Arms"
+  }
+ ]
+}

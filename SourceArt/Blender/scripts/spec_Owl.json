@@ -1,0 +1,106 @@
+{
+ "unit": "Owl",
+ "height": 2.0,
+ "parts": [
+  {
+   "file": "BST_BS_Owl_01_Body.glb",
+   "name": "Body",
+   "scale": 2.2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.99
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_Owl_07_RobeV3.glb",
+   "name": "Robe",
+   "scale": 1.8,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.1,
+    1.068
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Owl_04_Belt.glb",
+   "name": "Belt",
+   "scale": [
+    0.79,
+    0.45,
+    0.43
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.12,
+    1.03
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Owl_05_Pendant.glb",
+   "name": "Pendant",
+   "scale": 0.2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.34,
+    1.33
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Owl_03_Book.glb",
+   "name": "Book",
+   "scale": 0.28,
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "loc": [
+    0.3,
+    -0.26,
+    0.86
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Owl_02_Staff.glb",
+   "name": "Staff",
+   "scale": 1.9,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.0,
+    -0.12,
+    0.98
+   ],
+   "group": "Weapon"
+  }
+ ]
+}
