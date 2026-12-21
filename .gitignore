@@ -143,3 +143,6 @@ crashlytics-build.properties
 
 # Varco 3D source meshes (large, kept locally)
 SourceArt/Varco/**/*.glb
+
+# Game-ready reduction work files
+SourceArt/Blender/scripts/gameready/_work/
