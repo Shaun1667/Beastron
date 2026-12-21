@@ -1,0 +1,225 @@
+{
+ "unit": "BladeBot",
+ "height": 2.7,
+ "parts": [
+  {
+   "file": "BST_RB_BladeBot_11_Foot.glb",
+   "name": "Foot",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.27,
+    -0.03,
+    0.2
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_BladeBot_10_Shin.glb",
+   "name": "Shin",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.26,
+    0.02,
+    0.63
+   ],
+   "group": "Legs",
+   "mirror": true,
+   "trim": [
+    {
+     "axis": "y",
+     "max": 0.12,
+     "box": {
+      "z": [
+       0.22,
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "file": "BST_RB_BladeBot_09_Thigh.glb",
+   "name": "Thigh",
+   "scale": 0.75,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.22,
+    0,
+    1.24
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_BladeBot_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 0.65,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.56
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_BladeBot_02_Torso.glb",
+   "name": "Torso",
+   "scale": 0.8,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.0
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_BladeBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.42,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.05,
+    2.47
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_BladeBot_12_Booster.glb",
+   "name": "Booster",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.2,
+    0.23,
+    2.4
+   ],
+   "group": "Torso",
+   "mirror": true,
+   "trim": [
+    {
+     "axis": "x",
+     "max": 0.06
+    }
+   ]
+  },
+  {
+   "file": "BST_RB_BladeBot_04_ShoulderPlate.glb",
+   "name": "ShoulderPlate",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -0.53,
+    0,
+    2.27
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_BladeBot_05_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": 0.52,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -0.42,
+    0,
+    1.95
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_BladeBot_06_Forearm.glb",
+   "name": "Forearm",
+   "scale": 0.55,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.43,
+    0,
+    1.52
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_BladeBot_07_Hand.glb",
+   "name": "Hand",
+   "scale": 0.27,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.43,
+    -0.03,
+    1.17
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_BladeBot_08_Blade.glb",
+   "name": "Blade",
+   "scale": 1.35,
+   "rot": [
+    -50,
+    0,
+    -22
+   ],
+   "loc": [
+    -0.59,
+    -0.44,
+    0.78
+   ],
+   "group": "Weapon",
+   "mirror": true
+  }
+ ]
+}

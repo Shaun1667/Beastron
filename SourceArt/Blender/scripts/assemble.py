@@ -8,6 +8,8 @@ spec = {"unit": "HeavyBot", "height": 2.4,
 - coordinates: +Z up, front faces -Y, character's RIGHT side is -X (viewer's left in front view)
 - cut: optional {"line": [[z,|x|],...]} removes both sleeves outside that armhole line, keeping the largest piece
 - bend: optional {"x","z","angle","blend","zmin","straighten"} raises (+) or lowers (-) both sleeves/arms around a shoulder pivot; straighten unrolls the sleeve so its top edge is a straight horizontal line
+- trim: optional list of {"axis": "x|y|z", "min"/"max", "box"?: {"z": [lo, hi], ...}} deletes everything beyond a plane (normalized space, optionally only inside box)
+- side: "L" when a mirrored part is authored on the character's left (+X), so the two copies get the right names
 - copies: optional list of {"loc", "rot"?, "scale"?} for extra linked duplicates
 - mirror: also place a copy reflected across the YZ plane (character's other side), sharing mesh data
 """
@@ -55,12 +57,24 @@ for p in spec["parts"]:
     # scale: number (uniform) or [sx, sy, sz] in the part's own axes (applied before rot)
     S = Matrix.Diagonal(Vector(list(s) + [1])) if isinstance(s, list) else Matrix.Scale(s, 4)
     M = Matrix.Translation(Vector(p.get("loc", [0, 0, 0]))) @ rot @ S
-    side = "R" if p.get("mirror") else ""
+    side = p.get("side", "R") if p.get("mirror") else ""
     for i, o in enumerate(meshes):
         for c in o.users_collection:
             c.objects.unlink(o)
         col.objects.link(o)
         base = o.matrix_world.copy()
+        for t in p.get("trim", []):
+            import bmesh, numpy as np
+            me = o.data; n = len(me.vertices)
+            co = np.empty(n * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+            B = np.array(base); w = co @ B[:3, :3].T + B[:3, 3]
+            v = w[:, "xyz".index(t["axis"])]
+            dead = (v > t["max"]) if "max" in t else (v < t["min"])
+            for ax, (lo, hi) in t.get("box", {}).items():
+                q = w[:, "xyz".index(ax)]; dead &= (q > lo) & (q < hi)
+            bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.nonzero(dead)[0].tolist()], context='VERTS')
+            bm.to_mesh(me); bm.free(); me.update()
         # cut: remove both sleeves in the part's normalized space. "line" is the armhole as [[z, |x|], ...]
         # (ascending z): everything outside it and above "zmin" is deleted. Of the pieces left, the largest
         # is kept and so is any piece near the centre line; loose sleeve ends further out go too.
@@ -146,7 +160,7 @@ for p in spec["parts"]:
             m = o.copy()  # linked duplicate (shares mesh + textures)
             col.objects.link(m)
             m.matrix_world = MIRROR_X @ o.matrix_world
-            m.name = o.name.replace(".R", ".L")
+            m.name = o.name.replace("." + side, ".L" if side == "R" else ".R")
     print("PLACED", p["name"], flush=True)
 
 # ---- preview renders ----

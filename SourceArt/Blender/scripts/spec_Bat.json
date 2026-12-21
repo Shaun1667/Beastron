@@ -1,0 +1,118 @@
+{
+ "unit": "Bat",
+ "height": 1.4,
+ "parts": [
+  {
+   "file": "BST_BS_Bat_01_Body.glb",
+   "name": "Body",
+   "scale": 2.2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.88,
+    0.7
+   ],
+   "group": "Body",
+   "trim": [
+    {
+     "axis": "y",
+     "max": -0.285
+    }
+   ]
+  },
+  {
+   "file": "BST_BS_Bat_02_Wing.glb",
+   "name": "Wing",
+   "scale": 1.7,
+   "rot": [
+    0.0,
+    8.0,
+    0.0
+   ],
+   "loc": [
+    -0.971,
+    0.1,
+    0.665
+   ],
+   "group": "Wings",
+   "mirror": true
+  },
+  {
+   "file": "BST_BS_Bat_03_Harness.glb",
+   "name": "Harness",
+   "scale": [
+    0.38,
+    0.35,
+    0.42
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.085,
+    0.7
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Bat_04_Scarf.glb",
+   "name": "Scarf",
+   "scale": [
+    0.45,
+    0.42,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.03,
+    0.86
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_Bat_05_EarRing.glb",
+   "name": "EarRing",
+   "scale": 0.075,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "loc": [
+    -0.268,
+    0.09,
+    1.16
+   ],
+   "group": "Gear",
+   "mirror": true,
+   "copies": [
+    {
+     "loc": [
+      -0.272,
+      0.09,
+      1.23
+     ]
+    },
+    {
+     "loc": [
+      0.272,
+      0.09,
+      1.23
+     ]
+    }
+   ]
+  }
+ ]
+}

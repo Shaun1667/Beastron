@@ -1,0 +1,256 @@
+{
+ "unit": "AIOverlord",
+ "height": 4.5,
+ "parts": [
+  {
+   "file": "BST_RB_AIOverlord_11_Foot.glb",
+   "name": "Foot",
+   "scale": 0.8,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.48,
+    -0.1,
+    0.4
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_AIOverlord_10_Shin.glb",
+   "name": "Shin",
+   "scale": 1.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.47,
+    0,
+    1.1
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_AIOverlord_09_Thigh.glb",
+   "name": "Thigh",
+   "scale": 0.95,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -0.42,
+    0,
+    1.9
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_AIOverlord_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 1.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.3
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_AIOverlord_08_Skirt.glb",
+   "name": "Skirt",
+   "scale": [
+    1.9,
+    1.6,
+    1.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.78
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_AIOverlord_02_Torso.glb",
+   "name": "Torso",
+   "scale": 1.45,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    3.1
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_AIOverlord_01_Head.glb",
+   "name": "Head",
+   "scale": 0.95,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.08,
+    4.08
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_AIOverlord_12_Halo.glb",
+   "name": "Halo",
+   "scale": 1.7,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.35,
+    3.95
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_AIOverlord_04_Pauldron.glb",
+   "name": "Pauldron",
+   "scale": 0.9,
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "loc": [
+    -0.93,
+    0,
+    3.5
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_AIOverlord_05_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -0.86,
+    0,
+    3.1
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_AIOverlord_06_Forearm.glb",
+   "name": "ForearmL",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.88,
+    0,
+    2.42
+   ],
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_AIOverlord_07_Hand.glb",
+   "name": "HandL",
+   "scale": 0.48,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.88,
+    -0.05,
+    1.87
+   ],
+   "group": "Arms",
+   "trim": []
+  },
+  {
+   "file": "BST_RB_AIOverlord_06_Forearm.glb",
+   "name": "ForearmR",
+   "scale": 0.85,
+   "rot": [
+    -70,
+    0,
+    0
+   ],
+   "loc": [
+    -0.86,
+    -0.36,
+    2.62
+   ],
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_AIOverlord_07_Hand.glb",
+   "name": "HandR",
+   "scale": 0.48,
+   "rot": [
+    -0.0,
+    -70.0,
+    -90.0
+   ],
+   "loc": [
+    -0.86,
+    -0.9,
+    2.44
+   ],
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_AIOverlord_13_Scepter.glb",
+   "name": "Scepter",
+   "scale": 4.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.8,
+    -0.97,
+    2.2
+   ],
+   "group": "Weapon"
+  }
+ ]
+}

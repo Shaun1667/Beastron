@@ -1,0 +1,75 @@
+{
+ "unit": "IceDragon",
+ "height": 4.0,
+ "parts": [
+  {
+   "file": "BST_BS_IceDragon_01_Body.glb",
+   "name": "Body",
+   "scale": 5.98,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.586,
+    0.69,
+    1.495
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_IceDragon_02_Wing.glb",
+   "name": "Wing",
+   "scale": 3.4499999999999997,
+   "rot": [
+    22.0,
+    0.0,
+    90.0
+   ],
+   "loc": [
+    -1.791,
+    -0.138,
+    2.383
+   ],
+   "group": "Wings",
+   "mirror": true
+  },
+  {
+   "file": "BST_BS_IceDragon_03_Harness.glb",
+   "name": "Harness",
+   "scale": [
+    0.828,
+    1.15,
+    1.15
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.023,
+    -1.38,
+    1.495
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_IceDragon_04_Banner.glb",
+   "name": "Banner",
+   "scale": 0.8,
+   "rot": [
+    4.0,
+    -0.0,
+    0.0
+   ],
+   "loc": [
+    -0.02,
+    -1.783,
+    1.229
+   ],
+   "group": "Gear"
+  }
+ ]
+}

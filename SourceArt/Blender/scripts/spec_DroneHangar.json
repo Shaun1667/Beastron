@@ -1,0 +1,255 @@
+{
+ "unit": "DroneHangar",
+ "height": 3.0,
+ "parts": [
+  {
+   "file": "BST_RB_DroneHangar_01_Bunker.glb",
+   "name": "Bunker",
+   "scale": 4.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.0
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_DroneHangar_02_LaunchPad.glb",
+   "name": "LaunchPad",
+   "scale": 2.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0.1,
+    1.98
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_DroneHangar_03_RadarMast.glb",
+   "name": "RadarMast",
+   "scale": 1.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    1.65,
+    0.85,
+    2.4
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_DroneHangar_05_Ramp.glb",
+   "name": "Ramp",
+   "scale": 2.4,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -1.75,
+    0.3
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_DroneHangar_04_StabFoot.glb",
+   "name": "StabFootF",
+   "scale": 0.95,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.65,
+    -1.5,
+    0.2
+   ],
+   "group": "Bldg",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_DroneHangar_04_StabFoot.glb",
+   "name": "StabFootS",
+   "scale": 0.95,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    -2.3,
+    0.7,
+    0.2
+   ],
+   "group": "Bldg",
+   "mirror": true
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_01_Hull.glb",
+   "name": "DroneHull",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.0,
+    -0.2,
+    0.6
+   ],
+   "group": "Drone"
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_02_Eye.glb",
+   "name": "DroneEye",
+   "scale": 0.15,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.0,
+    -0.42,
+    0.59
+   ],
+   "group": "Drone"
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_03_Arm.glb",
+   "name": "DroneArmFront",
+   "scale": 0.225,
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "loc": [
+    -0.205,
+    -0.405,
+    0.61
+   ],
+   "group": "Drone",
+   "mirror": true
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_03_Arm.glb",
+   "name": "DroneArmBack",
+   "scale": 0.225,
+   "rot": [
+    0,
+    0,
+    -135
+   ],
+   "loc": [
+    -0.205,
+    0.005,
+    0.61
+   ],
+   "group": "Drone",
+   "mirror": true
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_04_FanRing.glb",
+   "name": "DroneRingFront",
+   "scale": 0.375,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.395,
+    -0.595,
+    0.61
+   ],
+   "group": "Drone",
+   "mirror": true
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_04_FanRing.glb",
+   "name": "DroneRingBack",
+   "scale": 0.375,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.395,
+    0.195,
+    0.61
+   ],
+   "group": "Drone",
+   "mirror": true
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_05_FanBlade.glb",
+   "name": "DroneBladeFront",
+   "scale": 0.31,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.395,
+    -0.595,
+    0.61
+   ],
+   "group": "Drone",
+   "mirror": true
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_05_FanBlade.glb",
+   "name": "DroneBladeBack",
+   "scale": 0.31,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.395,
+    0.195,
+    0.61
+   ],
+   "group": "Drone",
+   "mirror": true
+  },
+  {
+   "file": "../Drone/BST_RB_Drone_06_Gun.glb",
+   "name": "DroneGun",
+   "scale": 0.2,
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "loc": [
+    -0.07,
+    -0.325,
+    0.41
+   ],
+   "group": "Drone",
+   "mirror": true
+  }
+ ]
+}

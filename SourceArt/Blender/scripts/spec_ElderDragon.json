@@ -1,0 +1,130 @@
+{
+ "unit": "ElderDragon",
+ "height": 4.6,
+ "parts": [
+  {
+   "file": "BST_BS_ElderDragon_01_Body.glb",
+   "name": "Body",
+   "scale": 6.2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.13,
+    0.8,
+    1.55
+   ],
+   "group": "Body"
+  },
+  {
+   "file": "BST_BS_ElderDragon_02_Wing.glb",
+   "name": "Wing",
+   "scale": 3.6,
+   "rot": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "loc": [
+    2.293,
+    -0.78,
+    2.546
+   ],
+   "group": "Wings",
+   "mirror": true,
+   "side": "L"
+  },
+  {
+   "file": "BST_BS_ElderDragon_03_HornRing.glb",
+   "name": "HornRing",
+   "scale": 0.46,
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "loc": [
+    -0.46,
+    -1.6,
+    2.88
+   ],
+   "group": "Gear",
+   "mirror": true
+  },
+  {
+   "file": "BST_BS_ElderDragon_04_Collar.glb",
+   "name": "Collar",
+   "scale": 1.75,
+   "rot": [
+    -30.0,
+    -0.0,
+    0.0
+   ],
+   "loc": [
+    0.02,
+    -1.9,
+    1.962
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_ElderDragon_05_Banner.glb",
+   "name": "Banner",
+   "scale": 1.15,
+   "rot": [
+    8.0,
+    -0.0,
+    0.0
+   ],
+   "loc": [
+    -0.42,
+    -1.873,
+    1.333
+   ],
+   "group": "Gear",
+   "mirror": true
+  },
+  {
+   "file": "BST_BS_ElderDragon_06_LegRing.glb",
+   "name": "LegRingR",
+   "scale": [
+    0.52,
+    0.62,
+    0.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.57,
+    -1.45,
+    0.55
+   ],
+   "group": "Gear"
+  },
+  {
+   "file": "BST_BS_ElderDragon_06_LegRing.glb",
+   "name": "LegRingL",
+   "scale": [
+    0.52,
+    0.62,
+    0.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.57,
+    -1.66,
+    0.55
+   ],
+   "group": "Gear"
+  }
+ ]
+}

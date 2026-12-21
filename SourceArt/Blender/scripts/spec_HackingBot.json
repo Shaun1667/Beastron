@@ -1,0 +1,228 @@
+{
+ "unit": "HackingBot",
+ "height": 2.6,
+ "parts": [
+  {
+   "file": "BST_RB_HackingBot_10_Foot.glb",
+   "name": "Foot",
+   "scale": 0.4,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.2,
+    -0.08,
+    0.19
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_HackingBot_09_Shin.glb",
+   "name": "Shin",
+   "scale": 0.72,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.19,
+    0,
+    0.66
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_HackingBot_08_Thigh.glb",
+   "name": "Thigh",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.17,
+    0,
+    1.22
+   ],
+   "group": "Legs",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_HackingBot_03_Pelvis.glb",
+   "name": "Pelvis",
+   "scale": 0.36,
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "loc": [
+    0,
+    0,
+    1.5
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HackingBot_02_Torso.glb",
+   "name": "Torso",
+   "scale": 0.78,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.93
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HackingBot_01_Head.glb",
+   "name": "Head",
+   "scale": 0.52,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.04,
+    2.42
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HackingBot_11_Dish.glb",
+   "name": "Dish",
+   "scale": 0.72,
+   "rot": [
+    0,
+    0,
+    -72
+   ],
+   "loc": [
+    0.35,
+    0.03,
+    2.48
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HackingBot_12_Antenna.glb",
+   "name": "Antenna",
+   "scale": 0.75,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.23,
+    0.1,
+    2.5
+   ],
+   "group": "Torso"
+  },
+  {
+   "file": "BST_RB_HackingBot_13_Cable.glb",
+   "name": "Cable",
+   "scale": 0.5,
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "loc": [
+    0.3,
+    0.1,
+    1.85
+   ],
+   "group": "Torso",
+   "copies": [
+    {
+     "loc": [
+      0.26,
+      0.13,
+      1.65
+     ],
+     "scale": 0.6
+    }
+   ]
+  },
+  {
+   "file": "BST_RB_HackingBot_04_UpperArm.glb",
+   "name": "UpperArm",
+   "scale": 0.52,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.33,
+    0,
+    1.87
+   ],
+   "group": "Arms",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_HackingBot_05_SpikeArm.glb",
+   "name": "SpikeArm",
+   "scale": 0.85,
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "loc": [
+    -0.33,
+    0,
+    1.28
+   ],
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_HackingBot_06_LeftForearm.glb",
+   "name": "Forearm",
+   "scale": 0.62,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0.33,
+    0,
+    1.38
+   ],
+   "group": "Arms"
+  },
+  {
+   "file": "BST_RB_HackingBot_07_Console.glb",
+   "name": "Console",
+   "scale": 0.48,
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "loc": [
+    0.43,
+    -0.1,
+    1.42
+   ],
+   "group": "Arms"
+  }
+ ]
+}
