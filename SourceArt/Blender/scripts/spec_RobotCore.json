@@ -1,0 +1,88 @@
+{
+ "unit": "RobotCore",
+ "height": 4.5,
+ "parts": [
+  {
+   "file": "BST_RB_RobotCore_01_Base.glb",
+   "name": "Base",
+   "scale": 5.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.67
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_RobotCore_03_Reactor.glb",
+   "name": "Reactor",
+   "scale": 2.7,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.3
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_RobotCore_04_Antenna.glb",
+   "name": "Antenna",
+   "scale": 1.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    3.9
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_RobotCore_02_Pylon.glb",
+   "name": "PylonF",
+   "scale": 1.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.75,
+    -1.75,
+    1.5
+   ],
+   "group": "Bldg",
+   "mirror": true
+  },
+  {
+   "file": "BST_RB_RobotCore_02_Pylon.glb",
+   "name": "PylonB",
+   "scale": 1.5,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.75,
+    1.75,
+    1.5
+   ],
+   "group": "Bldg",
+   "mirror": true
+  }
+ ]
+}

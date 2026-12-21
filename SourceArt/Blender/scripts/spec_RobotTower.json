@@ -1,0 +1,38 @@
+{
+ "unit": "RobotTower",
+ "height": 4.2,
+ "parts": [
+  {
+   "file": "BST_RB_RobotTower_01_Body.glb",
+   "name": "Body",
+   "scale": 3.2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    1.6
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_RB_RobotTower_02_Turret.glb",
+   "name": "Turret",
+   "scale": 1.9,
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "loc": [
+    0,
+    0,
+    3.68
+   ],
+   "group": "Bldg"
+  }
+ ]
+}

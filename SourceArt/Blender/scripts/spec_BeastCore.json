@@ -1,0 +1,148 @@
+{
+ "unit": "BeastCore",
+ "height": 5.0,
+ "parts": [
+  {
+   "file": "BST_BS_BeastCore_01_Altar.glb",
+   "name": "Altar",
+   "scale": 5.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.78
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_BS_BeastCore_02_Totem.glb",
+   "name": "Totem",
+   "scale": 3.6,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.9
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_BS_BeastCore_03_Tusk.glb",
+   "name": "Tusk",
+   "scale": 1.7,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -1.75,
+    0,
+    2.0
+   ],
+   "group": "Bldg",
+   "copies": [
+    {
+     "loc": [
+      -1.237,
+      -1.237,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "loc": [
+      -1.237,
+      1.237,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      -45
+     ]
+    },
+    {
+     "loc": [
+      1.237,
+      -1.237,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      135
+     ]
+    },
+    {
+     "loc": [
+      1.75,
+      -0.0,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    },
+    {
+     "loc": [
+      1.237,
+      1.237,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      225
+     ]
+    }
+   ]
+  },
+  {
+   "file": "BST_BS_BeastCore_04_Banner.glb",
+   "name": "Banner",
+   "scale": 0.9,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    -0.8,
+    -0.12,
+    3.9
+   ],
+   "group": "Bldg",
+   "mirror": true,
+   "copies": [
+    {
+     "loc": [
+      0,
+      -1.85,
+      1.0
+     ],
+     "rot": [
+      -55,
+      0,
+      0
+     ],
+     "scale": 1.5
+    }
+   ]
+  }
+ ]
+}

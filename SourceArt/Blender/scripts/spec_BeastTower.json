@@ -1,0 +1,126 @@
+{
+ "unit": "BeastTower",
+ "height": 4.7,
+ "parts": [
+  {
+   "file": "BST_BS_BeastTower_01_StoneBase.glb",
+   "name": "StoneBase",
+   "scale": 2.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    0.81
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_BS_BeastTower_02_Frame.glb",
+   "name": "Frame",
+   "scale": [
+    4.4,
+    4.4,
+    1.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    2.3
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_BS_BeastTower_03_Platform.glb",
+   "name": "Platform",
+   "scale": 2.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    0,
+    3.85
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_BS_BeastTower_04_Skull.glb",
+   "name": "Skull",
+   "scale": 0.8,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.86,
+    3.5
+   ],
+   "group": "Bldg"
+  },
+  {
+   "file": "BST_BS_BeastTower_05_Banner.glb",
+   "name": "Banner",
+   "scale": 1.2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "loc": [
+    0,
+    -0.9,
+    2.75
+   ],
+   "group": "Bldg",
+   "copies": [
+    {
+     "loc": [
+      -0.97,
+      0,
+      2.95
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "scale": 0.9
+    },
+    {
+     "loc": [
+      0.97,
+      0,
+      2.95
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "scale": 0.9
+    },
+    {
+     "loc": [
+      0,
+      -1.0,
+      0.75
+     ],
+     "scale": 0.8
+    }
+   ]
+  }
+ ]
+}
