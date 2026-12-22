@@ -146,3 +146,7 @@ SourceArt/Varco/**/*.glb
 
 # Game-ready reduction work files
 SourceArt/Blender/scripts/gameready/_work/
+
+# Game-ready outputs and reduction tests (large, kept locally)
+SourceArt/Blender/GameReady/
+SourceArt/Blender/LowPolyTest/
