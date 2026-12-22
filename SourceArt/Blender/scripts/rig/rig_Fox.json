@@ -1,0 +1,53 @@
+{
+ "unit": "Fox",
+ "stem": "BST_BS_UNIT_Fox",
+ "body": "Fox_Body",
+ "joints": {
+  "Hips": [0, -0.18, 0.76],
+  "Spine": [0, -0.18, 0.86],
+  "Chest": [0, -0.18, 0.98],
+  "UpperChest": [0, -0.18, 1.12],
+  "Neck": [0, -0.16, 1.32],
+  "Head": [0, -0.17, 1.4],
+  "HeadTop": [0, -0.19, 1.66],
+  "Shoulder": [0.04, -0.15, 1.28],
+  "UpperArm": [0.17, -0.13, 1.285],
+  "LowerArm": [0.41, -0.125, 1.28],
+  "Hand": [0.66, -0.17, 1.28],
+  "HandTip": [0.82, -0.21, 1.275],
+  "UpperLeg": [0.09, -0.18, 0.72],
+  "LowerLeg": [0.12, -0.22, 0.46],
+  "Foot": [0.145, -0.13, 0.15],
+  "Toes": [0.18, -0.28, 0.035],
+  "ToesTip": [0.19, -0.37, 0.03]
+ },
+ "body_chain": {"prefix": "Tail", "bone": "Hips", "points": [[0.03, -0.04, 0.76], [0.06, 0.03, 0.6], [0.13, 0.08, 0.44], [0.26, 0.17, 0.34], [0.42, 0.28, 0.32], [0.6, 0.37, 0.36]], "y": [-0.09, -0.03], "z": [0.84, 0.74]},
+ "extra_bones": {"Staff": {"bone": "Hand.R", "head": [-0.8, -0.2, 1.265], "tail": [-0.8, -0.2, 1.9]}},
+ "fit": {
+  "Fox_Robe": [{"type": "move", "d": [0, 0.045, 0.02]}, {"type": "cut_inside", "body": "Fox_Body", "depth": 0.006, "z": [0.78, 1.4], "x": 0.14}],
+  "Fox_Hood": {"type": "move", "d": [0, 0.045, 0.0], "scale": 1.12, "center": [0, -0.19, 1.45]},
+  "Fox_ArmWrap.L": {"type": "move", "d": [-0.13, 0.015, 0.02]},
+  "Fox_ArmWrap.R": {"type": "move", "d": [0.13, 0.015, 0.02]},
+  "Fox_ShinWrap.L": {"type": "move", "d": [-0.05, 0.045, 0]},
+  "Fox_ShinWrap.R": {"type": "move", "d": [0.05, 0.045, 0]},
+  "Fox_Vest": {"type": "tuck", "under": "Fox_Robe", "margin": 0.004, "zones": [{"axis": "z", "at": [0, -0.19], "z": [0.8, 1.36], "ymin": -0.3}]},
+  "Fox_Body": [{"type": "tuck", "under": "Fox_Robe", "margin": 0.012, "zones": [{"axis": "z", "at": [0, -0.19], "z": [0.86, 1.36], "x": 0.2, "ymin": -0.3}, {"axis": "x", "at": [-0.13, 1.285], "x": [0.18, 0.64]}]}, {"type": "tuck", "under": "Fox_Hood", "margin": 0.008, "zones": [{"point": [0, -0.19, 1.49], "zmin": 1.37, "max": 0.09}, {"point": [0, -0.19, 1.49], "zmin": 1.56, "max": 0.3}]}]
+ },
+ "parts": {
+  "Fox_Vest": {"mode": "skin"},
+  "Fox_Robe": {"mode": "skin", "hips_below": [0.74, 0.86], "cloth": [{"z": [0.74, 0.25], "xmax": 0.36}, {"z": [1.2, 1.03], "xmin": 0.28, "max": 0.25}], "calm": {"r": 0.16, "k": 0.2}},
+  "Fox_Hood": {"mode": "skin", "cloth": [{"z": [1.22, 1.0], "max": 0.2}]},
+  "Fox_FrontPanel": {"mode": "cloth", "bone": "Hips", "pin": 0.1},
+  "Fox_Sash": {"mode": "rigid", "bone": "Hips"},
+  "Fox_Pouch.L": {"mode": "rigid", "bone": "Hips"},
+  "Fox_Pouch.R": {"mode": "rigid", "bone": "Hips"},
+  "Fox_Necklace": {"mode": "rigid", "bone": "UpperChest"},
+  "Fox_ArmWrap.L": {"mode": "rigid", "bone": "LowerArm.L"},
+  "Fox_ArmWrap.R": {"mode": "rigid", "bone": "LowerArm.R"},
+  "Fox_ShinWrap.L": {"mode": "rigid", "bone": "LowerLeg.L"},
+  "Fox_ShinWrap.R": {"mode": "rigid", "bone": "LowerLeg.R"},
+  "Fox_StaffShaft": {"mode": "rigid", "bone": "Staff"},
+  "Fox_StaffSkull": {"mode": "rigid", "bone": "Staff"},
+  "Fox_Crystal": {"mode": "rigid", "bone": "Staff"}
+ }
+}

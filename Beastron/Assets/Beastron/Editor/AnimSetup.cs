@@ -11,7 +11,9 @@ namespace Beastron.EditorTools
     public static class AnimSetup
     {
         public const string Folder = "Assets/Beastron/Art/Shared/Animations/Mixamo";
-        static readonly string[] Looping = { "Idle", "Walking", "Run" };
+        static readonly string[] Looping = { "Idle", "Walk", "Run" };
+        /// <summary>States whose clip name contains one of these keep a held staff upright (see UprightWeapon).</summary>
+        static readonly string[] Upright = { "Idle", "Walk", "Run", "ReactSmall" };
 
         public static string ImportClips()
         {
@@ -57,6 +59,7 @@ namespace Beastron.EditorTools
             foreach (var n in order)
             {
                 var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
+                if (Upright.Any(n.Contains)) s.tag = Beastron.Units.UprightWeapon.StateTag;
             }
             for (int i = 0; i < states.Count; i++)
             {

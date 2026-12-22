@@ -6,7 +6,7 @@ for o in list(sc.objects):
     if o.type not in('MESH','ARMATURE'): bpy.data.objects.remove(o)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.6,.65,.72,1); w.node_tree.nodes['Background'].inputs[1].default_value=1.1
 sc.render.engine='BLENDER_EEVEE'; sc.eevee.taa_render_samples=8; sc.render.resolution_x=sc.render.resolution_y=560; sc.view_settings.view_transform='Standard'
-cd=bpy.data.cameras.new('c'); cd.type='ORTHO'; cd.clip_end=100; cd.ortho_scale=3.3; cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam
+cd=bpy.data.cameras.new('c'); cd.type='ORTHO'; cd.clip_end=100; cd.ortho_scale=3.0; cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam
 l=bpy.data.lights.new('s','SUN'); l.energy=2.5; lo=bpy.data.objects.new('s',l); sc.collection.objects.link(lo)
 def rot(n,x=0,y=0,z=0):      # rotation in world axes about the bone head
     b=pb[n]; b.rotation_mode='QUATERNION'; q=Euler((math.radians(x),math.radians(y),math.radians(z))).to_quaternion(); m=(ar.matrix_world@b.matrix).to_quaternion(); b.rotation_quaternion=b.rotation_quaternion@(m.inverted()@q@m); bpy.context.view_layer.update()
