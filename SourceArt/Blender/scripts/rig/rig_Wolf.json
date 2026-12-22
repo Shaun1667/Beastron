@@ -1,0 +1,24 @@
+{
+ "unit": "Wolf", "stem": "BST_BS_UNIT_Wolf", "body": "Wolf_Body",
+ "joints": {
+  "Hips": [0, 0.0, 1.05], "Spine": [0, -0.01, 1.20], "Chest": [0, -0.03, 1.36], "UpperChest": [0, -0.04, 1.52],
+  "Neck": [0, -0.04, 1.72], "Head": [0, -0.06, 1.82], "HeadTop": [0, -0.08, 2.10],
+  "Shoulder": [0.07, -0.03, 1.66], "UpperArm": [0.23, -0.02, 1.63], "LowerArm": [0.52, 0.0, 1.61], "Hand": [0.89, 0.0, 1.59], "HandTip": [1.03, 0.0, 1.57],
+  "UpperLeg": [0.11, -0.01, 1.00], "LowerLeg": [0.13, -0.07, 0.60], "Foot": [0.17, 0.0, 0.14], "Toes": [0.20, -0.17, 0.03], "ToesTip": [0.21, -0.31, 0.03]
+ },
+ "fit": {
+  "Wolf_Belt": {"type": "belt", "body": "Wolf_Body", "z": [1.11, 1.165], "gap": 0.004, "front_keep": 0.5},
+  "Wolf_Tail": {"type": "tail_root", "to": [0, 0.07, 1.01], "angle": [62, 12], "bend": 0.35, "taper": 0.72}
+ },
+ "parts": {
+  "Wolf_Belt": {"mode": "rigid", "bone": "Hips"},
+  "Wolf_Tail": {"mode": "chain", "bone": "Hips", "count": 4},
+  "Wolf_Necklace": {"mode": "rigid", "bone": "UpperChest"},
+  "Wolf_ShoulderGuard": {"mode": "rigid", "bone": "UpperArm.L"},
+  "Wolf_WristWrap.L": {"mode": "rigid", "bone": "LowerArm.L"}, "Wolf_WristWrap.R": {"mode": "rigid", "bone": "LowerArm.R"},
+  "Wolf_ShinWrap.L": {"mode": "rigid", "bone": "LowerLeg.L"}, "Wolf_ShinWrap.R": {"mode": "rigid", "bone": "LowerLeg.R"},
+  "Wolf_Sword": {"mode": "rigid", "bone": "Hand.R"},
+  "Wolf_Mantle": {"mode": "cloth", "bone": "UpperChest", "pin": 0.25},
+  "Wolf_LoinCloth": {"mode": "cloth", "bone": "Hips", "pin": 0.10}
+ }
+}

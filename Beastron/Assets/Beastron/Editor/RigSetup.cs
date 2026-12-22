@@ -14,6 +14,34 @@ namespace Beastron.EditorTools
     public static class RigSetup
     {
         public const float MaxClothDistance = 0.6f;
+        /// <summary>Collider radii are tuned for the Bear (scale 1); slimmer units pass a smaller scale.</summary>
+        public static float ColliderScale = 1f;
+
+        /// <summary>Creates M_&lt;unit&gt; in &lt;unitFolder&gt;/Materials from a template material and the unit's three textures, copying the template textures' import settings.</summary>
+        public static string SetupMaterial(string unit, string unitFolder, string templateMatPath)
+        {
+            var template = AssetDatabase.LoadAssetAtPath<Material>(templateMatPath);
+            string matPath = $"{unitFolder}/Materials/M_{unit}.mat";
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(matPath));
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null) { mat = new Material(template); AssetDatabase.CreateAsset(mat, matPath); }
+            var slots = new[] { ("_BaseMap", "color"), ("_BumpMap", "normal"), ("_MetallicGlossMap", "mask"), ("_OcclusionMap", "mask") };
+            foreach (var (prop, kind) in slots)
+            {
+                string texPath = $"{unitFolder}/Textures/T_{unit}_{kind}.png";
+                var src = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(template.GetTexture(prop)));
+                var dst = (TextureImporter)AssetImporter.GetAtPath(texPath);
+                if (dst == null) return "missing texture " + texPath;
+                var set = new TextureImporterSettings(); src.ReadTextureSettings(set); dst.SetTextureSettings(set);
+                dst.maxTextureSize = src.maxTextureSize; dst.textureCompression = src.textureCompression;
+                dst.SetPlatformTextureSettings(src.GetPlatformTextureSettings("Standalone"));
+                dst.SaveAndReimport();
+                mat.SetTexture(prop, AssetDatabase.LoadAssetAtPath<Texture2D>(texPath));
+            }
+            if (mat.HasProperty("_MainTex")) mat.SetTexture("_MainTex", mat.GetTexture("_BaseMap"));
+            EditorUtility.SetDirty(mat); AssetDatabase.SaveAssets();
+            return "material " + matPath;
+        }
 
         public static string Setup(string fbxPath, string prefabPath, string scenePath)
         {
@@ -86,6 +114,16 @@ namespace Beastron.EditorTools
                 log.AppendLine($"cloth {smr.name}: {cv.Length} particles, {pinned} pinned, {missed} matched by distance, mesh verts {verts.Length}");
             }
 
+            // extra bone chains (tails): a bone named <Prefix>1 that is not part of the humanoid skeleton gets a SpringChain
+            foreach (var t in go.GetComponentsInChildren<Transform>())
+            {
+                if (!t.name.EndsWith("1") || t.parent == null || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
+                string prefix = t.name.Substring(0, t.name.Length - 1);
+                if (t.childCount == 0 || t.GetChild(0).name != prefix + "2") continue;
+                t.gameObject.AddComponent<Beastron.Units.SpringChain>();
+                log.AppendLine($"spring chain {t.name} under {t.parent.name}");
+            }
+
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
@@ -129,7 +167,7 @@ namespace Beastron.EditorTools
                 g.transform.position = f.position + d * 0.5f;
                 g.transform.rotation = Quaternion.LookRotation(d.normalized);
                 var c = g.AddComponent<CapsuleCollider>();
-                c.direction = 2; c.radius = radius; c.height = d.magnitude + radius * 2f; c.isTrigger = true;
+                radius *= ColliderScale; c.direction = 2; c.radius = radius; c.height = d.magnitude + radius * 2f; c.isTrigger = true;
                 list.Add(c);
             }
             Add(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, 0.19f);
