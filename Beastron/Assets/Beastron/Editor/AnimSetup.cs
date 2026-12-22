@@ -60,6 +60,7 @@ namespace Beastron.EditorTools
             {
                 var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
                 if (Upright.Any(n.Contains)) s.tag = Beastron.Units.UprightWeapon.StateTag;
+                if (n.Contains("Death") || n.Contains("Dying")) s.tag = Beastron.Units.ShieldGuard.LooseTag;
             }
             for (int i = 0; i < states.Count; i++)
             {

@@ -140,6 +140,14 @@ namespace Beastron.EditorTools
                 log.AppendLine($"upright weapon {t.name} under {t.parent.name}");
             }
 
+            // a tower shield with its own bone under the hand stays in front of the unit
+            foreach (var t in go.GetComponentsInChildren<Transform>())
+            {
+                if (t.name != "Shield" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
+                t.gameObject.AddComponent<Beastron.Units.ShieldGuard>().CaptureRest(animator);
+                log.AppendLine($"shield guard {t.name} under {t.parent.name}");
+            }
+
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);

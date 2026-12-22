@@ -1,6 +1,9 @@
 """fit_parts: small shape corrections applied to parts before rigging, from the "fit" section of rig_<Unit>.json (the game-ready .blend is not changed).
   {"type":"belt","body":..,"z":[lo,hi],"gap":m,"front_keep":f}   pull a loose ring onto the waist, angle by angle; front_keep = share of the front gap to keep (room for cloth)
-  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z]}   shift (and scale) a part
+  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees}   shift (scale, turn about the vertical through center) a part
+  {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder off as a part of their own (later fits may name it) and close the holes
+  {"type":"stretch","axis":"x","from":a,"by":m,"z":[[lo,hi],...]}   lengthen a part: everything beyond a moves by up to `by` (sign = direction), growing evenly to the far end; optional z = only at these heights
+  {"type":"join","into":name}   merge this part into another
   {"type":"cut_inside","body":..,"depth":m,"z":[lo,hi],"x":max}   delete faces buried in the body (linings that would poke out when it bends); list it before any tuck of the body
   {"type":"tuck","under":cloth,"margin":m,"zones":[...]}   press this part inside `cloth` wherever it sticks out; a zone is
         {"axis":"z","at":[x,y],"z":[lo,hi],"x":max} | {"axis":"x","at":[y,z],"x":[lo,hi]} (both arms) | {"point":[x,y,z],"zmin":z}, with "max" = deepest press and
@@ -44,7 +47,7 @@ def tail_root(o,c):
     t=np.clip(s/L,0,1); t=t*t*(3-2*t); k=c.get('taper',1)*(1-t)+t; ph=np.interp(s,g,phi); dx=(P[:,0]-cx)*k; dy=(P[:,1]-cy)*k; to=c['to']
     Q=np.stack([to[0]+dx,to[1]+np.interp(s,g,Y)+dy*np.cos(ph),to[2]-np.interp(s,g,Z)+dy*np.sin(ph)],1); write(o,Q); print('FIT tail_root',o.name,'z %.2f..%.2f y %.2f..%.2f'%(Q[:,2].min(),Q[:,2].max(),Q[:,1].min(),Q[:,1].max()),flush=True)
 def move(o,c):
-    P=world(o); k=c.get('scale',1); q=np.array(c.get('center',P.mean(0))); write(o,(P-q)*k+q+np.array(c.get('d',[0,0,0]))); print('FIT move',o.name,flush=True)
+    P=world(o); k=c.get('scale',1); q=np.array(c.get('center',P.mean(0))); t=math.radians(c.get('turn',0)); R=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]]); write(o,(P-q)@R.T*k+q+np.array(c.get('d',[0,0,0]))); print('FIT move',o.name,flush=True)
 def cut_inside(o,c):
     import bmesh
     B=tree(bpy.data.objects[c['body']]); P=world(o); dirs=[Vector(d).normalized() for d in ((1,.03,.02),(-.02,-1,.03),(.03,.02,1))]
@@ -105,11 +108,30 @@ def hold(o,c):
     k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
     def frame(a,e): a=np.array(a,float); a/=np.linalg.norm(a); e=np.array(e,float); e-=a*(e@a); e/=np.linalg.norm(e); return np.stack([a,e,np.cross(a,e)],1)
     R=frame(c['dir'],c['edge_to'])@frame(c['axis'],c['edge']).T; write(o,(((world(o)*k-np.array(c['grip']))@R.T)+np.array(c['to']))*k); print('FIT hold',o.name,flush=True)
+def split(o,c):
+    import bmesh
+    P=world(o)
+    if 'box' in c: lo,hi=np.array(c['box']); I=((P>=lo)&(P<=hi)).all(1)
+    else: x,y,rx,ry,z0,z1=c['cyl']; I=(np.hypot((P[:,0]-x)/rx,(P[:,1]-y)/ry)<=1)&(P[:,2]>=z0)&(P[:,2]<=z1)
+    n=o.copy(); n.data=o.data.copy(); n.name=c['part']; o.users_collection[0].objects.link(n)
+    for ob,keep in ((o,False),(n,True)):
+        bm=bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table(); uv=bm.loops.layers.uv.active; had={e for e in bm.edges if e.is_boundary}
+        near=[f for f in bm.faces if all(I[v.index] for v in f.verts)!=keep]; bmesh.ops.delete(bm,geom=near,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+        new=bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary and e not in had],sides=0)['faces']; nc=len(new)
+        for f in new:
+            u=next((k[uv].uv.copy() for l in f.loops for k in l.vert.link_loops if k.face not in new),None)      # one texel: a plain cap
+            for l in f.loops: l[uv].uv=u or l[uv].uv
+        if new: bmesh.ops.triangulate(bm,faces=new,ngon_method='EAR_CLIP')      # Unity drops crooked many-sided faces
+        m=len(ob.data.polygons); bm.to_mesh(ob.data); k=len(bm.faces); b=sum(e.is_boundary for e in bm.edges); bm.free(); ob.data.update(); print('FIT split',ob.name,'faces',k,'of',m,'caps',nc,'open edges',b,flush=True)
+def stretch(o,c):
+    P=world(o); i='xyz'.index(c['axis']); s=1 if c['by']>0 else -1; d=np.maximum((P[:,i]-c['from'])*s,0); d*=np.any([(P[:,2]>=a)&(P[:,2]<=b) for a,b in c.get('z',[[-9,99]])],0); P[:,i]+=c['by']*d/d.max(); write(o,P); print('FIT stretch',o.name,flush=True)
+def join(o,c):
+    t=bpy.data.objects[c['into']]; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); t.select_set(True); bpy.context.view_layer.objects.active=t; n=o.name; bpy.ops.object.join(); print('FIT join',n,'into',t.name,flush=True)
 def apply(C):
     bpy.context.view_layer.update()
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold}
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'join':join}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n],c)

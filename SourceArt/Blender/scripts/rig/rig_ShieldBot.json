@@ -1,0 +1,341 @@
+{
+ "unit": "ShieldBot",
+ "stem": "BST_RB_UNIT_ShieldBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.6
+  ],
+  "Spine": [
+   0,
+   0,
+   1.86
+  ],
+  "Chest": [
+   0,
+   0,
+   2.03
+  ],
+  "UpperChest": [
+   0,
+   0,
+   2.2
+  ],
+  "Neck": [
+   0,
+   0.02,
+   2.6
+  ],
+  "Head": [
+   0,
+   0.02,
+   2.69
+  ],
+  "HeadTop": [
+   0,
+   0,
+   2.92
+  ],
+  "Shoulder": [
+   0.3,
+   0,
+   2.45
+  ],
+  "UpperLeg": [
+   0.29,
+   0,
+   1.5
+  ],
+  "LowerLeg": [
+   0.33,
+   0.03,
+   1.03
+  ],
+  "Foot": [
+   0.34,
+   0.01,
+   0.45
+  ],
+  "Toes": [
+   0.34,
+   -0.16,
+   0.09
+  ],
+  "ToesTip": [
+   0.34,
+   -0.33,
+   0.05
+  ]
+ },
+ "fit": {
+  "ShieldBot_Head": [
+   {
+    "type": "split",
+    "part": "ShieldBot_Chimney",
+    "cyl": [
+     0,
+     0.181,
+     0.134,
+     0.1,
+     2.705,
+     3.2
+    ]
+   }
+  ],
+  "ShieldBot_Shield": [
+   {
+    "type": "split",
+    "part": "ShieldBot_Grip",
+    "box": [
+     [
+      -1,
+      -1,
+      0.85
+     ],
+     [
+      -0.556,
+      0,
+      1.64
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     -0.065,
+     0,
+     0
+    ]
+   }
+  ],
+  "ShieldBot_Grip": [
+   {
+    "type": "stretch",
+    "axis": "x",
+    "from": -0.585,
+    "by": 0.16,
+    "z": [
+     [
+      0.98,
+      1.075
+     ],
+     [
+      1.425,
+      1.52
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "center": [
+     -0.62,
+     -0.73,
+     1.24
+    ],
+    "turn": -90,
+    "d": [
+     0.62,
+     0.27,
+     0.33
+    ]
+   },
+   {
+    "type": "join",
+    "into": "ShieldBot_Shield"
+   }
+  ]
+ },
+ "tpose": {
+  "shoulder": [
+   0.66,
+   0,
+   2.39
+  ],
+  "elbow": [
+   0.655,
+   0,
+   1.97
+  ],
+  "wrist": [
+   0.645,
+   -0.37,
+   1.95
+  ],
+  "upper": [
+   "UpperArm"
+  ],
+  "fore": [
+   "Forearm"
+  ],
+  "hand": {
+   "parts": [
+    "Hand"
+   ],
+   "at": [
+    0.645,
+    -0.37,
+    1.95
+   ],
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "palm": [
+    -1,
+    0,
+    0
+   ],
+   "out": 0
+  },
+  "held": {
+   "Shield": {
+    "grip": [
+     0,
+     -0.46,
+     1.57
+    ],
+    "to": [
+     0.64,
+     -0.545,
+     1.93
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "flat": [
+     1,
+     0,
+     0
+    ],
+    "yaw": 90,
+    "roll": 0
+   }
+  },
+  "hand_length": 0.29
+ },
+ "extra_bones": {
+  "Shield": {
+   "bone": "Hand.L",
+   "head": [
+    1.626,
+    -0.02,
+    2.395
+   ],
+   "tail": [
+    1.626,
+    -0.42,
+    2.395
+   ]
+  }
+ },
+ "parts": {
+  "ShieldBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "ShieldBot_Torso": {
+   "mode": "bend",
+   "axis": "z",
+   "bones": [
+    "Spine",
+    "Chest",
+    "UpperChest"
+   ],
+   "at": [
+    2.02,
+    2.17
+   ],
+   "width": 0.12
+  },
+  "ShieldBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "ShieldBot_Chimney": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "ShieldBot_Shield": {
+   "mode": "rigid",
+   "bone": "Shield"
+  },
+  "ShieldBot_Pauldron.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "ShieldBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "ShieldBot_Forearm.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "ShieldBot_Hand.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "ShieldBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "ShieldBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "ShieldBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.17
+   ],
+   "width": 0.05
+  },
+  "ShieldBot_Pauldron.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "ShieldBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "ShieldBot_Forearm.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "ShieldBot_Hand.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "ShieldBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "ShieldBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "ShieldBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.17
+   ],
+   "width": 0.05
+  }
+ }
+}
