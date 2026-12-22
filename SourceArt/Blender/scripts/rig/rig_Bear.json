@@ -1,0 +1,22 @@
+{
+ "unit": "Bear", "stem": "BST_BS_UNIT_Bear", "body": "Bear_Body",
+ "joints": {
+  "Hips": [0, 0.06, 1.10], "Spine": [0, 0.06, 1.30], "Chest": [0, 0.07, 1.52], "UpperChest": [0, 0.08, 1.74],
+  "Neck": [0, 0.08, 1.98], "Head": [0, 0.05, 2.10], "HeadTop": [0, 0.05, 2.40],
+  "Shoulder": [0.12, 0.10, 1.88], "UpperArm": [0.40, 0.12, 1.87], "LowerArm": [0.80, 0.12, 1.86], "Hand": [1.14, 0.09, 1.85], "HandTip": [1.32, 0.05, 1.83],
+  "UpperLeg": [0.20, 0.06, 1.05], "LowerLeg": [0.27, 0.05, 0.72], "Foot": [0.31, 0.10, 0.15], "Toes": [0.33, -0.12, 0.03], "ToesTip": [0.33, -0.30, 0.03]
+ },
+ "parts": {
+  "Bear_Belt": {"mode": "rigid", "bone": "Hips"},
+  "Bear_ChestArmor": {"mode": "rigid", "bone": "UpperChest"},
+  "Bear_Necklace": {"mode": "rigid", "bone": "UpperChest"},
+  "Bear_Pauldron.L": {"mode": "rigid", "bone": "Shoulder.L"}, "Bear_Pauldron.R": {"mode": "rigid", "bone": "Shoulder.R"},
+  "Bear_Bracer.L": {"mode": "rigid", "bone": "LowerArm.L"}, "Bear_Bracer.R": {"mode": "rigid", "bone": "LowerArm.R"},
+  "Bear_ShinGuard.L": {"mode": "rigid", "bone": "LowerLeg.L"}, "Bear_ShinGuard.R": {"mode": "rigid", "bone": "LowerLeg.R"},
+  "Bear_Hammer": {"mode": "rigid", "bone": "Hand.R"},
+  "Bear_Cloak": {"mode": "cloth", "bone": "UpperChest", "pin": 0.12},
+  "Bear_BackFlap": {"mode": "cloth", "bone": "Hips", "pin": 0.10},
+  "Bear_FrontFlap": {"mode": "cloth", "bone": "Hips", "pin": 0.10},
+  "Bear_SideFlap.L": {"mode": "cloth", "bone": "Hips", "pin": 0.12}, "Bear_SideFlap.R": {"mode": "cloth", "bone": "Hips", "pin": 0.12}
+ }
+}

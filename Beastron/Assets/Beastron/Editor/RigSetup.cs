@@ -1,0 +1,144 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Beastron.EditorTools
+{
+    /// <summary>
+    /// Turns a rigged unit FBX (exported by SourceArt/Blender/scripts/rig/rig_humanoid.py) into a prefab:
+    /// Humanoid avatar, shared material, and a Cloth component on every part that carries the "Cloth" vertex colour
+    /// (red = how far the vertex may move; 0 = pinned).
+    /// </summary>
+    public static class RigSetup
+    {
+        public const float MaxClothDistance = 0.6f;
+
+        public static string Setup(string fbxPath, string prefabPath, string scenePath)
+        {
+            var log = new System.Text.StringBuilder();
+            var imp = (ModelImporter)AssetImporter.GetAtPath(fbxPath);
+            imp.animationType = ModelImporterAnimationType.Human;
+            imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            imp.importAnimation = false;
+            imp.importBlendShapes = false;
+            imp.isReadable = true; // Cloth setup reads vertex colours
+            imp.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
+            imp.SearchAndRemapMaterials(ModelImporterMaterialName.BasedOnMaterialName, ModelImporterMaterialSearch.Everywhere);
+            imp.SaveAndReimport();
+
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
+            var avatar = AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<Avatar>().FirstOrDefault();
+            log.AppendLine($"avatar valid={avatar != null && avatar.isValid} human={avatar != null && avatar.isHuman}");
+
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(model);
+            go.name = System.IO.Path.GetFileNameWithoutExtension(prefabPath);
+            var animator = go.GetComponent<Animator>();
+            var colliders = BuildColliders(animator, log);
+
+            foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                var mesh = smr.sharedMesh;
+                var colors = mesh.colors;
+                smr.updateWhenOffscreen = true;
+                if (colors.Length == 0) continue;
+                var cloth = smr.gameObject.AddComponent<Cloth>();
+                var byPos = new Dictionary<Vector3Int, float>();
+                var verts = mesh.vertices;
+                // Cloth.vertices are expressed in the root bone's space; the instance is still in its bind pose here.
+                var root = smr.rootBone != null ? smr.rootBone : smr.transform;
+                var toCloth = root.worldToLocalMatrix * smr.transform.localToWorldMatrix;
+                for (int i = 0; i < verts.Length; i++)
+                {
+                    var k = Key(toCloth.MultiplyPoint3x4(verts[i]));
+                    if (!byPos.TryGetValue(k, out float f) || colors[i].r < f) byPos[k] = colors[i].r;
+                }
+                var cv = cloth.vertices;
+                var co = new ClothSkinningCoefficient[cv.Length];
+                int pinned = 0, missed = 0;
+                for (int i = 0; i < cv.Length; i++)
+                {
+                    if (!byPos.TryGetValue(Key(cv[i]), out float f))
+                    {
+                        // rounding put the two copies in different cells: take the closest mesh vertex
+                        missed++;
+                        float best = float.MaxValue;
+                        for (int j = 0; j < verts.Length; j++)
+                        {
+                            float d = (toCloth.MultiplyPoint3x4(verts[j]) - cv[i]).sqrMagnitude;
+                            if (d < best) { best = d; f = colors[j].r; }
+                        }
+                    }
+                    co[i].maxDistance = f * MaxClothDistance;
+                    co[i].collisionSphereDistance = float.MaxValue;
+                    if (f <= 0f) pinned++;
+                }
+                cloth.coefficients = co;
+                cloth.capsuleColliders = colliders;
+                cloth.stretchingStiffness = 0.9f;
+                cloth.bendingStiffness = 0.6f;
+                cloth.damping = 0.25f;
+                cloth.friction = 0.3f;
+                cloth.worldVelocityScale = 0.5f;
+                cloth.worldAccelerationScale = 0.5f;
+                cloth.useGravity = true;
+                log.AppendLine($"cloth {smr.name}: {cv.Length} particles, {pinned} pinned, {missed} matched by distance, mesh verts {verts.Length}");
+            }
+
+            go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
+            var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
+            Object.DestroyImmediate(go);
+            log.AppendLine($"prefab {prefabPath} renderers={prefab.GetComponentsInChildren<SkinnedMeshRenderer>().Length}");
+
+            if (!string.IsNullOrEmpty(scenePath))
+            {
+                var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Additive);
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                inst.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+                inst.GetComponent<Beastron.Dev.RigTestMotion>().enabled = true;
+                var floor = GameObject.CreatePrimitive(PrimitiveType.Plane);
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(floor, scene);
+                floor.transform.localScale = Vector3.one * 2f;
+                foreach (var cam in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Camera>()))
+                {
+                    cam.transform.position = new Vector3(2.6f, 1.9f, -4.2f);
+                    cam.transform.LookAt(new Vector3(0f, 1.2f, 0f));
+                }
+                EditorSceneManager.SaveScene(scene, scenePath);
+                EditorSceneManager.CloseScene(scene, true);
+                log.AppendLine($"scene {scenePath}");
+            }
+            return log.ToString();
+        }
+
+        static Vector3Int Key(Vector3 p) => new Vector3Int(Mathf.RoundToInt(p.x * 2000f), Mathf.RoundToInt(p.y * 2000f), Mathf.RoundToInt(p.z * 2000f));
+
+        // Capsules the cloth collides with: legs and torso.
+        static CapsuleCollider[] BuildColliders(Animator a, System.Text.StringBuilder log)
+        {
+            var list = new List<CapsuleCollider>();
+            void Add(HumanBodyBones from, HumanBodyBones to, float radius)
+            {
+                var f = a.GetBoneTransform(from); var t = a.GetBoneTransform(to);
+                if (f == null || t == null) { log.AppendLine($"no bone for collider {from}->{to}"); return; }
+                var g = new GameObject("ClothCollider_" + from);
+                g.transform.SetParent(f, false);
+                Vector3 d = t.position - f.position;
+                g.transform.position = f.position + d * 0.5f;
+                g.transform.rotation = Quaternion.LookRotation(d.normalized);
+                var c = g.AddComponent<CapsuleCollider>();
+                c.direction = 2; c.radius = radius; c.height = d.magnitude + radius * 2f; c.isTrigger = true;
+                list.Add(c);
+            }
+            Add(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, 0.19f);
+            Add(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, 0.19f);
+            Add(HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, 0.17f);
+            Add(HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, 0.17f);
+            Add(HumanBodyBones.Hips, HumanBodyBones.Chest, 0.30f);
+            Add(HumanBodyBones.Chest, HumanBodyBones.Neck, 0.30f);
+            return list.ToArray();
+        }
+    }
+}

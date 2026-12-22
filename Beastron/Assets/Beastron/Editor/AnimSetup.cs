@@ -1,0 +1,87 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Beastron.EditorTools
+{
+    /// <summary>Imports Mixamo clips (FBX for Unity, without skin) as Humanoid animations and builds a demo controller that plays them in a row.</summary>
+    public static class AnimSetup
+    {
+        public const string Folder = "Assets/Beastron/Art/Shared/Animations/Mixamo";
+        static readonly string[] Looping = { "Idle", "Walking", "Run" };
+
+        public static string ImportClips()
+        {
+            var log = new System.Text.StringBuilder();
+            foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { Folder }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var imp = (ModelImporter)AssetImporter.GetAtPath(path);
+                string name = System.IO.Path.GetFileNameWithoutExtension(path).Replace("Mixamo@", "");
+                bool loop = Looping.Any(name.Contains);
+                imp.animationType = ModelImporterAnimationType.Human;
+                imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                imp.materialImportMode = ModelImporterMaterialImportMode.None;
+                imp.importAnimation = true;
+                var clips = imp.defaultClipAnimations;
+                foreach (var c in clips)
+                {
+                    c.name = name;
+                    c.loopTime = loop;
+                    c.lockRootRotation = true; c.keepOriginalOrientation = true;
+                    c.lockRootHeightY = true; c.keepOriginalPositionY = true;
+                    c.lockRootPositionXZ = loop; c.keepOriginalPositionXZ = true;
+                }
+                imp.clipAnimations = clips;
+                imp.SaveAndReimport();
+                var avatar = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Avatar>().FirstOrDefault();
+                var clip = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__preview"));
+                log.AppendLine($"{name}: human={(avatar != null && avatar.isValid && avatar.isHuman)} clip={(clip != null ? clip.length.ToString("F2") + "s" : "none")} loop={loop}");
+            }
+            return log.ToString();
+        }
+
+        /// <summary>Controller that plays the given clips one after another, for checking a rig.</summary>
+        public static string BuildDemoController(string controllerPath, string[] order, string prefabPath, string scenePath)
+        {
+            var all = AssetDatabase.FindAssets("t:Model", new[] { Folder }).Select(AssetDatabase.GUIDToAssetPath)
+                .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>()).Where(c => !c.name.StartsWith("__preview")).ToDictionary(c => c.name);
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(controllerPath));
+            AssetDatabase.DeleteAsset(controllerPath);
+            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+            var sm = ctrl.layers[0].stateMachine;
+            var states = new List<AnimatorState>();
+            foreach (var n in order)
+            {
+                var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
+            }
+            for (int i = 0; i < states.Count; i++)
+            {
+                var t = states[i].AddTransition(states[(i + 1) % states.Count]);
+                bool loop = all[order[i]].isLooping;
+                t.hasExitTime = true; t.duration = 0.25f; t.hasFixedDuration = true;
+                t.exitTime = loop ? Mathf.Max(1f, Mathf.Round(2.5f / all[order[i]].length)) : 0.9f;
+            }
+            sm.defaultState = states[0];
+
+            var prefab = PrefabUtility.LoadPrefabContents(prefabPath);
+            var anim = prefab.GetComponent<Animator>();
+            anim.runtimeAnimatorController = ctrl; anim.applyRootMotion = false;
+            PrefabUtility.SaveAsPrefabAsset(prefab, prefabPath);
+            PrefabUtility.UnloadPrefabContents(prefab);
+
+            if (!string.IsNullOrEmpty(scenePath))
+            {
+                var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+                foreach (var m in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Beastron.Dev.RigTestMotion>(true))) m.enabled = false;
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+                EditorSceneManager.CloseScene(scene, true);
+            }
+            return $"controller {controllerPath} states={states.Count} total={order.Sum(n => all[n].length):F1}s";
+        }
+    }
+}
