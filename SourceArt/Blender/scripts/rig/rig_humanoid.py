@@ -9,6 +9,7 @@
   extra_bones (top level) {name: {"bone","head","tail"}}: a bone of its own for a held weapon, so Unity can turn it apart from the hand (UprightWeapon)
   cloth     follows one bone; vertex colour 'Cloth' red channel = how free the vertex is (0 pinned at the top edge, 1 fully free)
             -> read in Unity to fill Cloth.coefficients
+            optional with "cloth" zones: "legs": {"share":f,"z":[none,full],"x":m} lets a loincloth's rest pose follow both thighs (changing over from right to left across -x..x)
   bend      a hard part that flexes in places (robot waist, toes): {"axis":"z","bones":[a,b,c],"at":[ab,bc],"width":m}, smooth change-over around each `at`
   no "body": a robot made of separate parts only; "tpose": see tpose_parts.py
 args: <unit>_GR.blend(open) -- rig_<Unit>.json out.blend [out.fbx]"""
@@ -109,6 +110,12 @@ def zones(o,p):
     ca=o.data.color_attributes.new('Cloth','FLOAT_COLOR','POINT')
     for i,f in enumerate(free): ca.data[i].color=(f,0,0,1)
     print('RIG cloth zones',o.name,'pinned',int((free==0).sum()),'of',len(free),flush=True)
+def legs(o,p):
+    P=np.array([o.matrix_world@v.co for v in o.data.vertices]); c=p['legs']; f=c['share']*(1-smooth(P[:,2],c['z'][1],c['z'][0])); l=smooth(P[:,0],-c['x'],c['x'])
+    for n,w in ((p['bone'],1-f),('UpperLeg.L',f*l),('UpperLeg.R',f*(1-l))):
+        g=o.vertex_groups.new(name=n)
+        for i in np.nonzero(w>1e-3)[0]: g.add([int(i)],float(w[i]),'REPLACE')
+    print('RIG legs',o.name,'share %.2f'%c['share'],flush=True)
 bpy.ops.object.select_all(action='DESELECT')
 for name,p in C['parts'].items():
     o=bpy.data.objects[name]; mw=o.matrix_world.copy(); o.parent=ar; o.matrix_world=mw
@@ -116,7 +123,8 @@ for name,p in C['parts'].items():
     m=o.modifiers.new('Armature','ARMATURE'); m.object=ar; o['rig_mode']=p['mode']
     if p['mode'] in('skin','cloth') and 'cloth' in p:
         zones(o,p)
-        if p['mode']=='cloth': o.vertex_groups.new(name=p['bone']).add(list(range(len(o.data.vertices))),1.0,'REPLACE')
+        if p['mode']=='cloth' and 'legs' in p: legs(o,p)
+        elif p['mode']=='cloth': o.vertex_groups.new(name=p['bone']).add(list(range(len(o.data.vertices))),1.0,'REPLACE')
     if p['mode']=='skin': skin(o,p)
     if p['mode']=='skin' or 'cloth' in p: continue
     if p['mode']=='bend':

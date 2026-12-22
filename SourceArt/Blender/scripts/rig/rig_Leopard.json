@@ -1,0 +1,36 @@
+{
+ "unit": "Leopard", "stem": "BST_BS_UNIT_Leopard", "body": "Leopard_Body",
+ "offset": [0, 0.42, 0],
+ "joints": {
+  "Hips": [0, 0.02, 1.02], "Spine": [0, 0.0, 1.13], "Chest": [0, -0.005, 1.26], "UpperChest": [0, 0.02, 1.39],
+  "Neck": [0, 0.04, 1.55], "Head": [0, 0.01, 1.65], "HeadTop": [0, 0.0, 1.85],
+  "Shoulder": [0.04, 0.02, 1.50], "UpperArm": [0.165, 0.02, 1.49], "LowerArm": [0.48, 0.026, 1.462], "Hand": [0.745, -0.025, 1.46], "HandTip": [0.90, -0.03, 1.455],
+  "UpperLeg": [0.10, 0.01, 0.98], "LowerLeg": [0.16, -0.025, 0.62], "Foot": [0.207, 0.055, 0.18], "Toes": [0.235, -0.055, 0.04], "ToesTip": [0.25, -0.135, 0.03]
+ },
+ "body_chain": {"prefix": "Tail", "bone": "Hips", "points": [[0, 0.13, 1.08], [0, 0.34, 1.035], [0, 0.52, 0.93], [0, 0.69, 0.74], [0, 0.86, 0.48], [0, 1.08, 0.25]], "y": [0.14, 0.22], "z": [0, 0.1]},
+ "fit": {
+  "Leopard_Body": [
+   {"type": "curl", "x": 0.845, "z": 1.457, "r": 0.034, "max": 165},
+   {"type": "tuck", "under": "Leopard_HoodMantle", "margin": 0.006, "zones": [{"point": [0, 0.0, 1.70], "zmin": 1.70, "max": 0.3}]},
+   {"type": "tuck", "under": "Leopard_Mask", "margin": 0.005, "zones": [{"axis": "z", "at": [0, 0.0], "z": [1.48, 1.6], "x": 0.14, "max": 0.05}, {"axis": "z", "at": [0, 0.0], "z": [1.6, 1.76], "x": 0.14, "max": 0.05, "ymin": 0.1}]},
+   {"type": "tuck", "under": "Leopard_Vest", "margin": 0.005, "zones": [{"axis": "z", "at": [0, 0.0], "z": [1.12, 1.5], "x": 0.18, "max": 0.06}]}],
+  "Leopard_Loincloth": {"type": "over", "body": "Leopard_Body", "axis": "z", "center": [[0.9, 0, 0.02], [1.15, 0, 0.0]], "range": [0.88, 1.14], "gap": 0.003, "cap": 0.2},
+  "Leopard_Belt": {"type": "over", "body": "Leopard_Body", "axis": "z", "center": [[1.0, 0, 0.0]], "range": [1.12, 1.165], "gap": 0.015, "cap": 0.2, "snug": true, "grid": [3, 48]},
+  "Leopard_ShinWrap.L": [{"type": "move", "d": [0.005, 0.038, 0]}, {"type": "over", "body": "Leopard_Body", "axis": "z", "center": [[0.25, 0.204, 0.045], [0.35, 0.197, 0.038], [0.5, 0.183, 0.037]], "gap": 0.005, "cap": 0.13}],
+  "Leopard_ShinWrap.R": [{"type": "move", "d": [-0.005, 0.038, 0]}, {"type": "over", "body": "Leopard_Body", "axis": "z", "center": [[0.25, -0.204, 0.045], [0.35, -0.197, 0.038], [0.5, -0.183, 0.037]], "gap": 0.005, "cap": 0.13}],
+  "Leopard_Bracer.L": [{"type": "move", "d": [-0.055, 0.004, 0.012]}, {"type": "over", "body": "Leopard_Body", "axis": "x", "center": [[0.5, 0.024, 1.461], [0.58, 0.01, 1.461], [0.66, -0.008, 1.463], [0.74, -0.026, 1.46]], "range": [0.52, 0.70], "gap": 0.004, "cap": 0.07, "snug": true}],
+  "Leopard_Bracer.R": [{"type": "move", "d": [0.055, 0.004, 0.012]}, {"type": "over", "body": "Leopard_Body", "axis": "x", "center": [[-0.74, -0.026, 1.46], [-0.66, -0.008, 1.463], [-0.58, 0.01, 1.461], [-0.5, 0.024, 1.461]], "range": [-0.70, -0.52], "gap": 0.004, "cap": 0.07, "snug": true}],
+  "Leopard_Dagger.L": {"type": "hold", "grip": [0.9, -0.03, 1.435], "axis": [0, 0, -1], "edge": [1, 0, 0], "to": [0.848, -0.03, 1.422], "dir": [0.2, -1, 0], "edge_to": [1, 0, 0]},
+  "Leopard_Dagger.R": {"type": "hold", "grip": [0.9, -0.03, 1.435], "axis": [0, 0, -1], "edge": [1, 0, 0], "to": [0.848, -0.03, 1.422], "dir": [0.2, -1, 0], "edge_to": [1, 0, 0]}
+ },
+ "parts": {
+  "Leopard_Vest": {"mode": "skin", "hips_below": [1.1, 1.18]},
+  "Leopard_Mask": {"mode": "skin"},
+  "Leopard_HoodMantle": {"mode": "skin", "cloth": [{"z": [1.48, 1.27], "max": 0.15}]},
+  "Leopard_Loincloth": {"mode": "cloth", "bone": "Hips", "cloth": [{"z": [1.06, 0.62], "max": 0.2}], "legs": {"share": 0.92, "z": [1.04, 0.86], "x": 0.08}},
+  "Leopard_Belt": {"mode": "rigid", "bone": "Hips"},
+  "Leopard_Bracer.L": {"mode": "rigid", "bone": "LowerArm.L"}, "Leopard_Bracer.R": {"mode": "rigid", "bone": "LowerArm.R"},
+  "Leopard_ShinWrap.L": {"mode": "rigid", "bone": "LowerLeg.L"}, "Leopard_ShinWrap.R": {"mode": "rigid", "bone": "LowerLeg.R"},
+  "Leopard_Dagger.L": {"mode": "rigid", "bone": "Hand.L"}, "Leopard_Dagger.R": {"mode": "rigid", "bone": "Hand.R"}
+ }
+}

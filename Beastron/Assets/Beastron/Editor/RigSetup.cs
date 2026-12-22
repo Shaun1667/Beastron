@@ -16,6 +16,8 @@ namespace Beastron.EditorTools
         public const float MaxClothDistance = 0.6f;
         /// <summary>Collider radii are tuned for the Bear (scale 1); slimmer units pass a smaller scale.</summary>
         public static float ColliderScale = 1f;
+        /// <summary>Stiffer, more damped cloth with a finer solver step, for narrow panels that crumple in fast clips.</summary>
+        public static bool CalmCloth = false;
 
         /// <summary>Creates M_&lt;unit&gt; in &lt;unitFolder&gt;/Materials from a template material and the unit's three textures, copying the template textures' import settings.</summary>
         public static string SetupMaterial(string unit, string unitFolder, string templateMatPath)
@@ -108,6 +110,7 @@ namespace Beastron.EditorTools
                 cloth.stretchingStiffness = 0.9f;
                 cloth.bendingStiffness = 0.6f;
                 cloth.damping = 0.25f;
+                if (CalmCloth) { cloth.stretchingStiffness = 1f; cloth.bendingStiffness = 0.95f; cloth.damping = 0.4f; cloth.clothSolverFrequency = 240f; }
                 cloth.friction = 0.3f;
                 cloth.worldVelocityScale = 0.5f;
                 cloth.worldAccelerationScale = 0.5f;

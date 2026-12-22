@@ -5,7 +5,12 @@
   {"type":"tuck","under":cloth,"margin":m,"zones":[...]}   press this part inside `cloth` wherever it sticks out; a zone is
         {"axis":"z","at":[x,y],"z":[lo,hi],"x":max} | {"axis":"x","at":[y,z],"x":[lo,hi]} (both arms) | {"point":[x,y,z],"zmin":z}, with "max" = deepest press and
         "ymin" = skip directions facing further forward than this (-1 front .. 1 back; for open-fronted coats)
-  {"type":"tail_root","to":[x,y,z],"angle":[root,rest],"bend":m,"taper":f}   seat a hanging tail's cut end at `to` inside the body and bend it back down over `bend` metres"""
+  {"type":"tail_root","to":[x,y,z],"angle":[root,rest],"bend":m,"taper":f}   seat a hanging tail's cut end at `to` inside the body and bend it back down over `bend` metres
+  {"type":"over","body":..,"axis":"z"|"x","center":[[t,u,v],...],"range":[lo,hi],"gap":m,"cap":r,"snug":bool}   push a ring, sleeve or skirt out until its inner side clears the body by `gap`,
+        measured around the limb's centre line (t along the axis; u,v = x,y or y,z); snug = also pull it in; cap = largest body radius to believe
+  {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
+  {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
+"offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -76,8 +81,35 @@ def tuck(o,c):
             if h[0] is None or r-h[3]>mx: continue
             nr=max(h[3]-m,.2*r); deep=max(deep,r-nr); P[i]=q+(p-q)*nr/r; tot+=1
     write(o,P); print('FIT tuck',o.name,'under',c['under'],'verts',tot,'deepest %.3f'%deep,flush=True)
+def over(o,c):
+    B,K=tree(bpy.data.objects[c['body']]),tree(o); P=world(o); ax='xyz'.index(c['axis']); u,v=[i for i in range(3) if i!=ax]; cl=np.array(c['center'],float); cap=c.get('cap',9); lo,hi=c.get('range',[P[:,ax].min()+.004,P[:,ax].max()-.004])
+    cen=lambda t:(np.interp(t,cl[:,0],cl[:,1]),np.interp(t,cl[:,0],cl[:,2])); nt,na=c.get('grid',[14,48]); T=np.linspace(lo,hi,nt); S=np.full((nt,na),np.nan)
+    for i,t in enumerate(T):
+        for k in range(na):
+            a=2*math.pi*k/na; q=np.zeros(3); d=np.zeros(3); q[ax]=t; q[u],q[v]=cen(t); d[u],d[v]=math.cos(a),math.sin(a); hb=B.ray_cast(Vector(q),Vector(d),cap); hk=K.ray_cast(Vector(q),Vector(d),3)
+            if hk[0] is not None and hb[0] is not None: S[i,k]=hb[3]+c.get('gap',.004)-hk[3]
+    for i in range(nt):
+        ok=~np.isnan(S[i])
+        if ok.any(): S[i]=np.interp(np.arange(na),np.nonzero(ok)[0],S[i,ok],period=na)
+    ok=~np.isnan(S[:,0])
+    for k in range(na): S[:,k]=np.interp(np.arange(nt),np.nonzero(ok)[0],S[ok,k])
+    if not c.get('snug'): S=np.maximum(S,0)
+    pad=lambda M:np.pad(np.pad(M,((1,1),(0,0)),'edge'),((0,0),(1,1)),'wrap'); nb=lambda M:[pad(M)[1+i:1+i+nt,1+j:1+j+na] for i in(-1,0,1) for j in(-1,0,1)]
+    S=np.mean(nb(np.max(nb(S),0)),0)
+    cu,cv=cen(P[:,ax]); du,dv=P[:,u]-cu,P[:,v]-cv; r=np.hypot(du,dv).clip(1e-6); a=(np.arctan2(dv,du)/(2*math.pi)*na)%na; t=np.clip((P[:,ax]-lo)/(hi-lo),0,1)*(nt-1); i0=np.minimum(t.astype(int),nt-2); f=t-i0; k0=a.astype(int)%na; g=a-np.floor(a); k1=(k0+1)%na
+    s=(S[i0,k0]*(1-g)+S[i0,k1]*g)*(1-f)+(S[i0+1,k0]*(1-g)+S[i0+1,k1]*g)*f; P[:,u]+=du/r*s; P[:,v]+=dv/r*s; write(o,P); print('FIT over',o.name,'shift %.3f..%.3f'%(s.min(),s.max()),flush=True)
+def curl(o,c):
+    P=world(o); x0,z0,R=c['x'],c['z'],c['r']; mx=math.radians(c.get('max',170)); s=np.abs(P[:,0])-x0; m=(s>0)&(np.abs(P[:,2]-z0)<.12); s=s[m]; h=P[m,2]-z0; t=np.minimum(s/R,mx); rest=s-t*R; h=np.maximum(h,-R*.6)
+    P[m,0]=np.sign(P[m,0])*(x0+(R+h)*np.sin(t)+rest*np.cos(t)); P[m,2]=z0-R+(R+h)*np.cos(t)-rest*np.sin(t); write(o,P); print('FIT curl',o.name,'verts',int(m.sum()),'most %.0f deg'%math.degrees(t.max()),flush=True)
+def hold(o,c):
+    k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
+    def frame(a,e): a=np.array(a,float); a/=np.linalg.norm(a); e=np.array(e,float); e-=a*(e@a); e/=np.linalg.norm(e); return np.stack([a,e,np.cross(a,e)],1)
+    R=frame(c['dir'],c['edge_to'])@frame(c['axis'],c['edge']).T; write(o,(((world(o)*k-np.array(c['grip']))@R.T)+np.array(c['to']))*k); print('FIT hold',o.name,flush=True)
 def apply(C):
     bpy.context.view_layer.update()
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside}
+    if 'offset' in C:
+        for o in bpy.data.objects:
+            if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n],c)
