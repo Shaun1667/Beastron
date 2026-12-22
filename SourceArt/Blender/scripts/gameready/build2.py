@@ -3,6 +3,9 @@ import bpy,sys,math,heapq,json,time,bmesh,glob,numpy as np
 from mathutils import Vector
 a=sys.argv[sys.argv.index('--')+1:]; pat,out,tris=a[0],a[1],int(a[2]); mult={k[4:]:len(v) for k,v in json.load(open(a[3])).items()}
 bz=lambda n: 2.0 if 'Body' in n else 1.4 if 'Head' in n else 1.3 if 'Hand' in n else 1.0
+# GR_BOOST="Reactor=3,Grill=2" gives named parts a larger share of the triangle budget (fine wire work needs it)
+import os; BOOST=[kv.split('=') for kv in os.environ.get('GR_BOOST','').split(',') if '=' in kv]; bz0=bz
+bz=lambda n: bz0(n)*next((float(v) for k,v in BOOST if k in n),1.0)
 bpy.ops.wm.read_factory_settings(use_empty=True); t=time.time(); P=[]
 for f in glob.glob(pat):
     with bpy.data.libraries.load(f) as (s,d): d.objects=list(s.objects)
