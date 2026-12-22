@@ -55,6 +55,7 @@ namespace Beastron.EditorTools
             imp.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
             imp.SearchAndRemapMaterials(ModelImporterMaterialName.BasedOnMaterialName, ModelImporterMaterialSearch.Everywhere);
             imp.SaveAndReimport();
+            MapMissingBones(imp, fbxPath, log);
 
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
             var avatar = AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<Avatar>().FirstOrDefault();
@@ -114,6 +115,10 @@ namespace Beastron.EditorTools
                 log.AppendLine($"cloth {smr.name}: {cv.Length} particles, {pinned} pinned, {missed} matched by distance, mesh verts {verts.Length}");
             }
 
+            // robots have no cloth: drop the colliders that only cloth uses
+            if (go.GetComponentInChildren<Cloth>() == null)
+                foreach (var c in colliders) Object.DestroyImmediate(c.gameObject);
+
             // extra bone chains (tails): a bone named <Prefix>1 that is not part of the humanoid skeleton gets a SpringChain
             foreach (var t in go.GetComponentsInChildren<Transform>())
             {
@@ -157,6 +162,22 @@ namespace Beastron.EditorTools
                 log.AppendLine($"scene {scenePath}");
             }
             return log.ToString();
+        }
+
+        // Unity's automatic mapping sometimes skips an optional bone (a robot's short neck); our bones carry Unity's own names, so add it by name.
+        static void MapMissingBones(ModelImporter imp, string fbxPath, System.Text.StringBuilder log)
+        {
+            var d = imp.humanDescription;
+            if (d.human.Length == 0 || d.skeleton.Length == 0) { log.AppendLine("no stored bone mapping to complete"); return; }
+            var human = d.human.ToList();
+            foreach (var bone in new[] { "Chest", "UpperChest", "Neck", "LeftShoulder", "RightShoulder", "LeftToes", "RightToes" })
+            {
+                if (human.Any(h => h.humanName == bone || h.boneName == bone) || !d.skeleton.Any(b => b.name == bone)) continue;
+                human.Add(new HumanBone { humanName = bone, boneName = bone, limit = new HumanLimit { useDefaultValues = true } });
+                log.AppendLine("mapped bone " + bone);
+            }
+            if (human.Count == d.human.Length) return;
+            d.human = human.ToArray(); imp.humanDescription = d; imp.SaveAndReimport();
         }
 
         static Vector3Int Key(Vector3 p) => new Vector3Int(Mathf.RoundToInt(p.x * 2000f), Mathf.RoundToInt(p.y * 2000f), Mathf.RoundToInt(p.z * 2000f));

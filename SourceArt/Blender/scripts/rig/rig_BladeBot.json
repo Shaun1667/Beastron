@@ -1,0 +1,251 @@
+{
+ "unit": "BladeBot",
+ "stem": "BST_RB_UNIT_BladeBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.54
+  ],
+  "Spine": [
+   0,
+   0,
+   1.68
+  ],
+  "Chest": [
+   0,
+   0,
+   1.8
+  ],
+  "UpperChest": [
+   0,
+   0,
+   1.95
+  ],
+  "Neck": [
+   0,
+   0.01,
+   2.25
+  ],
+  "Head": [
+   0,
+   0.01,
+   2.34
+  ],
+  "HeadTop": [
+   0,
+   0,
+   2.68
+  ],
+  "Shoulder": [
+   0.1,
+   0.02,
+   2.15
+  ],
+  "UpperLeg": [
+   0.22,
+   0.01,
+   1.51
+  ],
+  "LowerLeg": [
+   0.245,
+   0,
+   0.96
+  ],
+  "Foot": [
+   0.271,
+   0.085,
+   0.32
+  ],
+  "Toes": [
+   0.271,
+   -0.03,
+   0.1
+  ],
+  "ToesTip": [
+   0.271,
+   -0.27,
+   0.05
+  ]
+ },
+ "tpose": {
+  "shoulder": [
+   0.42,
+   0,
+   2.145
+  ],
+  "elbow": [
+   0.42,
+   -0.004,
+   1.75
+  ],
+  "wrist": [
+   0.43,
+   -0.105,
+   1.29
+  ],
+  "upper": [
+   "UpperArm"
+  ],
+  "fore": [
+   "Forearm"
+  ],
+  "hand": {
+   "parts": [
+    "Hand"
+   ],
+   "at": [
+    0.455,
+    0.045,
+    1.25
+   ],
+   "dir": [
+    -0.303,
+    -0.673,
+    -0.675
+   ],
+   "palm": [
+    0.17,
+    0.658,
+    -0.733
+   ],
+   "out": 0.02
+  },
+  "held": {
+   "Blade": {
+    "grip": [
+     0.418,
+     -0.037,
+     1.148
+    ],
+    "axis": [
+     0.287,
+     -0.709,
+     -0.644
+    ],
+    "flat": [
+     0.926,
+     0.377,
+     0
+    ],
+    "yaw": 45,
+    "roll": 0
+   }
+  },
+  "hand_length": 0.25
+ },
+ "parts": {
+  "BladeBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "BladeBot_Torso": {
+   "mode": "bend",
+   "axis": "z",
+   "bones": [
+    "Spine",
+    "Chest",
+    "UpperChest"
+   ],
+   "at": [
+    1.78,
+    1.93
+   ],
+   "width": 0.12
+  },
+  "BladeBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "BladeBot_Booster.L": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "BladeBot_Booster.R": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "BladeBot_ShoulderPlate.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "BladeBot_ShoulderPlate.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "BladeBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "BladeBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "BladeBot_Forearm.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "BladeBot_Forearm.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "BladeBot_Hand.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "BladeBot_Hand.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "BladeBot_Blade.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "BladeBot_Blade.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "BladeBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "BladeBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "BladeBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "BladeBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "BladeBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.04
+   ],
+   "width": 0.05
+  },
+  "BladeBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.04
+   ],
+   "width": 0.05
+  }
+ }
+}

@@ -9,12 +9,14 @@
   extra_bones (top level) {name: {"bone","head","tail"}}: a bone of its own for a held weapon, so Unity can turn it apart from the hand (UprightWeapon)
   cloth     follows one bone; vertex colour 'Cloth' red channel = how free the vertex is (0 pinned at the top edge, 1 fully free)
             -> read in Unity to fill Cloth.coefficients
+  bend      a hard part that flexes in places (robot waist, toes): {"axis":"z","bones":[a,b,c],"at":[ab,bc],"width":m}, smooth change-over around each `at`
+  no "body": a robot made of separate parts only; "tpose": see tpose_parts.py
 args: <unit>_GR.blend(open) -- rig_<Unit>.json out.blend [out.fbx]"""
 import bpy,sys,os,json,math,numpy as np
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import fit_parts
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import fit_parts,tpose_parts
 from mathutils import Vector
-a=sys.argv[sys.argv.index('--')+1:]; C=json.load(open(a[0],encoding='utf8')); outb=a[1]; fbx=a[2] if len(a)>2 else None; J={k:Vector(v) for k,v in C['joints'].items()}
-fit_parts.apply(C)
+a=sys.argv[sys.argv.index('--')+1:]; C=json.load(open(a[0],encoding='utf8')); outb=a[1]; fbx=a[2] if len(a)>2 else None; 
+fit_parts.apply(C); tpose_parts.apply(C); J={k:Vector(v) for k,v in C['joints'].items()}
 mir=lambda v: Vector((-v.x,v.y,v.z))
 ad=bpy.data.armatures.new('Armature'); ar=bpy.data.objects.new(C['unit']+'_Rig',ad); bpy.context.scene.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT')
 def bone(n,par,h,t,con=False):
@@ -44,43 +46,45 @@ def sel(objs,act):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
     bpy.context.view_layer.objects.active=act
-body=bpy.data.objects[C['body']]; sel([body,ar],ar); bpy.ops.object.parent_set(type='ARMATURE_AUTO')
-W=np.zeros(len(body.data.vertices))
-for v in body.data.vertices: W[v.index]=sum(g.weight for g in v.groups)
-for n in C.get('extra_bones',{}): ad.bones[n].use_deform=True
-for pre,n,t in chains.values():
-    for k in range(n): ad.bones[f'{pre}{k+1}'].use_deform=True
-print('RIG body verts',len(W),'unweighted',int((W<1e-4).sum()),'groups',len(body.vertex_groups),flush=True)
-if (W<1e-4).any():      # automatic weights can miss loose pieces: give them the nearest bone
-    hb={b.name:(ar.matrix_world@b.head_local,ar.matrix_world@b.tail_local) for b in ad.bones}
-    for i in np.nonzero(W<1e-4)[0]:
-        p=body.matrix_world@body.data.vertices[i].co; best=min(hb,key=lambda n:((p-hb[n][0]).length+(p-hb[n][1]).length)); body.vertex_groups[best].add([int(i)],1.0,'REPLACE')
-BP=np.array([body.matrix_world@v.co for v in body.data.vertices]); names=[g.name for g in body.vertex_groups]; BW=np.zeros((len(BP),len(names)))
-for v in body.data.vertices:
-    for g in v.groups: BW[v.index,g.group]=g.weight
-BW/=BW.sum(1,keepdims=True)
-smooth=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
-def polyline(P,pts):    # distance to a polyline and position along it, in bones
-    best=np.full(len(P),1e9); pos=np.zeros(len(P))
-    for k in range(len(pts)-1):
-        a,b=np.array(pts[k]),np.array(pts[k+1]); u=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); d=np.linalg.norm(P-a-u[:,None]*(b-a),axis=1); m=d<best; best[m]=d[m]; pos[m]=k+u[m]
-    return best,pos
-if BC:
-    n=len(BC['points'])-1; f=smooth(BP[:,1],*BC['y'])*smooth(BP[:,2],*BC['z']); d,t=polyline(BP,BC['points']); t=t-.5; tw=np.zeros((len(BP),n)); i0=np.clip(np.floor(t),0,n-1).astype(int); i1=np.clip(np.floor(t)+1,0,n-1).astype(int); w=np.clip(t-np.floor(t),0,1); ix=np.arange(len(BP))
-    np.add.at(tw,(ix,i0),1-w); np.add.at(tw,(ix,i1),w)
-    for g in body.vertex_groups: g.remove(list(range(len(BP))))
-    for k in range(n): ad.bones[f"{BC['prefix']}{k+1}"].use_deform=True; body.vertex_groups.new(name=f"{BC['prefix']}{k+1}")
-    full=np.concatenate([BW*(1-f[:,None]),tw*f[:,None]],1); allg=names+[f"{BC['prefix']}{k+1}" for k in range(n)]
-    for j,nm in enumerate(allg):
-        g=body.vertex_groups[nm]
-        for i in np.nonzero(full[:,j]>1e-3)[0]: g.add([int(i)],float(full[i,j]),'REPLACE')
-    print('RIG body chain',BC['prefix'],n,'bones, verts',int((f>.5).sum()),flush=True)
-    keep=f<.05
-else: keep=np.ones(len(BP),bool)
 from mathutils.kdtree import KDTree
-kd=KDTree(int(keep.sum()))
-for i in np.nonzero(keep)[0]: kd.insert(BP[i],int(i))
-kd.balance()
+smooth=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+if 'body' in C:
+    body=bpy.data.objects[C['body']]; sel([body,ar],ar); bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    W=np.zeros(len(body.data.vertices))
+    for v in body.data.vertices: W[v.index]=sum(g.weight for g in v.groups)
+    for n in C.get('extra_bones',{}): ad.bones[n].use_deform=True
+    for pre,n,t in chains.values():
+        for k in range(n): ad.bones[f'{pre}{k+1}'].use_deform=True
+    print('RIG body verts',len(W),'unweighted',int((W<1e-4).sum()),'groups',len(body.vertex_groups),flush=True)
+    if (W<1e-4).any():      # automatic weights can miss loose pieces: give them the nearest bone
+        hb={b.name:(ar.matrix_world@b.head_local,ar.matrix_world@b.tail_local) for b in ad.bones}
+        for i in np.nonzero(W<1e-4)[0]:
+            p=body.matrix_world@body.data.vertices[i].co; best=min(hb,key=lambda n:((p-hb[n][0]).length+(p-hb[n][1]).length)); body.vertex_groups[best].add([int(i)],1.0,'REPLACE')
+    BP=np.array([body.matrix_world@v.co for v in body.data.vertices]); names=[g.name for g in body.vertex_groups]; BW=np.zeros((len(BP),len(names)))
+    for v in body.data.vertices:
+        for g in v.groups: BW[v.index,g.group]=g.weight
+    BW/=BW.sum(1,keepdims=True)
+    def polyline(P,pts):    # distance to a polyline and position along it, in bones
+        best=np.full(len(P),1e9); pos=np.zeros(len(P))
+        for k in range(len(pts)-1):
+            a,b=np.array(pts[k]),np.array(pts[k+1]); u=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); d=np.linalg.norm(P-a-u[:,None]*(b-a),axis=1); m=d<best; best[m]=d[m]; pos[m]=k+u[m]
+        return best,pos
+    if BC:
+        n=len(BC['points'])-1; f=smooth(BP[:,1],*BC['y'])*smooth(BP[:,2],*BC['z']); d,t=polyline(BP,BC['points']); t=t-.5; tw=np.zeros((len(BP),n)); i0=np.clip(np.floor(t),0,n-1).astype(int); i1=np.clip(np.floor(t)+1,0,n-1).astype(int); w=np.clip(t-np.floor(t),0,1); ix=np.arange(len(BP))
+        np.add.at(tw,(ix,i0),1-w); np.add.at(tw,(ix,i1),w)
+        for g in body.vertex_groups: g.remove(list(range(len(BP))))
+        for k in range(n): ad.bones[f"{BC['prefix']}{k+1}"].use_deform=True; body.vertex_groups.new(name=f"{BC['prefix']}{k+1}")
+        full=np.concatenate([BW*(1-f[:,None]),tw*f[:,None]],1); allg=names+[f"{BC['prefix']}{k+1}" for k in range(n)]
+        for j,nm in enumerate(allg):
+            g=body.vertex_groups[nm]
+            for i in np.nonzero(full[:,j]>1e-3)[0]: g.add([int(i)],float(full[i,j]),'REPLACE')
+        print('RIG body chain',BC['prefix'],n,'bones, verts',int((f>.5).sum()),flush=True)
+        keep=f<.05
+    else: keep=np.ones(len(BP),bool)
+    kd=KDTree(int(keep.sum()))
+    for i in np.nonzero(keep)[0]: kd.insert(BP[i],int(i))
+    kd.balance()
+for b in ad.bones: b.use_deform=True
 def skin(o,p):
     P=np.array([o.matrix_world@v.co for v in o.data.vertices]); w=np.zeros((len(P),len(names)))
     for i,q in enumerate(P):
@@ -115,6 +119,12 @@ for name,p in C['parts'].items():
         if p['mode']=='cloth': o.vertex_groups.new(name=p['bone']).add(list(range(len(o.data.vertices))),1.0,'REPLACE')
     if p['mode']=='skin': skin(o,p)
     if p['mode']=='skin' or 'cloth' in p: continue
+    if p['mode']=='bend':
+        x=np.array([(mw@v.co)['xyz'.index(p['axis'])] for v in o.data.vertices]); wd=p.get('width',.06)/2; sg=p.get('sign',1); step=[smooth(sg*x,sg*c-wd,sg*c+wd) for c in p['at']]; st=[np.ones(len(x))]+step+[np.zeros(len(x))]
+        for k,bn in enumerate(p['bones']):
+            g=o.vertex_groups.new(name=bn); w=st[k]-st[k+1]
+            for i in np.nonzero(w>1e-3)[0]: g.add([int(i)],float(w[i]),'REPLACE')
+        print('RIG bend',name,p['bones'],flush=True); continue
     if p['mode']=='chain':
         pre,n,t=chains[name]; gs=[o.vertex_groups.new(name=f'{pre}{k+1}') for k in range(n)]
         for i,f in enumerate(t*n-.5):
