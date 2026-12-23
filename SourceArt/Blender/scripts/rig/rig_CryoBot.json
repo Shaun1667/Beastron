@@ -1,0 +1,402 @@
+{
+ "unit": "CryoBot",
+ "stem": "BST_RB_UNIT_CryoBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.6
+  ],
+  "Spine": [
+   0,
+   0,
+   1.86
+  ],
+  "Chest": [
+   0,
+   0,
+   1.97
+  ],
+  "UpperChest": [
+   0,
+   0,
+   2.1
+  ],
+  "Neck": [
+   0,
+   0.02,
+   2.88
+  ],
+  "Head": [
+   0,
+   0,
+   3.04
+  ],
+  "HeadTop": [
+   0,
+   -0.06,
+   3.4
+  ],
+  "Shoulder": [
+   0.25,
+   0.02,
+   2.73
+  ],
+  "UpperLeg": [
+   0.31,
+   0,
+   1.437
+  ],
+  "LowerLeg": [
+   0.32,
+   0,
+   0.914
+  ],
+  "Foot": [
+   0.32,
+   0,
+   0.45
+  ],
+  "Toes": [
+   0.32,
+   -0.173,
+   0.12
+  ],
+  "ToesTip": [
+   0.32,
+   -0.44,
+   0.03
+  ]
+ },
+ "fit": {
+  "CryoBot_UpperArm.L": [
+   {
+    "type": "move",
+    "center": [
+     0.8,
+     0,
+     0
+    ],
+    "turn": 90
+   }
+  ],
+  "CryoBot_UpperArm.R": [
+   {
+    "type": "move",
+    "center": [
+     -0.8,
+     0,
+     0
+    ],
+    "turn": -90
+   }
+  ],
+  "CryoBot_Forearm": [
+   {
+    "type": "move",
+    "center": [
+     0.8,
+     0,
+     0
+    ],
+    "turn": -90,
+    "d": [
+     0,
+     0,
+     0.18
+    ]
+   }
+  ],
+  "CryoBot_Tank.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.1,
+     0
+    ]
+   }
+  ],
+  "CryoBot_Nozzle": [
+   {
+    "type": "hold",
+    "grip": [
+     -0.85,
+     -0.1,
+     2.18
+    ],
+    "axis": [
+     -0.342,
+     -0.94,
+     0
+    ],
+    "edge": [
+     0,
+     0,
+     1
+    ],
+    "to": [
+     -1.28,
+     0,
+     2.73
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "edge_to": [
+     0,
+     -1,
+     0
+    ]
+   }
+  ],
+  "CryoBot_Pelvis": [
+   {
+    "type": "bellows",
+    "part": "CryoBot_Waist",
+    "center": [
+     0,
+     0
+    ],
+    "z": [
+     1.85,
+     2.2
+    ],
+    "r": 0.19,
+    "bulge": 0.03,
+    "ribs": 5,
+    "depth": 0.025,
+    "uv_at": [
+     0,
+     -0.31,
+     1.85
+    ],
+    "steps": 4,
+    "seg": 24
+   }
+  ],
+  "CryoBot_Tank.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.1,
+     0
+    ]
+   },
+   {
+    "type": "tube",
+    "part": "CryoBot_Hose",
+    "start": [
+     -0.38,
+     0.4,
+     3.24
+    ],
+    "start_dir": [
+     -1,
+     0,
+     0.1
+    ],
+    "end": [
+     -1.55,
+     0.1,
+     2.88
+    ],
+    "end_dir": [
+     0,
+     0,
+     1
+    ],
+    "length": 1.65,
+    "r": 0.045,
+    "rib": 0.012,
+    "pitch": 0.055,
+    "dark": [
+     "CryoBot_Pelvis",
+     [
+      0,
+      -0.31,
+      1.85
+     ]
+    ],
+    "glow": [
+     "CryoBot_Tank.R",
+     [
+      -0.26,
+      0.56,
+      3.0
+     ]
+    ],
+    "glowing": [
+     [
+      0.2,
+      0.42
+     ],
+     [
+      0.58,
+      0.8
+     ]
+    ],
+    "seg": 10
+   }
+  ]
+ },
+ "tpose": {
+  "shoulder": [
+   0.79,
+   0,
+   2.73
+  ],
+  "elbow": [
+   0.79,
+   0,
+   2.24
+  ],
+  "wrist": [
+   0.8,
+   0,
+   1.67
+  ],
+  "hand_length": 0.42,
+  "hand": {
+   "parts": [
+    "Hand"
+   ],
+   "at": [
+    0.826,
+    0.02,
+    1.43
+   ],
+   "dir": [
+    0,
+    -0.08,
+    -0.35
+   ],
+   "palm": [
+    0,
+    1,
+    0
+   ],
+   "out": 0
+  },
+  "upper": [
+   "UpperArm"
+  ],
+  "fore": [
+   "Forearm"
+  ]
+ },
+ "parts": {
+  "CryoBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "CryoBot_Waist": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    2.0
+   ],
+   "width": 0.2
+  },
+  "CryoBot_Torso": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "CryoBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "CryoBot_Tank.L": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "CryoBot_Tank.R": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "CryoBot_Hose": {
+   "mode": "chain",
+   "bone": "UpperChest",
+   "count": 10,
+   "prefix": "Hose"
+  },
+  "CryoBot_Nozzle": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "CryoBot_Forearm": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "CryoBot_Hand": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "CryoBot_Pauldron.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "CryoBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "CryoBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "CryoBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "CryoBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.173
+   ],
+   "width": 0.05
+  },
+  "CryoBot_Pauldron.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "CryoBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "CryoBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "CryoBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "CryoBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.173
+   ],
+   "width": 0.05
+  }
+ }
+}

@@ -25,6 +25,8 @@
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
   {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
+  {"type":"tube","part":name,"start":..,"start_dir":..,"end":..,"end_dir":..,"length":m,"r":r,"rib":m,"pitch":m,"dark":[part,[x,y,z]],"glow":[part,[x,y,z]],"glowing":[[0..1,0..1],..]}   new part: a ribbed hose between two points,
+        coloured like the given places; "glowing" stretches are smooth. Also gives the chain its "points"
   {"type":"bellows","part":name,"center":[x,y],"z":[z0,z1],"r":r,"bulge":m,"ribs":n,"depth":m,"uv_at":[x,y,z]}   new part: an upright ribbed sleeve that closes a gap between two parts (waist), coloured like this part at uv_at
   {"type":"lay","center":[x,y,z],"start":[x,y,z],"start_dir":..,"start_wide":..,"end":..,"end_dir":..,"end_wide":..,"scale":f,"end_scale":f,"taper":m}   lay an arched belt (centre of its arch given) along a new curve
         of the same length between two points; dir = the way it leaves each end, wide = where the inner side of the arch goes there; thinner at the ends. Also gives the chain its "points"
@@ -235,7 +237,7 @@ def lay(o,c):
 def bellows(o,c):
     import bmesh
     q=np.array(c['uv_at'],float); M=o.matrix_world; f=min(o.data.polygons,key=lambda f:np.linalg.norm(np.array(M@f.center)-q)); uv=o.data.uv_layers.active.data; t=np.mean([uv[i].uv[:] for i in f.loop_indices],0)
-    n=o.copy(); n.data=o.data.copy(); n.name=c['part']; o.users_collection[0].objects.link(n); n.matrix_world.identity(); bm=bmesh.new(); L=bm.loops.layers.uv.new(o.data.uv_layers.active.name); (x,y),(a,b),k,seg=c['center'],c['z'],c['ribs']*6,48; R=[]
+    n=o.copy(); n.data=o.data.copy(); n.name=c['part']; o.users_collection[0].objects.link(n); n.matrix_world.identity(); bm=bmesh.new(); L=bm.loops.layers.uv.new(o.data.uv_layers.active.name); (x,y),(a,b),k,seg=c['center'],c['z'],c['ribs']*c.get('steps',6),c.get('seg',48); R=[]
     for i in range(k+1):
         s=i/k; r=c['r']+c['bulge']*math.sin(math.pi*s)-c['depth']*(.5+.5*math.cos(2*math.pi*c['ribs']*s)); R.append([bm.verts.new((x+r*math.cos(w),y+r*math.sin(w),a+(b-a)*s)) for w in np.linspace(0,2*math.pi,seg,endpoint=False)])
     for A,B in zip(R,R[1:]):
@@ -244,6 +246,28 @@ def bellows(o,c):
     for g in bm.faces:
         for l in g.loops: v=l.vert.co; w=math.atan2(v.y-y,v.x-x); l[L].uv=(t[0]+.001*abs(w)/math.pi,t[1]+.001*(v.z-a)/(b-a))      # a tiny patch, so that the tangents stay valid
     n.data.clear_geometry(); bm.to_mesh(n.data); m=len(bm.faces); bm.free(); n.data.update(); print('FIT bellows',n.name,'faces',m,'materials',[x.name for x in n.data.materials],'uv',t.round(3).tolist(),flush=True)
+def texel(k):
+    o=bpy.data.objects[k[0]]; q=np.array(k[1],float); M=o.matrix_world; f=min(o.data.polygons,key=lambda f:np.linalg.norm(np.array(M@f.center)-q)); uv=o.data.uv_layers.active.data; return np.mean([uv[i].uv[:] for i in f.loop_indices],0)
+def tube(o,c):
+    import bmesh
+    unit=lambda v:v/np.linalg.norm(v,axis=-1,keepdims=True); a,b=np.array(c['start'],float),np.array(c['end'],float); da,db=unit(np.array(c['start_dir'],float)),unit(np.array(c['end_dir'],float)); t=np.linspace(0,1,257)[:,None]; Z=c['length']
+    bez=lambda h:(1-t)**3*a+3*(1-t)**2*t*(a+da*h)+3*(1-t)*t*t*(b+db*h)+t**3*b; ln=lambda X:np.linalg.norm(np.diff(X,axis=0),axis=1).sum(); h0,h1=.02*Z,1.5*Z
+    for _ in range(40):
+        h=(h0+h1)/2
+        if ln(bez(h))<Z: h0=h
+        else: h1=h
+    X=bez(h0); s=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))]); it=lambda x,Y:np.stack([np.interp(x,s,Y[:,i]) for i in range(3)],1); n=int(round(s[-1]/c['pitch']))*4; w=np.linspace(0,s[-1],n+1); P=it(w,X); T=unit(np.gradient(P,w,axis=0))
+    N=unit(np.cross(T[0],[.3,.2,1.])); D,G=texel(c['dark']),texel(c['glow']); lit=lambda k:any(u<=k/n<=v for u,v in c['glowing']); bm=bmesh.new(); L=bm.loops.layers.uv.new(o.data.uv_layers.active.name); seg=c.get('seg',14); R=[]
+    for k in range(n+1):
+        if k: N=np.array(Vector(T[k-1]).rotation_difference(Vector(T[k]))@Vector(N))
+        r=c['r'] if lit(k) else c['r']+(c['rib'] if k%4 in(1,2) else 0); B=np.cross(T[k],N); R.append([bm.verts.new(P[k]+r*(math.cos(v)*N+math.sin(v)*B)) for v in np.linspace(0,2*math.pi,seg,endpoint=False)])
+    def face(v,u,k):
+        f=bm.faces.new(v); f.smooth=len(v)==4
+        for i,l in enumerate(f.loops): l[L].uv=(u[0]+.0006*(i in(1,2)),u[1]+.0006*(i>1))
+    for k in range(n):
+        for j in range(seg): face((R[k][j],R[k][(j+1)%seg],R[k+1][(j+1)%seg],R[k+1][j]),G if lit(k) and lit(k+1) else D,k)
+    face(R[0][::-1],D,0); face(R[-1],D,n); bmesh.ops.triangulate(bm,faces=bm.faces[:]); q=o.copy(); q.data=o.data.copy(); q.name=c['part']; o.users_collection[0].objects.link(q); q.matrix_world.identity(); q.data.clear_geometry(); bm.to_mesh(q.data); m=len(bm.faces); bm.free(); q.data.update()
+    CFG['parts'][q.name]['points']=it(np.linspace(0,s[-1],11),X).round(3).tolist(); print('FIT tube',q.name,'faces',m,'length %.2f'%s[-1],flush=True)
 CFG=None
 def apply(C):
     global CFG; CFG=C
@@ -251,6 +275,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows}
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)
