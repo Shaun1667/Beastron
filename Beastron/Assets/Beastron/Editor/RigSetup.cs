@@ -130,6 +130,7 @@ namespace Beastron.EditorTools
                 if (!t.name.EndsWith("1") || t.parent == null || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
                 string prefix = t.name.Substring(0, t.name.Length - 1);
                 if (t.childCount == 0 || t.GetChild(0).name != prefix + "2") continue;
+                if (char.IsDigit(prefix[prefix.Length - 1])) continue;   // the 11th bone of a long chain, not the start of one
                 if (prefix == "Hose")   // fixed at both ends: from the tanks to the weapon arm
                 {
                     t.gameObject.AddComponent<Beastron.Units.HoseBetween>().CaptureRest(animator.GetBoneTransform(HumanBodyBones.RightLowerArm));
@@ -178,6 +179,13 @@ namespace Beastron.EditorTools
             if (weapons.Count > 0 || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
 
             if (go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.ArmAim>();   // weapon worn as the right forearm
+            // the barrels of a rotary gun have a bone of their own
+            foreach (var t in go.GetComponentsInChildren<Transform>())
+            {
+                if (t.name != "Barrels" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
+                t.gameObject.AddComponent<Beastron.Units.SpinBarrel>().CaptureRest(animator);
+                log.AppendLine($"spinning {t.name} under {t.parent.name}");
+            }
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);

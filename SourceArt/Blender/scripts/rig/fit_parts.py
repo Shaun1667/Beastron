@@ -25,6 +25,9 @@
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
   {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
+  {"type":"bellows","part":name,"center":[x,y],"z":[z0,z1],"r":r,"bulge":m,"ribs":n,"depth":m,"uv_at":[x,y,z]}   new part: an upright ribbed sleeve that closes a gap between two parts (waist), coloured like this part at uv_at
+  {"type":"lay","center":[x,y,z],"start":[x,y,z],"start_dir":..,"start_wide":..,"end":..,"end_dir":..,"end_wide":..,"scale":f,"end_scale":f,"taper":m}   lay an arched belt (centre of its arch given) along a new curve
+        of the same length between two points; dir = the way it leaves each end, wide = where the inner side of the arch goes there; thinner at the ends. Also gives the chain its "points"
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
@@ -213,11 +216,41 @@ def stretch(o,c):
     P=world(o); i='xyz'.index(c['axis']); s=1 if c['by']>0 else -1; d=np.maximum((P[:,i]-c['from'])*s,0); d*=np.any([(P[:,2]>=a)&(P[:,2]<=b) for a,b in c.get('z',[[-9,99]])],0); P[:,i]+=c['by']*d/d.max(); write(o,P); print('FIT stretch',o.name,flush=True)
 def join(o,c):
     t=bpy.data.objects[c['into']]; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); t.select_set(True); bpy.context.view_layer.objects.active=t; n=o.name; bpy.ops.object.join(); print('FIT join',n,'into',t.name,flush=True)
+def lay(o,c):
+    P=world(o); q=np.array(c['center'],float); ref=P.mean(0)-q; n=np.linalg.svd(P-P.mean(0),full_matrices=False)[2][2]; e1=ref-n*(ref@n); e1/=np.linalg.norm(e1); e2=np.cross(n,e1); th=np.arctan2((P-q)@e2,(P-q)@e1); m=20; ed=np.linspace(th.min(),th.max(),m+1)
+    M=np.array([(lambda r:(r.min(0)+r.max(0))/2)(P[(th>=ed[k])&(th<=ed[k+1])]) for k in range(m)]); M[1:-1]=(M[:-2]+M[1:-1]*2+M[2:])/4; tm=(ed[1:]+ed[:-1])/2; S=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(M,axis=0),axis=1))]); G=np.gradient(M,S,axis=0)
+    it=lambda x,X,Y: np.stack([np.interp(x,X,Y[:,i]) for i in range(3)],1); unit=lambda v: v/np.linalg.norm(v,axis=-1,keepdims=True)
+    C0,T=it(th,tm,M),unit(it(th,tm,G)); W=q-C0; W=unit(W-T*(W*T).sum(1)[:,None]); N=np.cross(T,W); d=P-C0; al=np.interp(th,tm,S)+(d*T).sum(1); u,v=(d*W).sum(1),(d*N).sum(1); lo,hi=al.min(),al.max(); L=hi-lo; al-=lo
+    if (P[al.argmin()]-np.array(c['start']))@(P[al.argmin()]-np.array(c['start']))>(P[al.argmax()]-np.array(c['start']))@(P[al.argmax()]-np.array(c['start'])): al=L-al; v=-v
+    a,b,da,db=[np.array(c[k],float) for k in('start','end','start_dir','end_dir')]; da,db=unit(da),unit(db); t=np.linspace(0,1,129)[:,None]; bez=lambda h:(1-t)**3*a+3*(1-t)**2*t*(a+da*h)+3*(1-t)*t*t*(b+db*h)+t**3*b; ln=lambda X:np.linalg.norm(np.diff(X,axis=0),axis=1).sum(); h0,h1=.02*L,1.5*L
+    for _ in range(40):
+        h=(h0+h1)/2
+        if ln(bez(h))<L: h0=h
+        else: h1=h
+    X=bez(h0); s=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))]); T=unit(np.gradient(X,s,axis=0)); w=np.array(c['start_wide'],float); F=[unit(w-T[0]*(w@T[0]))]
+    for k in range(1,len(T)): F.append(np.array(Vector(T[k-1]).rotation_difference(Vector(T[k]))@Vector(F[-1])))
+    F=np.array(F); w=np.array(c['end_wide'],float); tw=math.atan2(np.cross(F[-1],w)@T[-1],w@F[-1])*s/s[-1]; F=F*np.cos(tw)[:,None]+np.cross(T,F)*np.sin(tw)[:,None]
+    To,Wo=unit(it(al,s,T)),unit(it(al,s,F)); k=np.clip(np.minimum(al,L-al)/c.get('taper',.15),0,1); k=k*k*(3-2*k); k=c.get('end_scale',1)*(1-k)+c.get('scale',1)*k
+    write(o,it(al,s,X)+Wo*(u*k)[:,None]+np.cross(To,Wo)*(v*k)[:,None]); CFG['parts'][o.name]['points']=it(np.linspace(0,s[-1],11),s,X).round(3).tolist(); print('FIT lay',o.name,'length %.2f of %.2f'%(s[-1],L),'twist %.0f'%math.degrees(tw[-1]),flush=True)
+def bellows(o,c):
+    import bmesh
+    q=np.array(c['uv_at'],float); M=o.matrix_world; f=min(o.data.polygons,key=lambda f:np.linalg.norm(np.array(M@f.center)-q)); uv=o.data.uv_layers.active.data; t=np.mean([uv[i].uv[:] for i in f.loop_indices],0)
+    n=o.copy(); n.data=o.data.copy(); n.name=c['part']; o.users_collection[0].objects.link(n); n.matrix_world.identity(); bm=bmesh.new(); L=bm.loops.layers.uv.new(o.data.uv_layers.active.name); (x,y),(a,b),k,seg=c['center'],c['z'],c['ribs']*6,48; R=[]
+    for i in range(k+1):
+        s=i/k; r=c['r']+c['bulge']*math.sin(math.pi*s)-c['depth']*(.5+.5*math.cos(2*math.pi*c['ribs']*s)); R.append([bm.verts.new((x+r*math.cos(w),y+r*math.sin(w),a+(b-a)*s)) for w in np.linspace(0,2*math.pi,seg,endpoint=False)])
+    for A,B in zip(R,R[1:]):
+        for j in range(seg): bm.faces.new((A[j],A[(j+1)%seg],B[(j+1)%seg],B[j])).smooth=True
+    bm.faces.new(R[0][::-1]); bm.faces.new(R[-1]); bmesh.ops.triangulate(bm,faces=bm.faces[:])
+    for g in bm.faces:
+        for l in g.loops: v=l.vert.co; w=math.atan2(v.y-y,v.x-x); l[L].uv=(t[0]+.001*abs(w)/math.pi,t[1]+.001*(v.z-a)/(b-a))      # a tiny patch, so that the tangents stay valid
+    n.data.clear_geometry(); bm.to_mesh(n.data); m=len(bm.faces); bm.free(); n.data.update(); print('FIT bellows',n.name,'faces',m,'materials',[x.name for x in n.data.materials],'uv',t.round(3).tolist(),flush=True)
+CFG=None
 def apply(C):
+    global CFG; CFG=C
     bpy.context.view_layer.update()
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror}
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

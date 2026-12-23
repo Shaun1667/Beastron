@@ -5,7 +5,8 @@ namespace Beastron.Units
 {
     /// <summary>
     /// Keeps the body out of the ground in animator states with the tag <see cref="ShieldGuard.LooseTag"/> (death): clips made for a person put
-    /// long shins, big hands or back plates below it. The hips are lifted for trunk and legs; an arm is turned at the shoulder until it lies on the ground. Runs before the scripts that hold weapons.
+    /// long shins, big hands or back plates below it. The hips are lifted for trunk and legs; an arm is turned at the shoulder until it lies on the ground.
+    /// In all other states a foot that dips into the ground (long feet under a high ankle) is turned at the ankle until its sole rests on it. Runs before the scripts that hold weapons.
     /// Sits next to the Animator.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -20,7 +21,7 @@ namespace Beastron.Units
         [SerializeField, HideInInspector] Transform[] bones;
         [SerializeField, HideInInspector] Vector3[] points;           // outermost points of the body, each in its bone
 
-        [SerializeField, HideInInspector] int[] limb;                 // per point: 0 = trunk and legs, 1 = left arm, 2 = right arm
+        [SerializeField, HideInInspector] int[] limb;                 // per point: 0 = trunk and legs, 1 = left arm, 2 = right arm, 3 = left foot, 4 = right foot
 
         float weight;
 
@@ -30,6 +31,7 @@ namespace Beastron.Units
             animator = owner;
             var b = new List<Transform>(); var p = new List<Vector3>(); var l = new List<int>();
             Transform left = owner.GetBoneTransform(HumanBodyBones.LeftUpperArm), right = owner.GetBoneTransform(HumanBodyBones.RightUpperArm);
+            Transform leftFoot = owner.GetBoneTransform(HumanBodyBones.LeftFoot), rightFoot = owner.GetBoneTransform(HumanBodyBones.RightFoot);
             foreach (var r in owner.GetComponentsInChildren<SkinnedMeshRenderer>())
             {
                 var perBone = new Dictionary<int, List<Vector3>>();
@@ -44,7 +46,7 @@ namespace Beastron.Units
                 {
                     if (weapons.Exists(w => r.bones[pair.Key].IsChildOf(w))) continue;
                     Transform bone = r.bones[pair.Key];
-                    int part = bone.IsChildOf(left) ? 1 : bone.IsChildOf(right) ? 2 : 0;
+                    int part = bone.IsChildOf(left) ? 1 : bone.IsChildOf(right) ? 2 : bone.IsChildOf(leftFoot) ? 3 : bone.IsChildOf(rightFoot) ? 4 : 0;
                     foreach (var q in Outermost(pair.Value)) { b.Add(bone); p.Add(q); l.Add(part); }
                 }
             }
@@ -70,35 +72,44 @@ namespace Beastron.Units
             if (animator == null || bones == null) return;
             var state = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
             weight = Mathf.MoveTowards(weight, state.IsTag(ShieldGuard.LooseTag) ? 1f : 0f, Time.deltaTime / Mathf.Max(0.01f, blendTime));
-            if (weight <= 0f) return;
             float floor = -allowed * transform.lossyScale.y;
+            if (weight < 1f)
+            {
+                Lay(3, animator.GetBoneTransform(HumanBodyBones.LeftFoot), floor, 1f - weight);
+                Lay(4, animator.GetBoneTransform(HumanBodyBones.RightFoot), floor, 1f - weight);
+                float left = floor - Mathf.Min(Height(Lowest(3)), Height(Lowest(4)));    // the ankle itself is too low
+                if (left > 0f) animator.GetBoneTransform(HumanBodyBones.Hips).position += transform.up * (left * (1f - weight));
+            }
+            if (weight <= 0f) return;
             float lift = floor - Height(Lowest(0));
             if (lift > 0f) animator.GetBoneTransform(HumanBodyBones.Hips).position += transform.up * (lift * weight);
-            LayArm(1, animator.GetBoneTransform(HumanBodyBones.LeftUpperArm), floor);
-            LayArm(2, animator.GetBoneTransform(HumanBodyBones.RightUpperArm), floor);
+            Lay(1, animator.GetBoneTransform(HumanBodyBones.LeftUpperArm), floor, weight);
+            Lay(2, animator.GetBoneTransform(HumanBodyBones.RightUpperArm), floor, weight);
         }
 
-        void LayArm(int part, Transform arm, float floor)
+        // Turns an arm at the shoulder, or a foot at the ankle, until its lowest point is on the ground.
+        void Lay(int part, Transform limbRoot, float floor, float amount)
         {
-            Quaternion before = arm.rotation;
+            Quaternion before = limbRoot.rotation;
             for (int pass = 0; pass < 4; pass++)      // another point may be the lowest after the turn
             {
-                Vector3 low = Lowest(part), d = low - arm.position;
+                Vector3 low = Lowest(part), d = low - limbRoot.position;
                 if (Height(low) >= floor) break;
-                float rise = Mathf.Clamp((floor + 0.002f - Height(arm.position)) / d.magnitude, -1f, 1f);
+                float rise = Mathf.Clamp((floor + 0.002f - Height(limbRoot.position)) / d.magnitude, -1f, 1f);
                 Vector3 flat = Vector3.ProjectOnPlane(d, transform.up).normalized;
                 if (flat == Vector3.zero) flat = transform.forward;
-                arm.rotation = Quaternion.FromToRotation(d, flat * Mathf.Sqrt(1f - rise * rise) + transform.up * rise) * arm.rotation;
+                limbRoot.rotation = Quaternion.FromToRotation(d, flat * Mathf.Sqrt(1f - rise * rise) + transform.up * rise) * limbRoot.rotation;
             }
-            arm.rotation = Quaternion.Slerp(before, arm.rotation, weight);
+            limbRoot.rotation = Quaternion.Slerp(before, limbRoot.rotation, amount);
         }
 
+        // The trunk (0) includes the feet.
         Vector3 Lowest(int part)
         {
             Vector3 best = transform.position + transform.up * 1000f;
             for (int i = 0; i < bones.Length; i++)
             {
-                if (limb[i] != part) continue;
+                if (limb[i] != part && !(part == 0 && limb[i] > 2)) continue;
                 Vector3 p = bones[i].TransformPoint(points[i]);
                 if (Height(p) < Height(best)) best = p;
             }

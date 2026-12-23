@@ -1,0 +1,474 @@
+{
+ "unit": "GatlingBot",
+ "stem": "BST_RB_UNIT_GatlingBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.72
+  ],
+  "Spine": [
+   0,
+   0,
+   1.95
+  ],
+  "Chest": [
+   0,
+   0,
+   2.05
+  ],
+  "UpperChest": [
+   0,
+   0,
+   2.16
+  ],
+  "Neck": [
+   0,
+   0.02,
+   3.1
+  ],
+  "Head": [
+   0,
+   0,
+   3.24
+  ],
+  "HeadTop": [
+   0,
+   -0.05,
+   3.58
+  ],
+  "Shoulder": [
+   0.25,
+   0.02,
+   2.804
+  ],
+  "UpperLeg": [
+   0.36,
+   0.01,
+   1.567
+  ],
+  "LowerLeg": [
+   0.36,
+   0.045,
+   1.09
+  ],
+  "Foot": [
+   0.36,
+   0.08,
+   0.44
+  ],
+  "Toes": [
+   0.36,
+   -0.2,
+   0.1
+  ],
+  "ToesTip": [
+   0.36,
+   -0.44,
+   0.03
+  ]
+ },
+ "fit": {
+  "GatlingBot_UpperArm.L": [
+   {
+    "type": "move",
+    "d": [
+     -0.04,
+     0,
+     0
+    ]
+   }
+  ],
+  "GatlingBot_Pauldron.L": [
+   {
+    "type": "move",
+    "axis": "x",
+    "center": [
+     0,
+     0,
+     2.95
+    ],
+    "turn": -60,
+    "d": [
+     -0.04,
+     0,
+     -0.07
+    ]
+   }
+  ],
+  "GatlingBot_UpperArm.R": [
+   {
+    "type": "move",
+    "d": [
+     0.04,
+     0,
+     0
+    ]
+   }
+  ],
+  "GatlingBot_Pauldron.R": [
+   {
+    "type": "move",
+    "axis": "x",
+    "center": [
+     0,
+     0,
+     2.95
+    ],
+    "turn": -60,
+    "d": [
+     0.04,
+     0,
+     -0.07
+    ]
+   }
+  ],
+  "GatlingBot_Forearm": [
+   {
+    "type": "move",
+    "center": [
+     0.95,
+     0,
+     0
+    ],
+    "turn": 45,
+    "d": [
+     -0.04,
+     -0.09,
+     0.25
+    ]
+   }
+  ],
+  "GatlingBot_Hand": [
+   {
+    "type": "mirror",
+    "axis": "x",
+    "at": 0.95
+   }
+  ],
+  "GatlingBot_Gatling": [
+   {
+    "type": "split",
+    "part": "GatlingBot_Barrels",
+    "box": [
+     [
+      -1.4,
+      -1.3,
+      1.7
+     ],
+     [
+      -0.5,
+      -0.585,
+      2.5
+     ]
+    ]
+   },
+   {
+    "type": "hold",
+    "grip": [
+     -0.95,
+     0.1,
+     2.115
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "edge": [
+     0,
+     0,
+     1
+    ],
+    "to": [
+     -1.364,
+     0,
+     2.804
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "edge_to": [
+     0,
+     -0.5,
+     0.866
+    ]
+   }
+  ],
+  "GatlingBot_Barrels": [
+   {
+    "type": "hold",
+    "grip": [
+     -0.95,
+     0.1,
+     2.115
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "edge": [
+     0,
+     0,
+     1
+    ],
+    "to": [
+     -1.364,
+     0,
+     2.804
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "edge_to": [
+     0,
+     -0.5,
+     0.866
+    ]
+   }
+  ],
+  "GatlingBot_AmmoBelt": [
+   {
+    "type": "lay",
+    "center": [
+     -1.0,
+     0.12,
+     2.45
+    ],
+    "start": [
+     -0.69,
+     0.75,
+     3.235
+    ],
+    "start_dir": [
+     -1,
+     0,
+     0
+    ],
+    "start_wide": [
+     0,
+     1,
+     0
+    ],
+    "end": [
+     -1.835,
+     -0.087,
+     2.956
+    ],
+    "end_dir": [
+     0,
+     -0.5,
+     0.866
+    ],
+    "end_wide": [
+     1,
+     0,
+     0
+    ],
+    "scale": 0.8,
+    "end_scale": 0.55,
+    "taper": 0.2
+   }
+  ],
+  "GatlingBot_Pelvis": [
+   {
+    "type": "bellows",
+    "part": "GatlingBot_Waist",
+    "center": [
+     0,
+     0
+    ],
+    "z": [
+     1.9,
+     2.24
+    ],
+    "r": 0.27,
+    "bulge": 0.06,
+    "ribs": 5,
+    "depth": 0.03,
+    "uv_at": [
+     0,
+     0.42,
+     1.62
+    ]
+   }
+  ]
+ },
+ "tpose": {
+  "shoulder": [
+   0.91,
+   0,
+   2.804
+  ],
+  "elbow": [
+   0.91,
+   -0.02,
+   2.35
+  ],
+  "wrist": [
+   0.99,
+   -0.157,
+   1.8
+  ],
+  "hand_length": 0.42,
+  "hand": {
+   "parts": [
+    "Hand"
+   ],
+   "at": [
+    0.898,
+    0.07,
+    1.475
+   ],
+   "dir": [
+    0.1,
+    -0.09,
+    -0.4
+   ],
+   "palm": [
+    -1,
+    0,
+    -0.25
+   ],
+   "out": 0
+  },
+  "upper": [
+   "UpperArm",
+   "Pauldron"
+  ],
+  "fore": [
+   "Forearm"
+  ]
+ },
+ "extra_bones": {
+  "Barrels": {
+   "bone": "LowerArm.R",
+   "head": [
+    -2.064,
+    0,
+    2.804
+   ],
+   "tail": [
+    -2.564,
+    0,
+    2.804
+   ]
+  }
+ },
+ "parts": {
+  "GatlingBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "GatlingBot_Torso": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "GatlingBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "GatlingBot_AmmoBox": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "GatlingBot_AmmoBelt": {
+   "mode": "chain",
+   "bone": "UpperChest",
+   "count": 12,
+   "prefix": "Hose"
+  },
+  "GatlingBot_Gatling": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "GatlingBot_Barrels": {
+   "mode": "rigid",
+   "bone": "Barrels"
+  },
+  "GatlingBot_Forearm": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "GatlingBot_Hand": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "GatlingBot_Pauldron.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "GatlingBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "GatlingBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "GatlingBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "GatlingBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.2
+   ],
+   "width": 0.05
+  },
+  "GatlingBot_Pauldron.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "GatlingBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "GatlingBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "GatlingBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "GatlingBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.2
+   ],
+   "width": 0.05
+  },
+  "GatlingBot_Waist": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    2.06
+   ],
+   "width": 0.2
+  }
+ }
+}

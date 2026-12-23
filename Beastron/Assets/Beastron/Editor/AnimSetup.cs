@@ -73,7 +73,8 @@ namespace Beastron.EditorTools
                 if (n == "BowRelease") s.tag = Beastron.Units.HeldBow.ReleaseTag;
                 // feet go where the clip puts them, also on legs of other proportions
                 if (FootIK || n.StartsWith("Rifle")) s.iKOnFeet = true;
-                if (n == "PistolWalk") s.tag = Beastron.Units.ArmAim.StateTag;   // only the waist turns, so that the steps stay straight
+                if (n == "PistolWalk" || n == "PistolIdle") s.tag = Beastron.Units.ArmAim.StateTag;   // only the waist turns, so that the steps stay straight
+                if (n == "HandCannonFire") s.tag = Beastron.Units.SpinBarrel.FireTag;
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
