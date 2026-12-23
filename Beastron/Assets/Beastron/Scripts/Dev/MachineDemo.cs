@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace Beastron.Dev
 {
-    /// <summary>Rig test for machines without clips: stands, walks, turns, repairs or attacks a block, is hit and dies, over and over.</summary>
+    /// <summary>Rig test for machines without clips: stands, walks, turns, repairs or attacks a block, digs, is hit and dies, over and over.</summary>
     [DefaultExecutionOrder(-20)]
     public class MachineDemo : MonoBehaviour
     {
-        static readonly (string name, float time)[] Script = { ("Idle", 3f), ("Walk", 3.5f), ("Turn", 2f), ("Stop", 0.8f), ("Repair", 6f), ("Attack", 5f), ("Rest", 1.5f), ("Hit", 1.5f), ("Die", 3f) };
+        static readonly (string name, float time)[] Script = { ("Idle", 3f), ("Walk", 3.5f), ("Turn", 2f), ("Stop", 0.8f), ("Repair", 6f), ("Attack", 5f), ("Rest", 1.5f), ("Dig", 3.2f), ("Emerge", 2.4f), ("Hit", 1.5f), ("Die", 3f) };
         public float speed = 1f, turnSpeed = 60f;
         [Tooltip("Shown while repairing or attacking.")]
         public GameObject block;
@@ -18,16 +18,19 @@ namespace Beastron.Dev
 
         void Start() { startPosition = transform.position; startRotation = transform.rotation; Enter(); }
 
-        bool Can(string state) => state == "Repair" ? GetComponent<RepairArms>() != null : state != "Attack" || GetComponent<LegStab>() != null;
+        bool Can(string state) => state == "Repair" ? GetComponent<RepairArms>() != null : state == "Attack" ? GetComponent<LegStab>() != null || GetComponent<DrillRam>() != null
+            : state != "Dig" && state != "Emerge" || GetComponent<DrillRam>() != null;
 
         void Enter()
         {
-            var legs = GetComponent<LegWalker>(); var arms = GetComponent<RepairArms>();
+            var legs = GetComponent<IMachine>(); var arms = GetComponent<RepairArms>();
             var stab = GetComponent<LegStab>();
-            legs.dead = State == "Die";
+            legs.Dead = State == "Die";
             if (State == "Idle") { transform.SetPositionAndRotation(startPosition, startRotation); legs.Plant(); }
             if (State == "Hit") legs.Hit(-transform.forward + transform.right * 0.4f);
             if (arms != null) arms.repairing = State == "Repair" && block != null;
+            var ram = GetComponent<DrillRam>();
+            if (ram != null) { ram.ramming = State == "Attack"; ram.buried = State == "Dig"; }
             if (stab != null) stab.attacking = State == "Attack";
             if (block != null) { block.SetActive(State == "Repair" || State == "Attack"); block.transform.SetPositionAndRotation(transform.position, transform.rotation); }
         }
@@ -36,7 +39,7 @@ namespace Beastron.Dev
         {
             time += Time.deltaTime;
             if (time > Script[index].time) { time = 0f; do index = (index + 1) % Script.Length; while (!Can(State)); Enter(); }
-            moving = Mathf.MoveTowards(moving, State == "Walk" || State == "Turn" ? 1f : 0f, Time.deltaTime * 2.5f);
+            moving = Mathf.MoveTowards(moving, State == "Walk" || State == "Turn" || State == "Dig" && time > 1.9f ? 1f : 0f, Time.deltaTime * 2.5f);
             if (State == "Turn") transform.Rotate(0f, turnSpeed * Time.deltaTime, 0f);
             transform.position += transform.forward * (speed * moving * Time.deltaTime);
         }

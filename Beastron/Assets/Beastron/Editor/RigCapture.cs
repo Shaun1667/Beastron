@@ -54,7 +54,7 @@ namespace Beastron.EditorTools
                 r.BakeMesh(mesh, true);
                 var verts = mesh.vertices; pose?.Write(verts.Length);
                 if (tris != null) { tris.Write(r.name); var t = mesh.triangles; tris.Write(t.Length); foreach (int i in t) tris.Write(i); }
-                var toWorld = r.transform.localToWorldMatrix; bool shell = r.name.EndsWith("Shell") || r.name.EndsWith("Thorax");
+                var toWorld = r.transform.localToWorldMatrix; bool shell = r.name.EndsWith("Shell") || r.name.EndsWith("Thorax") || r.name.EndsWith("Hull");
                 foreach (var v in verts)
                 {
                     Vector3 p = toWorld.MultiplyPoint3x4(v); float y = p.y - m.transform.position.y;
@@ -64,6 +64,12 @@ namespace Beastron.EditorTools
                 }
             }
             Object.Destroy(mesh); pose?.Dispose(); tris?.Dispose();
+            if (m.TryGetComponent<Beastron.Units.TrackDrive>(out var drive))
+            {
+                string tank = $" low {low:F3} {lowest} belly {belly:F3} slip {slip:F4} speed {drive.Speed:F2}"; slip = 0f;
+                if (m.TryGetComponent<Beastron.Units.DrillRam>(out var ram)) tank += $" spin {ram.Spin:F0} dug {ram.Dug:F2} tip {(ram.Tip - m.transform.position).magnitude:F2}";
+                return tank;
+            }
             foreach (var l in m.GetComponent<Beastron.Units.LegWalker>().Legs) { miss = Mathf.Max(miss, (l.foot.position - l.at).magnitude); feet += l.swing < 1f ? "^" : "_"; }
             var arms = m.GetComponent<Beastron.Units.RepairArms>(); string s = $" low {low:F3} {lowest} belly {belly:F3} miss {miss:F3} feet {feet}";
             if (arms != null && arms.repairing) s += $" weld {(arms.TorchTip - m.transform.TransformPoint(arms.weldPoint)).magnitude:F3} hold {(arms.ClawTip - m.transform.TransformPoint(arms.holdPoint)).magnitude:F3}";
@@ -72,9 +78,28 @@ namespace Beastron.EditorTools
             return s;
         }
 
+        // how fast the belt links lying on the ground slide along the track, in m/s; 0 = the belts roll
+        static float slip; static Vector3[] links; static int linkFrame;
+        static void MeasureSlip(Beastron.Units.TrackDrive d)
+        {
+            if (Time.frameCount == linkFrame) return;
+            var all = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.SelectMany(d.Belts, b => b.links)); var now = System.Array.ConvertAll(all, t => t.position);
+            if (links != null && links.Length == now.Length && Time.frameCount == linkFrame + 1 && d.slip == 0f && d.machineOffset == Vector3.zero)
+                for (int i = 0; i < now.Length; i++)
+                {
+                    Vector3 local = d.transform.InverseTransformPoint(now[i]);
+                    if (local.y < 0.06f && Mathf.Abs(local.z) < 0.35f) slip = Mathf.Max(slip, Mathf.Abs(Vector3.Dot(now[i] - links[i], d.transform.forward)) / Time.deltaTime);
+                }
+            links = now; linkFrame = Time.frameCount;
+        }
+
+        /// <summary>Other camera places than the usual two, in unit heights from the middle of the machine and turning with it.</summary>
+        public static Vector3[] Views;
+
         static void Tick()
         {
             if (!EditorApplication.isPlaying) { EditorApplication.update -= Tick; return; }
+            var tank = Object.FindFirstObjectByType<Beastron.Units.TrackDrive>(); if (tank != null) MeasureSlip(tank);
             int f = Time.frameCount - start;
             if (f > 0 && f % every == 0 && f / every > shots)
             {
@@ -84,7 +109,7 @@ namespace Beastron.EditorTools
                 if (machine != null)    // moved by scripts, no Animator
                 {
                     log.Append(shots + " " + machine.State + MeasureMachine(machine) + "\n");
-                    c = machine.GetComponent<Beastron.Units.LegWalker>().Body.position;
+                    c = tank != null ? tank.transform.position + Vector3.up * 0.6f : machine.GetComponent<Beastron.Units.IMachine>().Body.position;
                 }
                 else
                 {
@@ -97,6 +122,7 @@ namespace Beastron.EditorTools
                 for (int k = 0; k < 2; k++)
                 {
                     cam.transform.position = c + (k == 0 ? new Vector3(0.6f, 0.25f, -1.15f) : new Vector3(-0.9f, 0.25f, 0.9f)) * size;
+                    if (Views != null && machine != null) cam.transform.position = c + machine.transform.rotation * Views[k] * size;
                     cam.transform.LookAt(c);
                     var rt = new RenderTexture(512, 512, 24); cam.targetTexture = rt; cam.Render();
                     RenderTexture.active = rt;

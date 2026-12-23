@@ -3,10 +3,12 @@ Every part follows one bone (weight 1). Such units have no Mixamo clips; Unity m
 Config: unit, fit {part: [ops]} (see fit_parts.py),
   bones  {name: {"parent": name or null, "head": [x,y,z], "tail": [x,y,z]}}  a name ending in .L is mirrored to .R as well (its parent too)
   parts  {object: bone}  an object ending in .L also binds its .R counterpart
+  tracks [ ... ]   optional running belts, see track_belt.py
+  cull [parts], poses, movers [parts]   optional: delete faces that can never be seen, see track_belt.cull
 Coordinates are those after the fit. In the FBX "Thigh.L" is called "LeftThigh".
 args: <unit>_GR.blend(open) -- rig_<Unit>.json out.blend [out.fbx]"""
 import bpy,sys,os,json
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import fit_parts
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import fit_parts,track_belt
 from mathutils import Matrix
 a=sys.argv[sys.argv.index('--')+1:]; C=json.load(open(a[0],encoding='utf8')); outb=a[1]; fbx=a[2] if len(a)>2 else None
 fit_parts.apply(C)
@@ -18,6 +20,9 @@ for n,b in C['bones'].items():
 for o,b in C['parts'].items():
     parts[o]=b
     if o.endswith('.L'): parts[sided(o)]=sided(b)
+belts=[]
+for c in C.get('tracks',[]): b,p=track_belt.build(c); bones+=b; belts+=p
+if 'cull' in C: track_belt.cull(C['cull'],C.get('movers',[]),C.get('poses',[]))
 ad=bpy.data.armatures.new('Armature'); ar=bpy.data.objects.new(C['unit']+'_Rig',ad); bpy.context.scene.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT')
 for n,p,h,t in bones: e=ad.edit_bones.new(n); e.head=h; e.tail=t; e.roll=0
 for n,p,h,t in bones:
@@ -28,7 +33,13 @@ for n,b in parts.items():
     o.data.transform(o.matrix_world); o.parent=None; o.matrix_world=Matrix(); o.parent=ar
     for g in list(o.vertex_groups): o.vertex_groups.remove(g)
     o.vertex_groups.new(name=b).add(list(range(len(o.data.vertices))),1.0,'REPLACE'); m=o.modifiers.new('Armature','ARMATURE'); m.object=ar
-print('RIG bones',len(bones),'parts',len(parts),'unbound objects',[o.name for o in bpy.data.objects if o.type=='MESH' and o.parent!=ar],flush=True)
+for o,W in belts:
+    o.parent=ar; parts[o.name]=None
+    for b,i,w in W:
+        g=o.vertex_groups.get(b) or o.vertex_groups.new(name=b)
+        for k,x in zip(i.tolist(),w.tolist()): g.add([k],x,'REPLACE')
+    m=o.modifiers.new('Armature','ARMATURE'); m.object=ar
+print('RIG faces',sum(len(o.data.polygons) for o in bpy.data.objects if o.type=='MESH'),'bones',len(bones),'parts',len(parts),'unbound objects',[o.name for o in bpy.data.objects if o.type=='MESH' and o.parent!=ar],flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=outb)
 if fbx:
     for b in list(ad.bones):

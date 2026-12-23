@@ -7,7 +7,7 @@ namespace Beastron.Units
     /// has moved or turned away from them, so they never slide; just move the root transform. Also sways the body, jolts it on <see cref="Hit"/> and lets it drop when <see cref="dead"/>.
     /// </summary>
     [DefaultExecutionOrder(-10)]
-    public class LegWalker : MonoBehaviour
+    public class LegWalker : MonoBehaviour, IMachine
     {
         [System.Serializable]
         public class Leg
@@ -49,6 +49,7 @@ namespace Beastron.Units
 
         public Transform Body => body;
         public Leg[] Legs => legs;
+        public bool Dead { get => dead; set => dead = value; }
         /// <summary>0 = standing, 1 = lying on the ground.</summary>
         public float Fall => fall;
 

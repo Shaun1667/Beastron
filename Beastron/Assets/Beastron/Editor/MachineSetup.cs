@@ -11,6 +11,7 @@ namespace Beastron.EditorTools
     /// Turns a machine that is not built like a person (FBX from SourceArt/Blender/scripts/rig/rig_parts.py) into a prefab that scripts move instead of clips.
     /// Bones: "Body", per leg "[Left|Right]Thigh..." with shin and foot below it; optional repair arms ("LeftArmMount", "Claw", "Torch", "Finger1"...),
     /// or "Head" and "Abdomen" for a spider that stabs with its front legs.
+    /// A tank has no legs but "Chassis" and belt links "LeftBelt00"... (see track_belt.py), and may have "Boom", "Drill" and "Cupola".
     /// </summary>
     public static class MachineSetup
     {
@@ -30,6 +31,7 @@ namespace Beastron.EditorTools
             foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.updateWhenOffscreen = true;
             var bones = go.GetComponentsInChildren<Transform>().Where(t => t.GetComponent<Renderer>() == null).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
 
+            if (bones.ContainsKey("LeftBelt00")) { Tank(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             var walker = go.AddComponent<LegWalker>(); var legs = new List<LegWalker.Leg>();
             // neighbouring legs step in turn, the ones opposite each other in different groups: diagonal pairs with four legs, tripods with six
             foreach (var side in new[] { "Left", "Right" })
@@ -61,6 +63,23 @@ namespace Beastron.EditorTools
                 go.AddComponent<LegStab>().CaptureRest(walker, bones["Head"], bones["Abdomen"]);
                 log.AppendLine($"spider, drop {walker.drop:F3}");
             }
+            return Save(go, prefabPath, scenePath, log);
+        }
+
+        static void Tank(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
+        {
+            var drive = go.AddComponent<TrackDrive>();
+            Transform[] Links(string side) => bones.Values.Where(b => b.name.StartsWith(side + "Belt")).OrderBy(b => b.name).ToArray();
+            drive.CaptureRest(bones["Chassis"], bones["Body"], Links("Left"), Links("Right"));
+            log.AppendLine($"belts {drive.Belts[0].links.Length} + {drive.Belts[1].links.Length} links, step {drive.Belts[0].step:F4} m, at {drive.Belts[0].side:F2} and {drive.Belts[1].side:F2}");
+            if (!bones.ContainsKey("Drill")) return;
+            var tip = Vertices(go, bones["Drill"]).OrderByDescending(v => v.z).First();
+            go.AddComponent<DrillRam>().CaptureRest(drive, bones["Boom"], bones["Drill"], bones["Cupola"], bones.Values.Where(b => b.name.Contains("Exhaust")).ToArray(), tip);
+            log.AppendLine($"drill, point at {tip}");
+        }
+
+        static string Save(GameObject go, string prefabPath, string scenePath, System.Text.StringBuilder log)
+        {
             go.AddComponent<Beastron.Dev.MachineDemo>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
@@ -113,6 +132,12 @@ namespace Beastron.EditorTools
             {
                 var block = new GameObject("Target"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block, scene);
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.2f, 1.72f), new Vector3(0.7f, 0.4f, 0.6f));
+                demo.block = block; block.SetActive(false);
+            }
+            if (inst.GetComponent<DrillRam>() != null)
+            {
+                var block = new GameObject("Wall"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block, scene);
+                Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
             foreach (var cam in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Camera>()))
