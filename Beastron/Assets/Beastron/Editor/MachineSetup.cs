@@ -13,6 +13,7 @@ namespace Beastron.EditorTools
     /// or "Head" and "Abdomen" for a spider that stabs with its front legs,
     /// or "Yaw", "Head" and "LeftBarrel"/"RightBarrel" for a turret that stands on its legs.
     /// A tank has no legs but "Chassis" and belt links "LeftBelt00"... (see track_belt.py), and may have "Boom", "Drill" and "Cupola".
+    /// A drone has "LeftRotorFront" and "LeftBladeFront" (and Right, Back), "LeftGun" with "LeftBarrel", and "Eye".
     /// </summary>
     public static class MachineSetup
     {
@@ -33,6 +34,7 @@ namespace Beastron.EditorTools
             var bones = go.GetComponentsInChildren<Transform>().Where(t => t.GetComponent<Renderer>() == null).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
 
             if (bones.ContainsKey("LeftBelt00")) { Tank(go, bones, log); return Save(go, prefabPath, scenePath, log); }
+            if (bones.ContainsKey("LeftRotorFront")) { Drone(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             var walker = go.AddComponent<LegWalker>(); var legs = new List<LegWalker.Leg>();
             // neighbouring legs step in turn, the ones opposite each other in different groups: diagonal pairs with four legs, tripods with six
             foreach (var side in new[] { "Left", "Right" })
@@ -85,6 +87,46 @@ namespace Beastron.EditorTools
             var tip = Vertices(go, bones["Drill"]).OrderByDescending(v => v.z).First();
             go.AddComponent<DrillRam>().CaptureRest(drive, bones["Boom"], bones["Drill"], bones["Cupola"], bones.Values.Where(b => b.name.Contains("Exhaust")).ToArray(), tip);
             log.AppendLine($"drill, point at {tip}");
+        }
+
+        static void Drone(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
+        {
+            var names = new[] { "LeftRotorFront", "RightRotorFront", "LeftRotorBack", "RightRotorBack" };
+            var rotors = names.Select(n => new DroneFlight.Rotor { ring = bones[n], blade = bones[n.Replace("Rotor", "Blade")] }).ToArray();
+            var guns = new[] { "Left", "Right" }.Select(s => new DroneFlight.Gun { mount = bones[s + "Gun"], barrel = bones[s + "Barrel"] }).ToArray();
+            var muzzles = guns.Select(g =>
+            {
+                var v = Vertices(go, g.barrel).ToArray(); float end = v.Max(p => p.z); var rim = v.Where(p => p.z > end - 0.01f).ToArray();
+                return new Vector3((rim.Min(p => p.x) + rim.Max(p => p.x)) / 2f, (rim.Min(p => p.y) + rim.Max(p => p.y)) / 2f, end);
+            }).ToArray();
+            var ground = new List<DroneFlight.Contact>();
+            foreach (var b in bones.Values)
+            {
+                var v = Vertices(go, b).ToArray(); if (v.Length == 0 || b.name.Contains("Blade")) continue;
+                var far = new HashSet<Vector3>();
+                for (int e = -75; e <= 45; e += 30) for (int a = 0; a < 360; a += 30) { Vector3 d = Quaternion.Euler(-e, a, 0f) * Vector3.forward; far.Add(v.OrderByDescending(p => Vector3.Dot(p, d)).First()); }
+                ground.AddRange(far.Select(p => new DroneFlight.Contact { bone = b, at = b.InverseTransformPoint(p) }));
+            }
+            var spins = rotors.Select(r => Lifting(go, r.blade)).ToArray();
+            go.AddComponent<DroneFlight>().CaptureRest(bones["Body"], bones["Eye"], rotors, spins, guns, muzzles, ground.ToArray());
+            log.AppendLine($"drone, spins {string.Join(" ", spins)}, muzzles {muzzles[0]:F3} {muzzles[1]:F3}, {ground.Count} contact points");
+        }
+
+        // which way a propeller has to turn (about up) to push air down: its higher edge leads
+        static float Lifting(GameObject go, Transform blade)
+        {
+            float sum = 0f;
+            foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>().Where(r => r.bones.Contains(blade) && r.name.Contains("Blade")))
+            {
+                var v = r.sharedMesh.vertices.Select(p => r.transform.TransformPoint(p)).ToArray(); var w = r.sharedMesh.boneWeights; var t = r.sharedMesh.triangles;
+                for (int i = 0; i < t.Length; i += 3)
+                {
+                    if (r.bones[w[t[i]].boneIndex0] != blade) continue;
+                    Vector3 n = Vector3.Cross(v[t[i + 1]] - v[t[i]], v[t[i + 2]] - v[t[i]]), c = (v[t[i]] + v[t[i + 1]] + v[t[i + 2]]) / 3f - blade.position; c.y = 0f;
+                    if (c.magnitude > 0.12f && Mathf.Abs(n.normalized.y) > 0.3f) sum -= Vector3.Dot(n, Vector3.Cross(Vector3.up, c.normalized)) * Mathf.Sign(n.y);
+                }
+            }
+            return Mathf.Sign(sum);
         }
 
         static string Save(GameObject go, string prefabPath, string scenePath, System.Text.StringBuilder log)
@@ -158,9 +200,25 @@ namespace Beastron.EditorTools
                 }
                 demo.block = Target("GroundTarget", new Vector3(4.5f, 0.5f, 7f)); demo.airBlock = Target("AirTarget", new Vector3(-2.5f, 4.2f, 5f));
             }
+            if (inst.GetComponent<DroneFlight>() != null)
+            {
+                GameObject Target(string name, Vector3 at)
+                {
+                    var g = new GameObject(name); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(g, scene);
+                    Make(PrimitiveType.Cube, "Block", g.transform, at, Vector3.one * 0.5f); g.SetActive(false); return g;
+                }
+                demo.block = Target("GroundTarget", new Vector3(1.2f, 0.4f, 3.2f)); demo.airBlock = Target("AirTarget", new Vector3(-2f, 3.1f, 4.5f));
+                demo.places = new[] { new Vector3(-2.5f, 0f, -1.4f), new Vector3(2.5f, 0f, -1.4f) };
+                demo.wingmen = demo.places.Select(p =>
+                {
+                    var w = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene); w.name = "Wingman"; w.transform.SetPositionAndRotation(inst.transform.TransformPoint(p), inst.transform.rotation);
+                    Object.DestroyImmediate(w.GetComponent<Beastron.Dev.MachineDemo>()); return w.GetComponent<DroneFlight>();
+                }).ToArray();
+            }
             foreach (var cam in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Camera>()))
             {
                 cam.transform.position = new Vector3(2.6f, 1.9f, -4.2f); cam.transform.LookAt(new Vector3(0f, 0.8f, 0f));
+                if (inst.GetComponent<DroneFlight>() != null) { cam.transform.position = new Vector3(4.2f, 4.4f, -6.2f); cam.transform.LookAt(new Vector3(0f, 1.8f, 0f)); }
             }
             EditorSceneManager.SaveScene(scene, scenePath); EditorSceneManager.CloseScene(scene, true);
             return "scene " + scenePath;

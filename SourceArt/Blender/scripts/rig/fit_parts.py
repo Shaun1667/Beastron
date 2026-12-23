@@ -7,6 +7,7 @@
         "half":[[point,normal],..] = the space in front of all these planes; the mesh is sliced along them first, for a clean cut through large faces
         "local":true = slice only what lies in that space, so that several planes do not add needless faces everywhere else
         "drop":true instead of "part" throws the cut piece away
+  {"type":"carve","corners":[[x,y,z],...],"uv_at":[x,y,z]}   hollow a closed part out with the convex block of these corners; the clean new walls are coloured like the part at uv_at
   {"type":"mirror_patch","sphere":[x,y,z,r]}   cover a damaged spot with a copy of the same spot on the other side of the body, its rim laid onto the surface around (after a "split" with the same sphere)
   {"type":"shrink","near":part,"dist":m,"by":m,"side":"L"|"R"}   thin this part a little wherever `near` covers it closely (gloves)
   {"type":"loose","max":n}   delete stray islands of at most n vertices
@@ -169,6 +170,20 @@ def split(o,c):
         if new: bmesh.ops.triangulate(bm,faces=new,ngon_method='EAR_CLIP')      # Unity drops crooked many-sided faces
         m=len(ob.data.polygons); bm.to_mesh(ob.data); k=len(bm.faces); b=sum(e.is_boundary for e in bm.edges); bm.free(); ob.data.update(); print('FIT split',ob.name,'faces',k,'of',m,'caps',nc,'open edges',b,flush=True)
     if c.get('drop'): bpy.data.objects.remove(n)
+def carve(o,c):
+    import bmesh
+    bm=bmesh.new(); V=[bm.verts.new(p) for p in c['corners']]; bmesh.ops.convex_hull(bm,input=V); bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]); me=bpy.data.meshes.new('cutter'); bm.to_mesh(me); bm.free()
+    k=bpy.data.objects.new('cutter',me); o.users_collection[0].objects.link(k); mark=bpy.data.materials.new('cutter'); me.materials.append(mark)
+    P=world(o); near=int(np.linalg.norm(P-np.array(c['uv_at'],float),axis=1).argmin()); L=o.data.uv_layers.active.data; u=next(L[l.index].uv.copy() for l in o.data.loops if l.vertex_index==near); was=len(o.data.polygons)
+    m=o.modifiers.new('carve','BOOLEAN'); m.object=k; m.operation='DIFFERENCE'; m.solver='EXACT'; m.use_self=True; m.material_mode='TRANSFER'; bpy.context.view_layer.update()
+    n=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.remove(m); s=[i for i,x in enumerate(n.materials) if x==mark]; U=n.uv_layers.active.data; cut=0
+    for f in n.polygons:
+        if f.material_index in s:
+            cut+=1; f.material_index=0; f.use_smooth=False
+            for l in f.loop_indices: U[l].uv=u
+    for i in reversed(s): n.materials.pop(index=i)
+    old=o.data; o.data=n; bpy.data.objects.remove(k); bpy.data.meshes.remove(old); bpy.data.materials.remove(mark)
+    bm=bmesh.new(); bm.from_mesh(n); bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3]); e=sum(x.is_boundary for x in bm.edges); bm.to_mesh(n); bm.free(); n.update(); print('FIT carve',o.name,'faces',was,'->',len(n.polygons),'walls',cut,'open edges',e,flush=True)
 def mirror_patch(o,c):
     import bmesh
     P=world(o); ce,r=np.array(c['sphere'][:3]),c['sphere'][3]; B=tree(o); I=np.linalg.norm(P*[-1,1,1]-ce,axis=1)<r*1.25; n=o.copy(); n.data=o.data.copy(); o.users_collection[0].objects.link(n); bpy.context.view_layer.update()
@@ -290,6 +305,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array}
+    F={'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

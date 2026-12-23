@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Beastron.Dev
 {
-    /// <summary>Rig test for machines without clips: stands, walks, turns, repairs or attacks a block, digs, is hit and dies, over and over. A turret stays where it is, shoots at the block and at one in the air, and unfolds again at the end.</summary>
+    /// <summary>Rig test for machines without clips: stands, walks, turns, repairs or attacks a block, digs, is hit and dies, over and over. A turret stays where it is, shoots at the block and at one in the air, and unfolds again at the end. A drone does both and takes off at the end, together with its wingmen.</summary>
     [DefaultExecutionOrder(-20)]
     public class MachineDemo : MonoBehaviour
     {
@@ -13,6 +13,8 @@ namespace Beastron.Dev
         public GameObject block;
         [Tooltip("Shown while a turret shoots at the sky.")]
         public GameObject airBlock;
+        [Tooltip("More drones that do the same, and their places beside this one.")]
+        public DroneFlight[] wingmen = new DroneFlight[0]; public Vector3[] places = new Vector3[0];
 
         /// <summary>What it is doing now, for the capture log.</summary>
         public string State => Script[index].name;
@@ -20,7 +22,7 @@ namespace Beastron.Dev
 
         void Start() { startPosition = transform.position; startRotation = transform.rotation; Enter(); }
 
-        bool Can(string state) => GetComponent<RailTurret>() != null ? state != "Walk" && state != "Turn" && state != "Stop" && state != "Repair" && state != "Dig" && state != "Emerge"
+        bool Can(string state) => GetComponent<DroneFlight>() != null ? state != "Repair" && state != "Dig" && state != "Emerge" : GetComponent<RailTurret>() != null ? state != "Walk" && state != "Turn" && state != "Stop" && state != "Repair" && state != "Dig" && state != "Emerge"
             : state == "AttackAir" || state == "Unfold" ? false : state == "Repair" ? GetComponent<RepairArms>() != null : state == "Attack" ? GetComponent<LegStab>() != null || GetComponent<DrillRam>() != null
             : state != "Dig" && state != "Emerge" || GetComponent<DrillRam>() != null;
 
@@ -41,18 +43,34 @@ namespace Beastron.Dev
                 if (State == "Unfold") { legs.Plant(); turret.folded = true; }
                 if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
             }
+            if (TryGetComponent<DroneFlight>(out var drone))
+            {
+                Fly(drone, -1);
+                for (int i = 0; i < wingmen.Length; i++) Fly(wingmen[i], i);
+                if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
+            }
             if (stab != null) stab.attacking = State == "Attack";
             if (block != null) { block.SetActive(State == "Repair" || State == "Attack"); block.transform.SetPositionAndRotation(transform.position, transform.rotation); }
         }
+
+        void Fly(DroneFlight d, int wing)
+        {
+            if (wing >= 0) { Follow(); d.Dead = State == "Die"; if (State == "Hit") d.Hit(-transform.forward + transform.right * 0.4f); }
+            d.landed = State == "Unfold"; if (State == "Idle" && wing >= 0 || State == "Unfold") d.Plant();
+            d.target = State == "Attack" && block != null ? block.transform.GetChild(0) : State == "AttackAir" && airBlock != null ? airBlock.transform.GetChild(0) : null;
+        }
+
+        void Follow() { for (int i = 0; i < wingmen.Length; i++) wingmen[i].transform.SetPositionAndRotation(transform.TransformPoint(places[i]), transform.rotation); }
 
         void Update()
         {
             time += Time.deltaTime;
             if (time > Script[index].time) { time = 0f; do index = (index + 1) % Script.Length; while (!Can(State)); Enter(); }
-            if (State == "Unfold" && time > 0.4f) GetComponent<RailTurret>().folded = false;
+            if (State == "Unfold" && time > 0.4f) { if (TryGetComponent<RailTurret>(out var turret)) turret.folded = false; if (TryGetComponent<DroneFlight>(out var drone)) drone.landed = false; foreach (var w in wingmen) w.landed = false; }
             moving = Mathf.MoveTowards(moving, State == "Walk" || State == "Turn" || State == "Dig" && time > 1.9f ? 1f : 0f, Time.deltaTime * 2.5f);
             if (State == "Turn") transform.Rotate(0f, turnSpeed * Time.deltaTime, 0f);
             transform.position += transform.forward * (speed * moving * Time.deltaTime);
+            Follow();
         }
     }
 }

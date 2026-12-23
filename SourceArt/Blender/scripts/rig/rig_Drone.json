@@ -1,0 +1,727 @@
+{
+ "unit": "Drone",
+ "stem": "BST_RB_UNIT_Drone",
+ "fit": {
+  "Drone_Hull": [
+   {
+    "type": "carve",
+    "uv_at": [
+     0.0,
+     -0.2,
+     0.17
+    ],
+    "corners": [
+     [
+      0.048,
+      -0.45,
+      0
+     ],
+     [
+      0.048,
+      -0.45,
+      0.34199999999999997
+     ],
+     [
+      0.048,
+      -0.04,
+      0
+     ],
+     [
+      0.048,
+      -0.04,
+      0.178
+     ],
+     [
+      0.6,
+      -0.45,
+      0
+     ],
+     [
+      0.6,
+      -0.45,
+      0.34199999999999997
+     ],
+     [
+      0.6,
+      -0.04,
+      0
+     ],
+     [
+      0.6,
+      -0.04,
+      0.178
+     ]
+    ]
+   },
+   {
+    "type": "carve",
+    "uv_at": [
+     0.0,
+     -0.2,
+     0.17
+    ],
+    "corners": [
+     [
+      -0.048,
+      -0.45,
+      0
+     ],
+     [
+      -0.048,
+      -0.45,
+      0.34199999999999997
+     ],
+     [
+      -0.048,
+      -0.04,
+      0
+     ],
+     [
+      -0.048,
+      -0.04,
+      0.178
+     ],
+     [
+      -0.6,
+      -0.45,
+      0
+     ],
+     [
+      -0.6,
+      -0.45,
+      0.34199999999999997
+     ],
+     [
+      -0.6,
+      -0.04,
+      0
+     ],
+     [
+      -0.6,
+      -0.04,
+      0.178
+     ]
+    ]
+   }
+  ],
+  "Drone_ArmFront.L": [
+   {
+    "type": "array",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "copies": {
+     "Drone_Pylon.L": 0,
+     "Drone_Pylon.R": 0
+    }
+   }
+  ],
+  "Drone_Pylon.L": [
+   {
+    "type": "move",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ],
+    "turn": -45
+   },
+   {
+    "type": "move",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ],
+    "turn": 90,
+    "axis": "x",
+    "scale": 0.5,
+    "d": [
+     -0.35699556211075456,
+     0.2069955621107546,
+     -0.3504
+    ]
+   }
+  ],
+  "Drone_Gun.L": [
+   {
+    "type": "move",
+    "d": [
+     0.01,
+     -0.05,
+     -0.012
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Drone_Barrel.L",
+    "half": [
+     [
+      [
+       0,
+       -0.396,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ]
+    ]
+   }
+  ],
+  "Drone_Pylon.R": [
+   {
+    "type": "move",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ],
+    "turn": -45
+   },
+   {
+    "type": "move",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ],
+    "turn": 90,
+    "axis": "x",
+    "scale": 0.5,
+    "d": [
+     -0.6569955621107546,
+     0.2069955621107546,
+     -0.3504
+    ]
+   }
+  ],
+  "Drone_Gun.R": [
+   {
+    "type": "move",
+    "d": [
+     -0.01,
+     -0.05,
+     -0.012
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Drone_Barrel.R",
+    "half": [
+     [
+      [
+       0,
+       -0.396,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ]
+    ]
+   }
+  ],
+  "Drone_BladeFront.L": {
+   "type": "move",
+   "center": [
+    0.79,
+    -0.79,
+    0.4799
+   ],
+   "scale": [
+    0.915,
+    0.915,
+    0.93
+   ],
+   "d": [
+    0,
+    0,
+    0.0445
+   ]
+  },
+  "Drone_BladeFront.R": {
+   "type": "move",
+   "center": [
+    -0.79,
+    -0.79,
+    0.4799
+   ],
+   "scale": [
+    0.915,
+    0.915,
+    0.93
+   ],
+   "d": [
+    0,
+    0,
+    0.0445
+   ]
+  },
+  "Drone_BladeBack.L": {
+   "type": "move",
+   "center": [
+    0.79,
+    0.79,
+    0.4799
+   ],
+   "scale": [
+    0.915,
+    0.915,
+    0.93
+   ],
+   "d": [
+    0,
+    0,
+    0.0445
+   ]
+  },
+  "Drone_BladeBack.R": {
+   "type": "move",
+   "center": [
+    -0.79,
+    0.79,
+    0.4799
+   ],
+   "scale": [
+    0.915,
+    0.915,
+    0.93
+   ],
+   "d": [
+    0,
+    0,
+    0.0445
+   ]
+  }
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0.46
+   ],
+   "tail": [
+    0,
+    0,
+    0.8
+   ]
+  },
+  "Eye": {
+   "parent": "Body",
+   "head": [
+    0,
+    -0.41,
+    0.44
+   ],
+   "tail": [
+    0,
+    -0.55,
+    0.44
+   ]
+  },
+  "Gun.L": {
+   "parent": "Body",
+   "head": [
+    0.15,
+    -0.3,
+    0.125
+   ],
+   "tail": [
+    0.15,
+    -0.42,
+    0.125
+   ]
+  },
+  "Barrel.L": {
+   "parent": "Gun.L",
+   "head": [
+    0.15,
+    -0.4,
+    0.048
+   ],
+   "tail": [
+    0.15,
+    -0.5,
+    0.048
+   ]
+  },
+  "RotorFront.L": {
+   "parent": "Body",
+   "head": [
+    0.507,
+    -0.507,
+    0.4804
+   ],
+   "tail": [
+    0.7898,
+    -0.7898,
+    0.4804
+   ]
+  },
+  "BladeFront.L": {
+   "parent": "RotorFront.L",
+   "head": [
+    0.7898,
+    -0.7898,
+    0.4804
+   ],
+   "tail": [
+    0.7898,
+    -0.7898,
+    0.6
+   ]
+  },
+  "RotorBack.L": {
+   "parent": "Body",
+   "head": [
+    0.507,
+    0.507,
+    0.4804
+   ],
+   "tail": [
+    0.7898,
+    0.7898,
+    0.4804
+   ]
+  },
+  "BladeBack.L": {
+   "parent": "RotorBack.L",
+   "head": [
+    0.7898,
+    0.7898,
+    0.4804
+   ],
+   "tail": [
+    0.7898,
+    0.7898,
+    0.6
+   ]
+  }
+ },
+ "parts": {
+  "Drone_Hull": "Body",
+  "Drone_Eye": "Eye",
+  "Drone_Gun.L": "Gun.L",
+  "Drone_Barrel.L": "Barrel.L",
+  "Drone_Pylon.L": "Body",
+  "Drone_ArmFront.L": "Body",
+  "Drone_RingFront.L": "RotorFront.L",
+  "Drone_BladeFront.L": "BladeFront.L",
+  "Drone_ArmBack.L": "Body",
+  "Drone_RingBack.L": "RotorBack.L",
+  "Drone_BladeBack.L": "BladeBack.L"
+ },
+ "cull": [
+  "Drone_Hull",
+  "Drone_Pylon.L",
+  "Drone_Pylon.R",
+  "Drone_ArmFront.L",
+  "Drone_ArmFront.R",
+  "Drone_ArmBack.L",
+  "Drone_ArmBack.R",
+  "Drone_Gun.L",
+  "Drone_Gun.R",
+  "Drone_Barrel.L",
+  "Drone_Barrel.R",
+  "Drone_RingFront.L",
+  "Drone_RingFront.R",
+  "Drone_RingBack.L",
+  "Drone_RingBack.R",
+  "Drone_BladeFront.L",
+  "Drone_BladeFront.R",
+  "Drone_BladeBack.L",
+  "Drone_BladeBack.R",
+  "Drone_Eye"
+ ],
+ "movers": [
+  "Drone_Barrel.L",
+  "Drone_Barrel.R",
+  "Drone_BladeFront.L",
+  "Drone_BladeFront.R",
+  "Drone_BladeBack.L",
+  "Drone_BladeBack.R",
+  "Drone_Eye"
+ ],
+ "poses": [
+  [
+   {
+    "parts": [
+     "Drone_RingFront.L",
+     "Drone_BladeFront.L"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "X",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingFront.L",
+     "Drone_BladeFront.L"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "Y",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingFront.R",
+     "Drone_BladeFront.R"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "X",
+    "center": [
+     -0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingFront.R",
+     "Drone_BladeFront.R"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "Y",
+    "center": [
+     -0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.L",
+     "Drone_BladeBack.L"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "X",
+    "center": [
+     0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.L",
+     "Drone_BladeBack.L"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "Y",
+    "center": [
+     0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.R",
+     "Drone_BladeBack.R"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "X",
+    "center": [
+     -0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.R",
+     "Drone_BladeBack.R"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "Y",
+    "center": [
+     -0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_Gun.L",
+     "Drone_Gun.R",
+     "Drone_Barrel.L",
+     "Drone_Barrel.R"
+    ],
+    "turn": 32,
+    "axis": "X",
+    "center": [
+     0.15,
+     -0.3,
+     0.125
+    ]
+   },
+   {
+    "parts": [
+     "Drone_Eye"
+    ],
+    "turn": 9.6,
+    "axis": "X",
+    "center": [
+     0,
+     -0.41,
+     0.44
+    ]
+   }
+  ],
+  [
+   {
+    "parts": [
+     "Drone_RingFront.L",
+     "Drone_BladeFront.L"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "X",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingFront.L",
+     "Drone_BladeFront.L"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "Y",
+    "center": [
+     0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingFront.R",
+     "Drone_BladeFront.R"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "X",
+    "center": [
+     -0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingFront.R",
+     "Drone_BladeFront.R"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "Y",
+    "center": [
+     -0.5069955621107546,
+     -0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.L",
+     "Drone_BladeBack.L"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "X",
+    "center": [
+     0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.L",
+     "Drone_BladeBack.L"
+    ],
+    "turn": 21.213203435596427,
+    "axis": "Y",
+    "center": [
+     0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.R",
+     "Drone_BladeBack.R"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "X",
+    "center": [
+     -0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_RingBack.R",
+     "Drone_BladeBack.R"
+    ],
+    "turn": -21.213203435596427,
+    "axis": "Y",
+    "center": [
+     -0.5069955621107546,
+     0.5069955621107546,
+     0.4804
+    ]
+   },
+   {
+    "parts": [
+     "Drone_Gun.L",
+     "Drone_Gun.R",
+     "Drone_Barrel.L",
+     "Drone_Barrel.R"
+    ],
+    "turn": -14,
+    "axis": "X",
+    "center": [
+     0.15,
+     -0.3,
+     0.125
+    ]
+   },
+   {
+    "parts": [
+     "Drone_Eye"
+    ],
+    "turn": -4.2,
+    "axis": "X",
+    "center": [
+     0,
+     -0.41,
+     0.44
+    ]
+   }
+  ]
+ ]
+}

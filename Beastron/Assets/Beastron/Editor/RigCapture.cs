@@ -70,6 +70,12 @@ namespace Beastron.EditorTools
                 if (m.TryGetComponent<Beastron.Units.DrillRam>(out var ram)) tank += $" spin {ram.Spin:F0} dug {ram.Dug:F2} tip {(ram.Tip - m.transform.position).magnitude:F2}";
                 return tank;
             }
+            if (m.TryGetComponent<Beastron.Units.DroneFlight>(out var drone))
+            {
+                string d = $" low {low:F3} {lowest} belly {belly:F3} lift {drone.Lift:F2} power {drone.Power:F2} tilts {string.Join("/", System.Array.ConvertAll(drone.Rotors, r => r.tilt.ToString("F0")))} guns {drone.Guns[0].yaw:F1}/{drone.Guns[0].pitch:F1} {drone.Guns[1].yaw:F1}/{drone.Guns[1].pitch:F1} up {drone.Body.up.y:F2} shots {drone.Shots}";
+                if (drone.target != null) for (int g = 0; g < 2; g++) d += $" off {Vector3.Cross(drone.Direction(g), drone.target.position - drone.Muzzle(g)).magnitude:F3}";
+                return d;
+            }
             foreach (var l in m.GetComponent<Beastron.Units.LegWalker>().Legs) { miss = Mathf.Max(miss, (l.foot.position - l.at).magnitude); feet += l.swing < 1f ? "^" : "_"; }
             var arms = m.GetComponent<Beastron.Units.RepairArms>(); string s = $" low {low:F3} {lowest} belly {belly:F3} miss {miss:F3} feet {feet}";
             if (arms != null && arms.repairing) s += $" weld {(arms.TorchTip - m.transform.TransformPoint(arms.weldPoint)).magnitude:F3} hold {(arms.ClawTip - m.transform.TransformPoint(arms.holdPoint)).magnitude:F3}";
