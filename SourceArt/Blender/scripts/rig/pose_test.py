@@ -20,6 +20,6 @@ P={'tpose':lambda:None,
 for n,f in P.items():
     reset(); f()
     for i,(az,el) in enumerate(((25,10),(155,15))):
-        A,E=math.radians(az),math.radians(el); d=Vector((math.sin(A)*math.cos(E),-math.cos(A)*math.cos(E),math.sin(E))); cam.location=Vector((0,0,1.25))+d*12; cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler(); lo.rotation_euler=(cam.rotation_euler.x-.3,0,cam.rotation_euler.z+.4)
+        A,E=math.radians(az),math.radians(el); d=Vector((math.sin(A)*math.cos(E),-math.cos(A)*math.cos(E),math.sin(E))); cam.location=Vector((0,0,float(os.environ.get("POSE_Z",1.25))))+d*12; cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler(); lo.rotation_euler=(cam.rotation_euler.x-.3,0,cam.rotation_euler.z+.4)
         sc.render.filepath=f'{od}/{tag}_{n}_{i}.png'; bpy.ops.render.render(write_still=True)
 print('POSE done')

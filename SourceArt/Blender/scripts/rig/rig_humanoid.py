@@ -4,8 +4,10 @@
   chain     tails and the like: `count` extra bones laid along the part's long axis, starting at the end nearest `bone`,
             weights blended along the chain -> driven in Unity by SpringChain
   skin      garments that bend with the body (sleeves): weights copied from the nearest body surface; below `hips_below` only Hips.
-            optional "cloth": [zones] frees parts of it: {"z":[pinned,free],"xmin":,"xmax":,"max":0..1}; "calm": {"r":m,"k":f} damps it near the body chain
+            optional "cloth": [zones] frees parts of it: {"z":[pinned,free],"xmin":,"xmax":,"ymin":,"max":0..1}; "calm": {"r":m,"k":f} damps it near the body chain
   body_chain (top level) a tail that is part of the body mesh: {"prefix","bone","points":[...],"y":[none,full],"z":[none,full]}
+  body_chains (top level) several such chains (ears): a list; each also takes "x":[none,full]
+  string    a bowstring: its ends follow `bone`, its middle follows `mid` (see extra_bones), straight in between
   extra_bones (top level) {name: {"bone","head","tail"}}: a bone of its own for a held weapon, so Unity can turn it apart from the hand (UprightWeapon)
   cloth     follows one bone; vertex colour 'Cloth' red channel = how free the vertex is (0 pinned at the top edge, 1 fully free)
             -> read in Unity to fill Cloth.coefficients
@@ -37,8 +39,8 @@ for name,p in C['parts'].items():       # chain bones follow the part's centre l
     js=[P[np.abs(t-k/n)<=.06].mean(0) for k in range(n+1)]
     for k in range(n): bone(f'{pre}{k+1}',p['bone'] if k==0 else f'{pre}{k}',Vector(js[k]),Vector(js[k+1]),k>0).use_deform=False
     chains[name]=(pre,n,t)
-BC=C.get('body_chain')
-if BC:
+BC=C.get('body_chain'); chains_b=C.get('body_chains',[BC] if BC else [])
+for BC in chains_b:
     for k in range(len(BC['points'])-1): bone(f"{BC['prefix']}{k+1}",BC['bone'] if k==0 else f"{BC['prefix']}{k}",Vector(BC['points'][k]),Vector(BC['points'][k+1]),k>0).use_deform=False
 for n,e in C.get('extra_bones',{}).items(): bone(n,e['bone'],Vector(e['head']),Vector(e['tail'])).use_deform=False
 for b in ad.edit_bones: b.roll=0
@@ -70,18 +72,21 @@ if 'body' in C:
         for k in range(len(pts)-1):
             a,b=np.array(pts[k]),np.array(pts[k+1]); u=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); d=np.linalg.norm(P-a-u[:,None]*(b-a),axis=1); m=d<best; best[m]=d[m]; pos[m]=k+u[m]
         return best,pos
-    if BC:
-        n=len(BC['points'])-1; f=smooth(BP[:,1],*BC['y'])*smooth(BP[:,2],*BC['z']); d,t=polyline(BP,BC['points']); t=t-.5; tw=np.zeros((len(BP),n)); i0=np.clip(np.floor(t),0,n-1).astype(int); i1=np.clip(np.floor(t)+1,0,n-1).astype(int); w=np.clip(t-np.floor(t),0,1); ix=np.arange(len(BP))
-        np.add.at(tw,(ix,i0),1-w); np.add.at(tw,(ix,i1),w)
+    keep=np.ones(len(BP),bool); full,allg=BW,names      # garments keep copying BW, the weights without the chains
+    for c in chains_b:
+        n=len(c['points'])-1; f=np.ones(len(BP))
+        for i,ax in enumerate('xyz'):
+            if ax in c: f*=smooth(BP[:,i],*c[ax])
+        d,t=polyline(BP,c['points']); t=t-.5; tw=np.zeros((len(BP),n)); i0=np.clip(np.floor(t),0,n-1).astype(int); i1=np.clip(np.floor(t)+1,0,n-1).astype(int); w=np.clip(t-np.floor(t),0,1); ix=np.arange(len(BP))
+        np.add.at(tw,(ix,i0),1-w); np.add.at(tw,(ix,i1),w); new=[f"{c['prefix']}{k+1}" for k in range(n)]
+        for nm in new: ad.bones[nm].use_deform=True; body.vertex_groups.new(name=nm)
         for g in body.vertex_groups: g.remove(list(range(len(BP))))
-        for k in range(n): ad.bones[f"{BC['prefix']}{k+1}"].use_deform=True; body.vertex_groups.new(name=f"{BC['prefix']}{k+1}")
-        full=np.concatenate([BW*(1-f[:,None]),tw*f[:,None]],1); allg=names+[f"{BC['prefix']}{k+1}" for k in range(n)]
+        full=np.concatenate([full*(1-f[:,None]),tw*f[:,None]],1); allg=allg+new
         for j,nm in enumerate(allg):
             g=body.vertex_groups[nm]
             for i in np.nonzero(full[:,j]>1e-3)[0]: g.add([int(i)],float(full[i,j]),'REPLACE')
-        print('RIG body chain',BC['prefix'],n,'bones, verts',int((f>.5).sum()),flush=True)
-        keep=f<.05
-    else: keep=np.ones(len(BP),bool)
+        print('RIG body chain',c['prefix'],n,'bones, verts',int((f>.5).sum()),flush=True)
+        keep&=f<.05
     kd=KDTree(int(keep.sum()))
     for i in np.nonzero(keep)[0]: kd.insert(BP[i],int(i))
     kd.balance()
@@ -105,7 +110,7 @@ def skin(o,p):
 def zones(o,p):
     P=np.array([o.matrix_world@v.co for v in o.data.vertices]); free=np.zeros(len(P))
     for z in p['cloth']:
-        f=np.clip((P[:,2]-z['z'][0])/(z['z'][1]-z['z'][0]),0,1)**.8*z.get('max',1); x=np.abs(P[:,0]); f[(x<z.get('xmin',0))|(x>z.get('xmax',9))]=0; free=np.maximum(free,f)
+        f=np.clip((P[:,2]-z['z'][0])/(z['z'][1]-z['z'][0]),0,1)**.8*z.get('max',1); x=np.abs(P[:,0]); f[(x<z.get('xmin',0))|(x>z.get('xmax',9))|(P[:,1]<z.get('ymin',-9))]=0; free=np.maximum(free,f)
     if 'calm' in p and BC: d,_=polyline(P,BC['points']); free*=p['calm']['k']+(1-p['calm']['k'])*smooth(d,p['calm']['r']*.5,p['calm']['r'])
     ca=o.data.color_attributes.new('Cloth','FLOAT_COLOR','POINT')
     for i,f in enumerate(free): ca.data[i].color=(f,0,0,1)
@@ -133,6 +138,12 @@ for name,p in C['parts'].items():
             g=o.vertex_groups.new(name=bn); w=st[k]-st[k+1]
             for i in np.nonzero(w>1e-3)[0]: g.add([int(i)],float(w[i]),'REPLACE')
         print('RIG bend',name,p['bones'],flush=True); continue
+    if p['mode']=='string':
+        q=np.array([mw@v.co for v in o.data.vertices]); i=int(np.ptp(q,0).argmax()); t=np.abs((q[:,i]-q[:,i].min())/np.ptp(q[:,i])*2-1)
+        for bn,w in ((p['bone'],t),(p['mid'],1-t)):
+            g=o.vertex_groups.new(name=bn)
+            for k in np.nonzero(w>1e-3)[0]: g.add([int(k)],float(w[k]),'REPLACE')
+        print('RIG string',name,p['bone'],p['mid'],flush=True); continue
     if p['mode']=='chain':
         pre,n,t=chains[name]; gs=[o.vertex_groups.new(name=f'{pre}{k+1}') for k in range(n)]
         for i,f in enumerate(t*n-.5):

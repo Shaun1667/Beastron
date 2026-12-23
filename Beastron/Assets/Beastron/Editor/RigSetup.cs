@@ -16,6 +16,8 @@ namespace Beastron.EditorTools
         public const float MaxClothDistance = 0.6f;
         /// <summary>Collider radii are tuned for the Bear (scale 1); slimmer units pass a smaller scale.</summary>
         public static float ColliderScale = 1f;
+        /// <summary>Same for the torso alone, for slim units; 0 = use ColliderScale.</summary>
+        public static float TorsoScale = 0f;
         /// <summary>Stiffer, more damped cloth with a finer solver step, for narrow panels that crumple in fast clips.</summary>
         public static bool CalmCloth = false;
 
@@ -128,7 +130,8 @@ namespace Beastron.EditorTools
                 if (!t.name.EndsWith("1") || t.parent == null || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
                 string prefix = t.name.Substring(0, t.name.Length - 1);
                 if (t.childCount == 0 || t.GetChild(0).name != prefix + "2") continue;
-                t.gameObject.AddComponent<Beastron.Units.SpringChain>();
+                var chain = t.gameObject.AddComponent<Beastron.Units.SpringChain>();
+                if (prefix.StartsWith("Ear")) { chain.stiffness = 500f; chain.damping = 14f; chain.gravity = 0f; chain.maxAngle = 12f; } // stand by themselves, only twitch
                 log.AppendLine($"spring chain {t.name} under {t.parent.name}");
             }
 
@@ -146,6 +149,14 @@ namespace Beastron.EditorTools
                 if (t.name != "Shield" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
                 t.gameObject.AddComponent<Beastron.Units.ShieldGuard>().CaptureRest(animator);
                 log.AppendLine($"shield guard {t.name} under {t.parent.name}");
+            }
+
+            // a bow with its own bone under the hand is kept out of the ground
+            foreach (var t in go.GetComponentsInChildren<Transform>())
+            {
+                if (t.name != "Bow" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
+                t.gameObject.AddComponent<Beastron.Units.HeldBow>().CaptureRest(animator);
+                log.AppendLine($"held bow {t.name} under {t.parent.name}");
             }
 
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
@@ -207,7 +218,7 @@ namespace Beastron.EditorTools
                 g.transform.position = f.position + d * 0.5f;
                 g.transform.rotation = Quaternion.LookRotation(d.normalized);
                 var c = g.AddComponent<CapsuleCollider>();
-                radius *= ColliderScale; c.direction = 2; c.radius = radius; c.height = d.magnitude + radius * 2f; c.isTrigger = true;
+                radius *= from == HumanBodyBones.Hips || from == HumanBodyBones.Chest ? (TorsoScale > 0f ? TorsoScale : ColliderScale) : ColliderScale; c.direction = 2; c.radius = radius; c.height = d.magnitude + radius * 2f; c.isTrigger = true;
                 list.Add(c);
             }
             Add(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, 0.19f);

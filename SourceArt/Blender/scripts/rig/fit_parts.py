@@ -1,18 +1,29 @@
 """fit_parts: small shape corrections applied to parts before rigging, from the "fit" section of rig_<Unit>.json (the game-ready .blend is not changed).
   {"type":"belt","body":..,"z":[lo,hi],"gap":m,"front_keep":f}   pull a loose ring onto the waist, angle by angle; front_keep = share of the front gap to keep (room for cloth)
   {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees}   shift (scale, turn about the vertical through center) a part
-  {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder off as a part of their own (later fits may name it) and close the holes
+  {"type":"follow","axis":"z"|"x","shift":[[t,du,dv],...]}   slide each height by its own amount (u,v = x,y or y,z), to line a straight sleeve up with a bent limb
+  {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder ("sphere":[x,y,z,r] too) off as a part of their own (later fits may name it) and close the holes;
+        "drop":true instead of "part" throws the cut piece away
+  {"type":"mirror_patch","sphere":[x,y,z,r]}   cover a damaged spot with a copy of the same spot on the other side of the body, its rim laid onto the surface around (after a "split" with the same sphere)
+  {"type":"shrink","near":part,"dist":m,"by":m,"side":"L"|"R"}   thin this part a little wherever `near` covers it closely (gloves)
+  {"type":"loose","max":n}   delete stray islands of at most n vertices
+  {"type":"bow","at":z,"by":m,"len":m}   string a bow standing along z: its limbs bend towards +x by `by` at `len` from the grip
+  {"type":"string","part":new name,"ends":[[x,y,z],[x,y,z]],"r":radius,"like":[x,y,z]}   add a bowstring between two points, coloured like the bow at `like`
+  {"type":"glove","body":..,"pairs":[[from u,v, to x,y],...],"gap":m}   lay a glove modelled palm to the front, thumb down (u = x, v = z) over the palm-down hand: mirrored, warped through the
+        point pairs and pushed clear of the hand
   {"type":"stretch","axis":"x","from":a,"by":m,"z":[[lo,hi],...]}   lengthen a part: everything beyond a moves by up to `by` (sign = direction), growing evenly to the far end; optional z = only at these heights
   {"type":"join","into":name}   merge this part into another
   {"type":"cut_inside","body":..,"depth":m,"z":[lo,hi],"x":max}   delete faces buried in the body (linings that would poke out when it bends); list it before any tuck of the body
   {"type":"tuck","under":cloth,"margin":m,"zones":[...]}   press this part inside `cloth` wherever it sticks out; a zone is
         {"axis":"z","at":[x,y],"z":[lo,hi],"x":max} | {"axis":"x","at":[y,z],"x":[lo,hi]} (both arms) | {"point":[x,y,z],"zmin":z}, with "max" = deepest press and
+        "xmin" = leave the middle alone, "center":[[t,u,v],...] + "side" instead of "at" = a bent limb's centre line on one side,
         "ymin" = skip directions facing further forward than this (-1 front .. 1 back; for open-fronted coats)
   {"type":"tail_root","to":[x,y,z],"angle":[root,rest],"bend":m,"taper":f}   seat a hanging tail's cut end at `to` inside the body and bend it back down over `bend` metres
   {"type":"over","body":..,"axis":"z"|"x","center":[[t,u,v],...],"range":[lo,hi],"gap":m,"cap":r,"snug":bool}   push a ring, sleeve or skirt out until its inner side clears the body by `gap`,
         measured around the limb's centre line (t along the axis; u,v = x,y or y,z); snug = also pull it in; cap = largest body radius to believe
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
+A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
 from mathutils import Vector
@@ -48,6 +59,8 @@ def tail_root(o,c):
     Q=np.stack([to[0]+dx,to[1]+np.interp(s,g,Y)+dy*np.cos(ph),to[2]-np.interp(s,g,Z)+dy*np.sin(ph)],1); write(o,Q); print('FIT tail_root',o.name,'z %.2f..%.2f y %.2f..%.2f'%(Q[:,2].min(),Q[:,2].max(),Q[:,1].min(),Q[:,1].max()),flush=True)
 def move(o,c):
     P=world(o); k=c.get('scale',1); q=np.array(c.get('center',P.mean(0))); t=math.radians(c.get('turn',0)); R=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]]); write(o,(P-q)@R.T*k+q+np.array(c.get('d',[0,0,0]))); print('FIT move',o.name,flush=True)
+def follow(o,c):
+    P=world(o); a='xyz'.index(c['axis']); u,v=[i for i in range(3) if i!=a]; T=np.array(c['shift'],float); t=P[:,a].copy(); P[:,u]+=np.interp(t,T[:,0],T[:,1]); P[:,v]+=np.interp(t,T[:,0],T[:,2]); write(o,P); print('FIT follow',o.name,flush=True)
 def cut_inside(o,c):
     import bmesh
     B=tree(bpy.data.objects[c['body']]); P=world(o); dirs=[Vector(d).normalized() for d in ((1,.03,.02),(-.02,-1,.03),(.03,.02,1))]
@@ -69,7 +82,13 @@ def tuck(o,c):
     for z in c['zones']:
         mx=z.get('max',.08)
         for i,p in enumerate(P):
-            if 'point' in z:
+            if 'side' in z and (p[0]>0)!=(z['side']=='L'): continue
+            if abs(p[0])<z.get('xmin',0): continue
+            if 'center' in z:
+                a='xz'.index(z['axis'])*2; cl=np.array(z['center'],float); sg=1 if z['side']=='L' else -1; t=p[a]*(sg if a==0 else 1)
+                if not(z['range'][0]<=t<=z['range'][1]): continue
+                u,v=np.interp(t,cl[:,0],cl[:,1]),np.interp(t,cl[:,0],cl[:,2]); q=np.array([p[0],u,v] if a==0 else [u*sg,v,p[2]])
+            elif 'point' in z:
                 if p[2]<z['zmin']: continue
                 q=np.array(z['point'])
             elif z['axis']=='z':
@@ -112,8 +131,9 @@ def split(o,c):
     import bmesh
     P=world(o)
     if 'box' in c: lo,hi=np.array(c['box']); I=((P>=lo)&(P<=hi)).all(1)
+    elif 'sphere' in c: I=np.linalg.norm(P-np.array(c['sphere'][:3]),axis=1)<=c['sphere'][3]
     else: x,y,rx,ry,z0,z1=c['cyl']; I=(np.hypot((P[:,0]-x)/rx,(P[:,1]-y)/ry)<=1)&(P[:,2]>=z0)&(P[:,2]<=z1)
-    n=o.copy(); n.data=o.data.copy(); n.name=c['part']; o.users_collection[0].objects.link(n)
+    n=o.copy(); n.data=o.data.copy(); n.name=c.get('part','dropped'); o.users_collection[0].objects.link(n)
     for ob,keep in ((o,False),(n,True)):
         bm=bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table(); uv=bm.loops.layers.uv.active; had={e for e in bm.edges if e.is_boundary}
         near=[f for f in bm.faces if all(I[v.index] for v in f.verts)!=keep]; bmesh.ops.delete(bm,geom=near,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
@@ -123,6 +143,63 @@ def split(o,c):
             for l in f.loops: l[uv].uv=u or l[uv].uv
         if new: bmesh.ops.triangulate(bm,faces=new,ngon_method='EAR_CLIP')      # Unity drops crooked many-sided faces
         m=len(ob.data.polygons); bm.to_mesh(ob.data); k=len(bm.faces); b=sum(e.is_boundary for e in bm.edges); bm.free(); ob.data.update(); print('FIT split',ob.name,'faces',k,'of',m,'caps',nc,'open edges',b,flush=True)
+    if c.get('drop'): bpy.data.objects.remove(n)
+def mirror_patch(o,c):
+    import bmesh
+    P=world(o); ce,r=np.array(c['sphere'][:3]),c['sphere'][3]; B=tree(o); I=np.linalg.norm(P*[-1,1,1]-ce,axis=1)<r*1.25; n=o.copy(); n.data=o.data.copy(); o.users_collection[0].objects.link(n); bpy.context.view_layer.update()
+    bm=bmesh.new(); bm.from_mesh(n.data); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[f for f in bm.faces if not all(I[v.index] for v in f.verts)],context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS'); bm.to_mesh(n.data); bm.free()
+    Q=world(n)*[-1,1,1]; d=np.linalg.norm(Q-ce,axis=1); w=np.clip((d-r*.75)/(r*.35),0,1); w=w*w*(3-2*w); sink=.0015*np.clip((d-r*1.05)/(r*.15),-1,1)
+    for i,q in enumerate(Q): h=B.find_nearest(Vector(q)); Q[i]=q*(1-w[i])+(np.array(h[0])-np.array(h[1])*sink[i])*w[i]
+    write(n,Q); n.data.flip_normals(); k=len(Q); C=np.linalg.norm(P-ce,axis=1)<=r      # what is left inside the sphere is the plain cap of the cut
+    bm=bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[f for f in bm.faces if all(C[v.index] for v in f.verts)],context='FACES_ONLY'); bm.to_mesh(o.data); bm.free(); bpy.ops.object.select_all(action='DESELECT'); n.select_set(True); o.select_set(True); bpy.context.view_layer.objects.active=o; bpy.ops.object.join(); print('FIT mirror_patch',o.name,'verts',k,flush=True)
+def shrink(o,c):
+    T=tree(bpy.data.objects[c['near']]); P=world(o); N=np.array([v.normal for v in o.data.vertices]); k=0
+    for i,p in enumerate(P):
+        if 'side' in c and (p[0]>0)!=(c['side']=='L'): continue
+        h=T.find_nearest(Vector(p),c['dist'])
+        if h[0] is not None: P[i]=p-N[i]*c['by']*min(1,2*(1-h[3]/c['dist'])); k+=1
+    write(o,P); print('FIT shrink',o.name,'verts',k,flush=True)
+def loose(o,c):
+    import bmesh
+    bm=bmesh.new(); bm.from_mesh(o.data); seen=set(); bad=[]
+    for v in bm.verts:
+        if v in seen: continue
+        st=[v]; isl=[]; seen.add(v)
+        while st:
+            a=st.pop(); isl.append(a)
+            for e in a.link_edges:
+                b=e.other_vert(a)
+                if b not in seen: seen.add(b); st.append(b)
+        if len(isl)<=c['max']: bad+=isl
+    bmesh.ops.delete(bm,geom=bad,context='VERTS'); bm.to_mesh(o.data); bm.free(); o.data.update(); print('FIT loose',o.name,'verts removed',len(bad),flush=True)
+def bow(o,c): P=world(o); P[:,0]+=c['by']*((P[:,2]-c['at'])/c['len'])**2; write(o,P); print('FIT bow',o.name,flush=True)
+def string(o,c):
+    a,b=(np.array(e,float) for e in c['ends']); n,k=16,6; r=c['r']; P=world(o); near=int(np.linalg.norm(P-np.array(c['like']),axis=1).argmin()); uv=next(o.data.uv_layers.active.data[l.index].uv.copy() for l in o.data.loops if l.vertex_index==near)
+    d=(b-a)/np.linalg.norm(b-a); u=np.cross(d,[0,1,0]); u/=np.linalg.norm(u); w=np.cross(d,u); V=[tuple(a+(b-a)*i/n+r*(math.cos(2*math.pi*j/k)*u+math.sin(2*math.pi*j/k)*w)) for i in range(n+1) for j in range(k)]
+    F=[(i*k+j,i*k+(j+1)%k,(i+1)*k+(j+1)%k,(i+1)*k+j) for i in range(n) for j in range(k)]+[tuple(range(k))[::-1],tuple(range(n*k,(n+1)*k))]
+    m=bpy.data.meshes.new(c['part']); m.from_pydata(V,[],F); l=m.uv_layers.new(name=o.data.uv_layers.active.name)
+    for q in l.data: q.uv=uv
+    for f in m.polygons: f.use_smooth=True
+    m.materials.append(o.data.materials[0]); s=bpy.data.objects.new(c['part'],m); o.users_collection[0].objects.link(s); bpy.context.view_layer.update(); print('FIT string',s.name,'length %.2f'%np.linalg.norm(b-a),flush=True)
+def glove(o,c):
+    P=world(o); K=np.array(c['pairs'],float); A,Bq=K[:,:2],K[:,2:]; phi=lambda r:np.where(r>0,r*r*np.log(np.maximum(r,1e-9)),0); n=len(A); one=lambda X:np.c_[np.ones(len(X)),X]
+    L=np.zeros((n+3,n+3)); L[:n,:n]=phi(np.linalg.norm(A[:,None]-A[None],axis=2)); L[:n,n:]=one(A); L[n:,:n]=one(A).T; w=np.linalg.solve(L,np.r_[Bq,np.zeros((3,2))])
+    U=P[:,[0,2]]; Q=phi(np.linalg.norm(U[:,None]-A[None],axis=2))@w[:n]+one(U)@w[n:]; t=(P[:,1]-(P[:,1].min()+P[:,1].max())/2)*c.get('thick',1); o.data.flip_normals()
+    B=tree(bpy.data.objects[c['body']]); R=np.c_[Q,np.zeros(len(P))]; far=0
+    for i,(x,y,_) in enumerate(R):     # ride at the hand's mid-height there
+        zs=[h[0].z for h in (B.find_nearest(Vector((x,y,z))) for z in (c['z']+.03,c['z']-.03)) if h[0] is not None]; R[i,2]=np.mean(zs)+t[i]
+    E=np.array([e.vertices for e in o.data.edges]); deg=np.bincount(E.ravel(),minlength=len(R))[:,None].clip(1); D=np.zeros_like(R)
+    for i,p in enumerate(R):
+        h=B.find_nearest(Vector(p)); nv=np.array(h[1]); s=(p-np.array(h[0]))@nv; g=c['gap']
+        if s<g: D[i]=nv*(g-s)
+        elif s>g*2.5: D[i]=-nv*(s-g*2.5)*.6
+    for _ in range(3):
+        q=np.zeros_like(D); np.add.at(q,E[:,0],D[E[:,1]]); np.add.at(q,E[:,1],D[E[:,0]]); D=.5*D+.5*q/deg
+    R+=D
+    for i,p in enumerate(R):
+        h=B.find_nearest(Vector(p)); nv=np.array(h[1]); s=(p-np.array(h[0]))@nv
+        if s<c['gap']: R[i]=p+nv*(c['gap']-s); far+=1
+    write(o,R); print('FIT glove',o.name,'pushed out',far,'of',len(R),flush=True)
 def stretch(o,c):
     P=world(o); i='xyz'.index(c['axis']); s=1 if c['by']>0 else -1; d=np.maximum((P[:,i]-c['from'])*s,0); d*=np.any([(P[:,2]>=a)&(P[:,2]<=b) for a,b in c.get('z',[[-9,99]])],0); P[:,i]+=c['by']*d/d.max(); write(o,P); print('FIT stretch',o.name,flush=True)
 def join(o,c):
@@ -132,6 +209,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'join':join}
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join}
     for n,cs in C.get('fit',{}).items():
-        for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n],c)
+        for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

@@ -61,6 +61,8 @@ namespace Beastron.EditorTools
                 var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
                 if (Upright.Any(n.Contains)) s.tag = Beastron.Units.UprightWeapon.StateTag;
                 if (n.Contains("Death") || n.Contains("Dying")) s.tag = Beastron.Units.ShieldGuard.LooseTag;
+                if (n == "BowDraw" || n == "BowOverdraw") s.tag = Beastron.Units.HeldBow.DrawTag;
+                if (n == "BowRelease") s.tag = Beastron.Units.HeldBow.ReleaseTag;
             }
             for (int i = 0; i < states.Count; i++)
             {
@@ -68,6 +70,9 @@ namespace Beastron.EditorTools
                 bool loop = all[order[i]].isLooping;
                 t.hasExitTime = true; t.duration = 0.25f; t.hasFixedDuration = true;
                 t.exitTime = loop ? Mathf.Max(1f, Mathf.Round(2.5f / all[order[i]].length)) : 0.9f;
+                // an arrow is let go at once, from the fully drawn pose
+                string next = order[(i + 1) % states.Count];
+                if (next == "BowRelease" || next == "BowOverdraw") { t.exitTime = 1f; t.duration = next == "BowRelease" ? 0.03f : 0.1f; }
             }
             sm.defaultState = states[0];
 
