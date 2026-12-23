@@ -10,7 +10,8 @@ namespace Beastron.EditorTools
     /// <summary>
     /// Turns a machine that is not built like a person (FBX from SourceArt/Blender/scripts/rig/rig_parts.py) into a prefab that scripts move instead of clips.
     /// Bones: "Body", per leg "[Left|Right]Thigh..." with shin and foot below it; optional repair arms ("LeftArmMount", "Claw", "Torch", "Finger1"...),
-    /// or "Head" and "Abdomen" for a spider that stabs with its front legs.
+    /// or "Head" and "Abdomen" for a spider that stabs with its front legs,
+    /// or "Yaw", "Head" and "LeftBarrel"/"RightBarrel" for a turret that stands on its legs.
     /// A tank has no legs but "Chassis" and belt links "LeftBelt00"... (see track_belt.py), and may have "Boom", "Drill" and "Cupola".
     /// </summary>
     public static class MachineSetup
@@ -62,6 +63,14 @@ namespace Beastron.EditorTools
                 walker.stride = 0.42f; walker.lift = 0.2f; walker.splay = 0.2f; walker.footLean = -28f; walker.deadLean = new Vector3(1.5f, 0f, -2f); walker.dropTime = 0.7f;
                 go.AddComponent<LegStab>().CaptureRest(walker, bones["Head"], bones["Abdomen"]);
                 log.AppendLine($"spider, drop {walker.drop:F3}");
+            }
+            if (bones.ContainsKey("Yaw") && bones.ContainsKey("LeftBarrel"))
+            {
+                walker.splay = 0.145f; walker.dropTime = 0.7f; walker.deadLean = new Vector3(2f, 0f, -3f); walker.breathing = 0.0015f; walker.hitScale = 0.4f;
+                var barrels = new[] { bones["LeftBarrel"], bones["RightBarrel"] };
+                var muzzles = barrels.Select(b => new Vector3(b.position.x, b.position.y, Vertices(go, b).Max(v => v.z))).ToArray();
+                go.AddComponent<RailTurret>().CaptureRest(walker, bones["Yaw"], bones["Head"], barrels, muzzles);
+                log.AppendLine($"rail turret, drop {walker.drop:F3}, muzzles {muzzles[0]} {muzzles[1]}");
             }
             return Save(go, prefabPath, scenePath, log);
         }
@@ -139,6 +148,15 @@ namespace Beastron.EditorTools
                 var block = new GameObject("Wall"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block, scene);
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
+            }
+            if (inst.GetComponent<RailTurret>() != null)
+            {
+                GameObject Target(string name, Vector3 at)
+                {
+                    var g = new GameObject(name); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(g, scene);
+                    Make(PrimitiveType.Cube, "Block", g.transform, at, Vector3.one * 0.6f); g.SetActive(false); return g;
+                }
+                demo.block = Target("GroundTarget", new Vector3(4.5f, 0.5f, 7f)); demo.airBlock = Target("AirTarget", new Vector3(-2.5f, 4.2f, 5f));
             }
             foreach (var cam in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Camera>()))
             {

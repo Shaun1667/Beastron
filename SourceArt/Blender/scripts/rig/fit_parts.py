@@ -5,6 +5,7 @@
   {"type":"follow","axis":"z"|"x","shift":[[t,du,dv],...]}   slide each height by its own amount (u,v = x,y or y,z), to line a straight sleeve up with a bent limb
   {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder ("sphere":[x,y,z,r] too) off as a part of their own (later fits may name it) and close the holes;
         "half":[[point,normal],..] = the space in front of all these planes; the mesh is sliced along them first, for a clean cut through large faces
+        "local":true = slice only what lies in that space, so that several planes do not add needless faces everywhere else
         "drop":true instead of "part" throws the cut piece away
   {"type":"mirror_patch","sphere":[x,y,z,r]}   cover a damaged spot with a copy of the same spot on the other side of the body, its rim laid onto the surface around (after a "split" with the same sphere)
   {"type":"shrink","near":part,"dist":m,"by":m,"side":"L"|"R"}   thin this part a little wherever `near` covers it closely (gloves)
@@ -147,7 +148,10 @@ def split(o,c):
     import bmesh
     if 'half' in c:
         bm=bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world)
-        for q,n in c['half']: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],dist=1e-5,plane_co=q,plane_no=n)
+        for q,n in c['half']:
+            F=bm.faces[:]
+            if c.get('local'): F=[f for f in F if not any(all((v.co-Vector(p)).dot(Vector(m))<-1e-5 for v in f.verts) for p,m in c['half'])]
+            bmesh.ops.bisect_plane(bm,geom=list({v for f in F for v in f.verts})+list({e for f in F for e in f.edges})+F,dist=1e-5,plane_co=q,plane_no=n)
         bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3]); bm.transform(o.matrix_world.inverted()); bm.to_mesh(o.data); bm.free(); o.data.update()
     P=world(o)
     if 'half' in c: I=np.all([(P-np.array(q,float))@np.array(n,float)>=-3e-5 for q,n in c['half']],0)

@@ -74,6 +74,11 @@ namespace Beastron.EditorTools
             var arms = m.GetComponent<Beastron.Units.RepairArms>(); string s = $" low {low:F3} {lowest} belly {belly:F3} miss {miss:F3} feet {feet}";
             if (arms != null && arms.repairing) s += $" weld {(arms.TorchTip - m.transform.TransformPoint(arms.weldPoint)).magnitude:F3} hold {(arms.ClawTip - m.transform.TransformPoint(arms.holdPoint)).magnitude:F3}";
             var stab = m.GetComponent<Beastron.Units.LegStab>();
+            if (m.TryGetComponent<Beastron.Units.RailTurret>(out var gun))
+            {
+                s += $" yaw {gun.Yaw:F0} pitch {gun.Pitch:F1} slide {gun.Slide:F2} charge {gun.Charge:F2} fold {gun.Fold:F2} shots {gun.Shots}";
+                if (gun.target != null) s += $" off {Vector3.Cross(gun.Direction, gun.target.position - gun.Muzzle).magnitude:F3}";     // how far the line of fire passes the target
+            }
             if (stab != null && stab.attacking) s += $" stab {stab.Miss(0):F3} {stab.Miss(1):F3}";
             return s;
         }
@@ -95,6 +100,8 @@ namespace Beastron.EditorTools
 
         /// <summary>Other camera places than the usual two, in unit heights from the middle of the machine and turning with it.</summary>
         public static Vector3[] Views;
+        /// <summary>Moves the point the cameras look at, in metres.</summary>
+        public static Vector3 Focus;
 
         static void Tick()
         {
@@ -109,7 +116,7 @@ namespace Beastron.EditorTools
                 if (machine != null)    // moved by scripts, no Animator
                 {
                     log.Append(shots + " " + machine.State + MeasureMachine(machine) + "\n");
-                    c = tank != null ? tank.transform.position + Vector3.up * 0.6f : machine.GetComponent<Beastron.Units.IMachine>().Body.position;
+                    c = tank != null ? tank.transform.position + Vector3.up * 0.6f : machine.TryGetComponent<Beastron.Units.RailTurret>(out _) ? machine.transform.position + Vector3.up * 1.4f : machine.GetComponent<Beastron.Units.IMachine>().Body.position;
                 }
                 else
                 {
@@ -118,7 +125,7 @@ namespace Beastron.EditorTools
                     log.Append(shots + " " + (clips.Length > 0 ? clips[0].clip.name : "") + Measure(an) + "\n");
                     c = an.GetBoneTransform(HumanBodyBones.Hips).position;
                 }
-                var cam = Camera.main;
+                c += Focus; var cam = Camera.main;
                 for (int k = 0; k < 2; k++)
                 {
                     cam.transform.position = c + (k == 0 ? new Vector3(0.6f, 0.25f, -1.15f) : new Vector3(-0.9f, 0.25f, 0.9f)) * size;

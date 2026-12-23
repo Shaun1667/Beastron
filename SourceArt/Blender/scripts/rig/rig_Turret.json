@@ -1,0 +1,876 @@
+{
+ "unit": "Turret",
+ "stem": "BST_RB_UNIT_Turret",
+ "fit": {
+  "Turret_Head": [
+   {
+    "type": "split",
+    "part": "Turret_Collar",
+    "half": [
+     [
+      [
+       0,
+       0,
+       1.905
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "bellows",
+    "part": "Turret_Boot",
+    "center": [
+     0,
+     0
+    ],
+    "z": [
+     1.84,
+     2.1
+    ],
+    "r": 0.245,
+    "bulge": 0.01,
+    "ribs": 7,
+    "depth": 0.018,
+    "steps": 4,
+    "seg": 40,
+    "uv_at": [
+     -0.169,
+     -0.532,
+     2.231
+    ]
+   }
+  ],
+  "Turret_Barrel.L": [
+   {
+    "type": "split",
+    "part": "Turret_Drum.L",
+    "half": [
+     [
+      [
+       0,
+       -0.8,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   }
+  ],
+  "Turret_Barrel.R": [
+   {
+    "type": "split",
+    "part": "Turret_Drum.R",
+    "half": [
+     [
+      [
+       0,
+       -0.8,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   }
+  ],
+  "Turret_Leg.02": [
+   {
+    "type": "split",
+    "part": "Turret_ThighF",
+    "half": [
+     [
+      [
+       0.0,
+       -1.111,
+       0.594
+      ],
+      [
+       0.0,
+       0.933,
+       0.36
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_ShinF",
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.203
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_AnkleF",
+    "local": true,
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.155
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       0.0,
+       -1.341,
+       0.158
+      ],
+      [
+       0.0,
+       -0.9,
+       0.436
+      ]
+     ],
+     [
+      [
+       0.0,
+       -1.496,
+       0.158
+      ],
+      [
+       0.0,
+       0.8,
+       0.6
+      ]
+     ]
+    ]
+   }
+  ],
+  "Turret_Leg.04": [
+   {
+    "type": "split",
+    "part": "Turret_ThighL",
+    "half": [
+     [
+      [
+       1.111,
+       0.0,
+       0.594
+      ],
+      [
+       -0.933,
+       0.0,
+       0.36
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_ShinL",
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.203
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_AnkleL",
+    "local": true,
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.155
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       1.341,
+       0.0,
+       0.158
+      ],
+      [
+       0.9,
+       0.0,
+       0.436
+      ]
+     ],
+     [
+      [
+       1.496,
+       0.0,
+       0.158
+      ],
+      [
+       -0.8,
+       0.0,
+       0.6
+      ]
+     ]
+    ]
+   }
+  ],
+  "Turret_Leg": [
+   {
+    "type": "split",
+    "part": "Turret_ThighB",
+    "half": [
+     [
+      [
+       0.0,
+       1.111,
+       0.594
+      ],
+      [
+       0.0,
+       -0.933,
+       0.36
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_ShinB",
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.203
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_AnkleB",
+    "local": true,
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.155
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       0.0,
+       1.341,
+       0.158
+      ],
+      [
+       0.0,
+       0.9,
+       0.436
+      ]
+     ],
+     [
+      [
+       0.0,
+       1.496,
+       0.158
+      ],
+      [
+       0.0,
+       -0.8,
+       0.6
+      ]
+     ]
+    ]
+   }
+  ],
+  "Turret_Leg.03": [
+   {
+    "type": "split",
+    "part": "Turret_ThighR",
+    "half": [
+     [
+      [
+       -1.111,
+       0.0,
+       0.594
+      ],
+      [
+       0.933,
+       0.0,
+       0.36
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_ShinR",
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.203
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Turret_AnkleR",
+    "local": true,
+    "half": [
+     [
+      [
+       0,
+       0,
+       0.155
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       -1.341,
+       0.0,
+       0.158
+      ],
+      [
+       -0.9,
+       0.0,
+       0.436
+      ]
+     ],
+     [
+      [
+       -1.496,
+       0.0,
+       0.158
+      ],
+      [
+       0.8,
+       0.0,
+       0.6
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0.6
+   ],
+   "tail": [
+    0,
+    0,
+    1.0
+   ]
+  },
+  "Yaw": {
+   "parent": "Body",
+   "head": [
+    0,
+    0,
+    1.79
+   ],
+   "tail": [
+    0,
+    0,
+    1.93
+   ]
+  },
+  "Head": {
+   "parent": "Yaw",
+   "head": [
+    0,
+    0,
+    1.97
+   ],
+   "tail": [
+    0,
+    0,
+    2.3
+   ]
+  },
+  "Barrel.L": {
+   "parent": "Head",
+   "head": [
+    0.2,
+    -0.8,
+    2.385
+   ],
+   "tail": [
+    0.2,
+    -1.2,
+    2.385
+   ]
+  },
+  "LeftThighF": {
+   "parent": "Body",
+   "head": [
+    0.0,
+    -0.99,
+    0.635
+   ],
+   "tail": [
+    0.0,
+    -1.226,
+    0.543
+   ]
+  },
+  "ShinF": {
+   "parent": "LeftThighF",
+   "head": [
+    0.0,
+    -1.226,
+    0.543
+   ],
+   "tail": [
+    0.0,
+    -1.38,
+    0.235
+   ]
+  },
+  "FootF": {
+   "parent": "ShinF",
+   "head": [
+    0.0,
+    -1.38,
+    0.235
+   ],
+   "tail": [
+    0.0,
+    -1.5,
+    0.05
+   ]
+  },
+  "LeftThighS": {
+   "parent": "Body",
+   "head": [
+    0.99,
+    0.0,
+    0.635
+   ],
+   "tail": [
+    1.226,
+    0.0,
+    0.543
+   ]
+  },
+  "ShinL": {
+   "parent": "LeftThighS",
+   "head": [
+    1.226,
+    0.0,
+    0.543
+   ],
+   "tail": [
+    1.38,
+    0.0,
+    0.235
+   ]
+  },
+  "FootL": {
+   "parent": "ShinL",
+   "head": [
+    1.38,
+    0.0,
+    0.235
+   ],
+   "tail": [
+    1.5,
+    0.0,
+    0.05
+   ]
+  },
+  "RightThighB": {
+   "parent": "Body",
+   "head": [
+    0.0,
+    0.99,
+    0.635
+   ],
+   "tail": [
+    0.0,
+    1.226,
+    0.543
+   ]
+  },
+  "ShinB": {
+   "parent": "RightThighB",
+   "head": [
+    0.0,
+    1.226,
+    0.543
+   ],
+   "tail": [
+    0.0,
+    1.38,
+    0.235
+   ]
+  },
+  "FootB": {
+   "parent": "ShinB",
+   "head": [
+    0.0,
+    1.38,
+    0.235
+   ],
+   "tail": [
+    0.0,
+    1.5,
+    0.05
+   ]
+  },
+  "RightThighS": {
+   "parent": "Body",
+   "head": [
+    -0.99,
+    0.0,
+    0.635
+   ],
+   "tail": [
+    -1.226,
+    0.0,
+    0.543
+   ]
+  },
+  "ShinR": {
+   "parent": "RightThighS",
+   "head": [
+    -1.226,
+    0.0,
+    0.543
+   ],
+   "tail": [
+    -1.38,
+    0.0,
+    0.235
+   ]
+  },
+  "FootR": {
+   "parent": "ShinR",
+   "head": [
+    -1.38,
+    0.0,
+    0.235
+   ],
+   "tail": [
+    -1.5,
+    0.0,
+    0.05
+   ]
+  }
+ },
+ "parts": {
+  "Turret_Base": "Body",
+  "Turret_Pedestal": "Body",
+  "Turret_Collar": "Yaw",
+  "Turret_Boot": "Yaw",
+  "Turret_Head": "Head",
+  "Turret_VentPack": "Head",
+  "Turret_Drum.L": "Head",
+  "Turret_Barrel.L": "Barrel.L",
+  "Turret_Leg.02": "FootF",
+  "Turret_ThighF": "LeftThighF",
+  "Turret_ShinF": "ShinF",
+  "Turret_AnkleF": "ShinF",
+  "Turret_Leg.04": "FootL",
+  "Turret_ThighL": "LeftThighS",
+  "Turret_ShinL": "ShinL",
+  "Turret_AnkleL": "ShinL",
+  "Turret_Leg": "FootB",
+  "Turret_ThighB": "RightThighB",
+  "Turret_ShinB": "ShinB",
+  "Turret_AnkleB": "ShinB",
+  "Turret_Leg.03": "FootR",
+  "Turret_ThighR": "RightThighS",
+  "Turret_ShinR": "ShinR",
+  "Turret_AnkleR": "ShinR"
+ },
+ "cull": [
+  "Turret_Base",
+  "Turret_Pedestal",
+  "Turret_Head",
+  "Turret_Collar",
+  "Turret_Boot",
+  "Turret_Drum.L",
+  "Turret_Drum.R",
+  "Turret_AnkleF",
+  "Turret_AnkleB",
+  "Turret_AnkleL",
+  "Turret_AnkleR",
+  "Turret_Leg.02",
+  "Turret_Leg.04",
+  "Turret_Leg",
+  "Turret_Leg.03"
+ ],
+ "movers": [
+  "Turret_Barrel.L",
+  "Turret_Barrel.R",
+  "Turret_ThighF",
+  "Turret_ThighB",
+  "Turret_ThighL",
+  "Turret_ThighR"
+ ],
+ "poses": [
+  [
+   {
+    "parts": [
+     "Turret_Head",
+     "Turret_VentPack",
+     "Turret_Drum.L",
+     "Turret_Drum.R",
+     "Turret_Barrel.L",
+     "Turret_Barrel.R"
+    ],
+    "turn": -20,
+    "axis": "X",
+    "center": [
+     0,
+     0,
+     1.97
+    ]
+   }
+  ],
+  [
+   {
+    "parts": [
+     "Turret_Head",
+     "Turret_VentPack",
+     "Turret_Drum.L",
+     "Turret_Drum.R",
+     "Turret_Barrel.L",
+     "Turret_Barrel.R"
+    ],
+    "turn": 14,
+    "axis": "X",
+    "center": [
+     0,
+     0,
+     1.97
+    ]
+   }
+  ],
+  [
+   {
+    "parts": [
+     "Turret_ShinF",
+     "Turret_AnkleF"
+    ],
+    "turn": 25,
+    "axis": "X",
+    "center": [
+     0.0,
+     -1.38,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinL",
+     "Turret_AnkleL"
+    ],
+    "turn": 25,
+    "axis": "Y",
+    "center": [
+     1.38,
+     0.0,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinB",
+     "Turret_AnkleB"
+    ],
+    "turn": -25,
+    "axis": "X",
+    "center": [
+     0.0,
+     1.38,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinR",
+     "Turret_AnkleR"
+    ],
+    "turn": -25,
+    "axis": "Y",
+    "center": [
+     -1.38,
+     0.0,
+     0.235
+    ]
+   }
+  ],
+  [
+   {
+    "parts": [
+     "Turret_ShinF",
+     "Turret_AnkleF"
+    ],
+    "turn": -25,
+    "axis": "X",
+    "center": [
+     0.0,
+     -1.38,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinL",
+     "Turret_AnkleL"
+    ],
+    "turn": -25,
+    "axis": "Y",
+    "center": [
+     1.38,
+     0.0,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinB",
+     "Turret_AnkleB"
+    ],
+    "turn": 25,
+    "axis": "X",
+    "center": [
+     0.0,
+     1.38,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinR",
+     "Turret_AnkleR"
+    ],
+    "turn": 25,
+    "axis": "Y",
+    "center": [
+     -1.38,
+     0.0,
+     0.235
+    ]
+   }
+  ],
+  [
+   {
+    "parts": [
+     "Turret_ShinF",
+     "Turret_AnkleF"
+    ],
+    "turn": 12,
+    "axis": "X",
+    "center": [
+     0.0,
+     -1.38,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinL",
+     "Turret_AnkleL"
+    ],
+    "turn": 12,
+    "axis": "Y",
+    "center": [
+     1.38,
+     0.0,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinB",
+     "Turret_AnkleB"
+    ],
+    "turn": -12,
+    "axis": "X",
+    "center": [
+     0.0,
+     1.38,
+     0.235
+    ]
+   },
+   {
+    "parts": [
+     "Turret_ShinR",
+     "Turret_AnkleR"
+    ],
+    "turn": -12,
+    "axis": "Y",
+    "center": [
+     -1.38,
+     0.0,
+     0.235
+    ]
+   }
+  ]
+ ]
+}

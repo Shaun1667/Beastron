@@ -36,6 +36,10 @@ namespace Beastron.Units
         public Vector3 deadLean = new Vector3(5f, 0f, -6f);
         [Tooltip("Degrees the feet lean over their tips when dead; for long pointed feet.")]
         public float footLean = 0f;
+        [Tooltip("How far the body slowly rises and sinks while standing.")]
+        public float breathing = 0.008f;
+        [Tooltip("How strongly a blow shakes the body; less for heavy machines.")]
+        public float hitScale = 1f;
         /// <summary>Extra shift and lean of the body for attacks, in the root.</summary>
         [System.NonSerialized] public Vector3 bodyOffset, bodyTilt;
 
@@ -73,7 +77,7 @@ namespace Beastron.Units
         public void Hit(Vector3 push)
         {
             Vector3 p = transform.InverseTransformDirection(push);
-            joltVelocity += p * 0.9f + Vector3.down * 0.5f; tiltVelocity += new Vector3(p.z, 0f, -p.x) * 110f;
+            joltVelocity += (p * 0.9f + Vector3.down * 0.5f) * hitScale; tiltVelocity += new Vector3(p.z, 0f, -p.x) * (110f * hitScale);
         }
 
         /// <summary>Puts every foot back under the body at once; call after teleporting the unit.</summary>
@@ -164,7 +168,7 @@ namespace Beastron.Units
             jolt += joltVelocity * dt; joltVelocity += (-170f * jolt - 13f * joltVelocity) * dt;
             tilt += tiltVelocity * dt; tiltVelocity += (170f * (goal * (1f - fall) - tilt) - 15f * tiltVelocity) * dt;
             float down = fall * fall; down -= 0.06f * Mathf.Sin(Mathf.Clamp01((fall - 0.75f) * 4f) * Mathf.PI);     // hits the ground and bounces a little
-            float breath = Mathf.Sin(Time.time * 1.7f) * 0.008f * (1f - fall);
+            float breath = Mathf.Sin(Time.time * 1.7f) * breathing * (1f - fall);
             body.position = transform.TransformPoint(bodyRest + bodyOffset * (1f - fall) + jolt * (1f - 0.8f * fall) + Vector3.up * (up * 0.03f + breath - drop * down));
             body.rotation = transform.rotation * Quaternion.Euler(tilt + bodyTilt * (1f - fall) + deadLean * down) * bodyRestRotation;
         }
