@@ -65,6 +65,7 @@ namespace Beastron.EditorTools
             var sm = ctrl.layers[0].stateMachine;
             var states = new List<AnimatorState>();
             bool claws = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ClawDischarge>() != null;
+            bool dish = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.DishScan>() != null;
             foreach (var n in order)
             {
                 var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
@@ -78,6 +79,7 @@ namespace Beastron.EditorTools
                 if (n == "HandCannonFire") s.tag = Beastron.Units.SpinBarrel.FireTag;
                 if (n == "MutantBreathingIdle") s.tag = Beastron.Units.PodLauncher.FireTag;   // a braced stance that keeps facing ahead; only units with rocket pods react
                 if (claws && (n.Contains("Magic") || n.Contains("CastSpell"))) s.tag = Beastron.Units.ClawDischarge.FireTag;
+                if (dish && (n.Contains("Magic") || n.Contains("Cast"))) s.tag = Beastron.Units.DishScan.HackTag;
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }

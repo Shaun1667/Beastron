@@ -190,8 +190,15 @@ namespace Beastron.EditorTools
                 animator.gameObject.AddComponent<Beastron.Units.ClawDischarge>().CaptureRest(animator, claws);
                 log.AppendLine($"claw fingers {string.Join(", ", claws.Select(t => t.name))} under {claws[0].parent.name}");
             }
-            // so far only for units with a shield, a rifle, a weapon arm, rocket pods or claws; the others get it when their weapons are left out in the same way
-            if (weapons.Count > 0 || pods.Length > 0 || claws.Length > 0 || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
+            // a radar dish has a bone of its own on the shoulder
+            var dish = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Dish" && t.GetComponent<SkinnedMeshRenderer>() == null);
+            if (dish != null)
+            {
+                animator.gameObject.AddComponent<Beastron.Units.DishScan>().CaptureRest(animator, dish);
+                log.AppendLine($"radar dish {dish.name} under {dish.parent.name}");
+            }
+            // so far only for units with a shield, a rifle, a weapon arm, rocket pods, claws or a dish; the others get it when their weapons are left out in the same way
+            if (weapons.Count > 0 || pods.Length > 0 || claws.Length > 0 || dish != null || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
 
             if (go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.ArmAim>();   // weapon worn as the right forearm
             // the barrels of a rotary gun have a bone of their own

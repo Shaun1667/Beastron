@@ -3,6 +3,7 @@ All values describe the LEFT side in the model as built; the right side is mirro
   shoulder, elbow, wrist   joint positions (wrist = the end of the forearm)
   hand   {"parts":[...], "at": wrist point on the hand, "dir": wrist->fingers, "palm": palm normal, "out": m further along the arm}
   upper / fore             part names without side, moved with each segment
+  right                    names among these that exist once and sit on the right arm
   held   {part: {"grip": point on the part, "axis": its long axis, "flat": its thin axis, "yaw": degrees from the arm towards the thumb, "roll": degrees, "shift":[x,y,z]}}; a part without .L/.R is held by the left hand only;
                            "to": point on the hand (as built) that the grip goes to
 Writes the new UpperArm/LowerArm/Hand/HandTip into C['joints']."""
@@ -24,6 +25,6 @@ def apply(C):
     mir=Matrix.Diagonal((-1,1,1,1))
     for n,m in M.items():
         for s in('.L','.R') if pre+n+'.L' in bpy.data.objects else ('',):
-            o=bpy.data.objects[pre+n+s]; mm=m if s!='.R' else mir@m@mir; w=o.matrix_world.copy(); o.data.transform(w.inverted()@mm@w); o.data.update()
+            o=bpy.data.objects[pre+n+s]; mm=mir@m@mir if s=='.R' or n in T.get('right',[]) else m; w=o.matrix_world.copy(); o.data.transform(w.inverted()@mm@w); o.data.update()
     J=C['joints']; J['UpperArm']=list(S); J['LowerArm']=list(E1); J['Hand']=list(W1); J['HandTip']=list(W1+X*T.get('hand_length',.25))
     print('TPOSE arm',[round(v,3) for v in (*S,*E1,*W1)],flush=True)

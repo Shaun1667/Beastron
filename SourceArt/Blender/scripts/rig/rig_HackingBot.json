@@ -1,0 +1,472 @@
+{
+ "unit": "HackingBot",
+ "stem": "BST_RB_UNIT_HackingBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.45
+  ],
+  "Spine": [
+   0,
+   0,
+   1.6
+  ],
+  "Chest": [
+   0,
+   0,
+   1.68
+  ],
+  "UpperChest": [
+   0,
+   0,
+   1.82
+  ],
+  "Neck": [
+   0,
+   -0.03,
+   2.25
+  ],
+  "Head": [
+   0,
+   -0.03,
+   2.34
+  ],
+  "HeadTop": [
+   0,
+   -0.04,
+   2.57
+  ],
+  "Shoulder": [
+   0.12,
+   0,
+   2.105
+  ],
+  "UpperLeg": [
+   0.17,
+   0,
+   1.46
+  ],
+  "LowerLeg": [
+   0.185,
+   0,
+   0.965
+  ],
+  "Foot": [
+   0.19,
+   0,
+   0.35
+  ],
+  "Toes": [
+   0.2,
+   -0.15,
+   0.05
+  ],
+  "ToesTip": [
+   0.2,
+   -0.32,
+   0.02
+  ]
+ },
+ "fit": {
+  "HackingBot_UpperArm.L": [
+   {
+    "type": "move",
+    "d": [
+     -0.04,
+     0,
+     0.035
+    ]
+   }
+  ],
+  "HackingBot_UpperArm.R": [
+   {
+    "type": "move",
+    "d": [
+     0.04,
+     0,
+     0.035
+    ]
+   }
+  ],
+  "HackingBot_Forearm": [
+   {
+    "type": "move",
+    "d": [
+     -0.04,
+     0,
+     0.035
+    ]
+   },
+   {
+    "type": "split",
+    "part": "HackingBot_Hand",
+    "half": [
+     [
+      [
+       0,
+       0,
+       1.303
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ]
+   }
+  ],
+  "HackingBot_Console": [
+   {
+    "type": "move",
+    "d": [
+     -0.065,
+     0.02,
+     0.035
+    ]
+   }
+  ],
+  "HackingBot_SpikeArm": [
+   {
+    "type": "move",
+    "d": [
+     0.04,
+     0,
+     0.035
+    ]
+   },
+   {
+    "type": "split",
+    "part": "HackingBot_Spike",
+    "half": [
+     [
+      [
+       0,
+       0,
+       1.3499999999999999
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ]
+   }
+  ],
+  "HackingBot_Dish": [
+   {
+    "type": "move",
+    "center": [
+     0.325,
+     0.2,
+     2.15
+    ],
+    "turn": 60,
+    "d": [
+     -0.07,
+     -0.01,
+     -0.04
+    ]
+   }
+  ],
+  "HackingBot_Antenna": [
+   {
+    "type": "move",
+    "d": [
+     0.015,
+     0.09,
+     -0.04
+    ]
+   }
+  ],
+  "HackingBot_Cable": [
+   {
+    "type": "move",
+    "center": [
+     0.06,
+     0.1,
+     1.85
+    ],
+    "scale": [
+     0.8,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "move",
+    "center": [
+     0.06,
+     0.1,
+     1.85
+    ],
+    "turn": 60,
+    "d": [
+     0,
+     -0.04,
+     0
+    ]
+   }
+  ],
+  "HackingBot_Cable.02": [
+   {
+    "type": "move",
+    "center": [
+     -0.03,
+     0.13,
+     1.65
+    ],
+    "scale": [
+     0.65,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "move",
+    "center": [
+     -0.03,
+     0.13,
+     1.65
+    ],
+    "turn": 78,
+    "d": [
+     0,
+     -0.01,
+     0.045
+    ]
+   }
+  ],
+  "HackingBot_Shin.L": [
+   {
+    "type": "move",
+    "axis": "x",
+    "center": [
+     0,
+     0,
+     0.965
+    ],
+    "turn": 5.5
+   }
+  ],
+  "HackingBot_Foot.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.04,
+     0
+    ]
+   }
+  ],
+  "HackingBot_Shin.R": [
+   {
+    "type": "move",
+    "axis": "x",
+    "center": [
+     0,
+     0,
+     0.965
+    ],
+    "turn": 5.5
+   }
+  ],
+  "HackingBot_Foot.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.04,
+     0
+    ]
+   }
+  ]
+ },
+ "tpose": {
+  "shoulder": [
+   0.29,
+   0,
+   2.105
+  ],
+  "elbow": [
+   0.3,
+   0,
+   1.685
+  ],
+  "wrist": [
+   0.285,
+   -0.02,
+   1.303
+  ],
+  "hand_length": 0.19,
+  "hand": {
+   "parts": [
+    "Hand"
+   ],
+   "at": [
+    0.285,
+    -0.02,
+    1.303
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "palm": [
+    0,
+    1,
+    0
+   ],
+   "out": 0
+  },
+  "upper": [
+   "UpperArm"
+  ],
+  "fore": [
+   "Forearm",
+   "Console",
+   "SpikeArm",
+   "Spike"
+  ],
+  "right": [
+   "SpikeArm",
+   "Spike"
+  ]
+ },
+ "extra_bones": {
+  "Dish": {
+   "bone": "UpperChest",
+   "head": [
+    0.255,
+    0.19,
+    2.11
+   ],
+   "tail": [
+    0.255,
+    0.19,
+    2.31
+   ]
+  }
+ },
+ "parts": {
+  "HackingBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "HackingBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "HackingBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "HackingBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.15
+   ],
+   "width": 0.05
+  },
+  "HackingBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "HackingBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "HackingBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "HackingBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.15
+   ],
+   "width": 0.05
+  },
+  "HackingBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "HackingBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "HackingBot_Antenna": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "HackingBot_Dish": {
+   "mode": "rigid",
+   "bone": "Dish"
+  },
+  "HackingBot_Cable": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "HackingBot_Cable.02": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    1.65
+   ],
+   "width": 0.5
+  },
+  "HackingBot_Torso": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    1.63
+   ],
+   "width": 0.1
+  },
+  "HackingBot_Forearm": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "HackingBot_Console": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "HackingBot_Hand": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "HackingBot_SpikeArm": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "HackingBot_Spike": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  }
+ }
+}
