@@ -130,6 +130,12 @@ namespace Beastron.EditorTools
                 if (!t.name.EndsWith("1") || t.parent == null || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
                 string prefix = t.name.Substring(0, t.name.Length - 1);
                 if (t.childCount == 0 || t.GetChild(0).name != prefix + "2") continue;
+                if (prefix == "Hose")   // fixed at both ends: from the tanks to the weapon arm
+                {
+                    t.gameObject.AddComponent<Beastron.Units.HoseBetween>().CaptureRest(animator.GetBoneTransform(HumanBodyBones.RightLowerArm));
+                    log.AppendLine($"hose {t.name} from {t.parent.name}");
+                    continue;
+                }
                 var chain = t.gameObject.AddComponent<Beastron.Units.SpringChain>();
                 if (prefix.StartsWith("Ear")) { chain.stiffness = 500f; chain.damping = 14f; chain.gravity = 0f; chain.maxAngle = 12f; } // stand by themselves, only twitch
                 log.AppendLine($"spring chain {t.name} under {t.parent.name}");
@@ -168,9 +174,10 @@ namespace Beastron.EditorTools
                 weapons.Add(t);
                 log.AppendLine($"held rifle {t.name} under {t.parent.name}");
             }
-            // so far only for units with a rifle; the others get it when their weapons are left out in the same way
-            if (weapons.Count > 0) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
+            // so far only for units with a rifle or a weapon arm; the others get it when their weapons are left out in the same way
+            if (weapons.Count > 0 || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
 
+            if (go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.ArmAim>();   // weapon worn as the right forearm
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
@@ -204,13 +211,16 @@ namespace Beastron.EditorTools
             var d = imp.humanDescription;
             if (d.human.Length == 0 || d.skeleton.Length == 0) { log.AppendLine("no stored bone mapping to complete"); return; }
             var human = d.human.ToList();
-            foreach (var bone in new[] { "Chest", "UpperChest", "Neck", "LeftShoulder", "RightShoulder", "LeftToes", "RightToes" })
+            // our skeletons use Unity's own names: a match with any other bone is a wrong guess (a hose taken for the neck)
+            int wrong = human.RemoveAll(h => h.boneName != h.humanName && d.skeleton.Any(b => b.name == "Hips"));
+            if (wrong > 0) log.AppendLine($"removed {wrong} wrong bone matches");
+            foreach (var bone in HumanTrait.BoneName)
             {
                 if (human.Any(h => h.humanName == bone || h.boneName == bone) || !d.skeleton.Any(b => b.name == bone)) continue;
                 human.Add(new HumanBone { humanName = bone, boneName = bone, limit = new HumanLimit { useDefaultValues = true } });
                 log.AppendLine("mapped bone " + bone);
             }
-            if (human.Count == d.human.Length) return;
+            if (wrong == 0 && human.Count == d.human.Length) return;
             d.human = human.ToArray(); imp.humanDescription = d; imp.SaveAndReimport();
         }
 

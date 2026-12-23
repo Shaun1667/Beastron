@@ -1,0 +1,447 @@
+{
+ "unit": "FlameBot",
+ "stem": "BST_RB_UNIT_FlameBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.49
+  ],
+  "Spine": [
+   0,
+   0,
+   1.61
+  ],
+  "Chest": [
+   0,
+   0,
+   1.7
+  ],
+  "UpperChest": [
+   0,
+   0,
+   1.82
+  ],
+  "Neck": [
+   0,
+   0.02,
+   2.24
+  ],
+  "Head": [
+   0,
+   0.0,
+   2.32
+  ],
+  "HeadTop": [
+   0,
+   -0.03,
+   2.56
+  ],
+  "Shoulder": [
+   0.12,
+   0.02,
+   2.13
+  ],
+  "UpperArm": [
+   0.44,
+   0,
+   2.13
+  ],
+  "LowerArm": [
+   0.815,
+   0,
+   2.13
+  ],
+  "Hand": [
+   1.22,
+   0,
+   2.13
+  ],
+  "HandTip": [
+   1.51,
+   0,
+   2.1
+  ],
+  "UpperLeg": [
+   0.22,
+   0,
+   1.42
+  ],
+  "LowerLeg": [
+   0.27,
+   0,
+   0.85
+  ],
+  "Foot": [
+   0.27,
+   0.01,
+   0.34
+  ],
+  "Toes": [
+   0.27,
+   -0.13,
+   0.08
+  ],
+  "ToesTip": [
+   0.27,
+   -0.32,
+   0.03
+  ]
+ },
+ "fit": {
+  "FlameBot_Pelvis": [
+   {
+    "type": "split",
+    "part": "FlameBot_Hip.L",
+    "box": [
+     [
+      0.085,
+      -0.5,
+      1.0
+     ],
+     [
+      0.6,
+      0.5,
+      1.488
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "FlameBot_Hip.R",
+    "box": [
+     [
+      -0.6,
+      -0.5,
+      1.0
+     ],
+     [
+      -0.085,
+      0.5,
+      1.488
+     ]
+    ]
+   }
+  ],
+  "FlameBot_UpperArm.L": [
+   {
+    "type": "move",
+    "axis": "x",
+    "center": [
+     0,
+     0,
+     2.17
+    ],
+    "turn": 90
+   },
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_UpperArm.R": [
+   {
+    "type": "move",
+    "axis": "x",
+    "center": [
+     0,
+     0,
+     2.17
+    ],
+    "turn": -90
+   },
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_Forearm": [
+   {
+    "type": "move",
+    "axis": "x",
+    "center": [
+     0,
+     0,
+     2.17
+    ],
+    "turn": 90
+   },
+   {
+    "type": "move",
+    "d": [
+     -0.03,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_Hand": [
+   {
+    "type": "mirror",
+    "axis": "y",
+    "at": 0
+   },
+   {
+    "type": "move",
+    "d": [
+     -0.03,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_Hose": [
+   {
+    "type": "stretch",
+    "axis": "z",
+    "from": 2.52,
+    "by": -0.1
+   },
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.05,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_Torso": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_Head": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_FuelTanks": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.05,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_Pauldron.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_Pauldron.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.04
+    ]
+   }
+  ],
+  "FlameBot_FlameCannon": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.04
+    ]
+   }
+  ]
+ },
+ "parts": {
+  "FlameBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "FlameBot_Torso": {
+   "mode": "bend",
+   "axis": "z",
+   "bones": [
+    "Spine",
+    "Chest",
+    "UpperChest"
+   ],
+   "at": [
+    1.63,
+    1.77
+   ],
+   "width": 0.05
+  },
+  "FlameBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "FlameBot_FuelTanks": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "FlameBot_Hose": {
+   "mode": "chain",
+   "bone": "UpperChest",
+   "count": 10,
+   "prefix": "Hose",
+   "points": [
+    [
+     -0.2,
+     0.4,
+     2.24
+    ],
+    [
+     -0.2,
+     0.4,
+     2.36
+    ],
+    [
+     -0.21,
+     0.39,
+     2.43
+    ],
+    [
+     -0.26,
+     0.36,
+     2.5
+    ],
+    [
+     -0.37,
+     0.3,
+     2.56
+    ],
+    [
+     -0.517,
+     0.22,
+     2.597
+    ],
+    [
+     -0.664,
+     0.14,
+     2.592
+    ],
+    [
+     -0.787,
+     0.07,
+     2.55
+    ],
+    [
+     -0.885,
+     0.015,
+     2.47
+    ],
+    [
+     -0.92,
+     -0.005,
+     2.36
+    ],
+    [
+     -0.92,
+     -0.005,
+     2.24
+    ]
+   ]
+  },
+  "FlameBot_FlameCannon": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "FlameBot_Forearm": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "FlameBot_Hand": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "FlameBot_Hip.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "FlameBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "FlameBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "FlameBot_Pauldron.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "FlameBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "FlameBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.17
+   ],
+   "width": 0.05
+  },
+  "FlameBot_Hip.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "FlameBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "FlameBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "FlameBot_Pauldron.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "FlameBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "FlameBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.17
+   ],
+   "width": 0.05
+  }
+ }
+}

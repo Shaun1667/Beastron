@@ -3,6 +3,7 @@
   rigid     armour / weapons: every vertex follows one bone (weight 1)
   chain     tails and the like: `count` extra bones laid along the part's long axis, starting at the end nearest `bone`,
             weights blended along the chain -> driven in Unity by SpringChain
+            optional "points": [...] a rough centre line for a part that curves back (hose); the bones then start at its first point
   skin      garments that bend with the body (sleeves): weights copied from the nearest body surface; below `hips_below` only Hips.
             optional "cloth": [zones] frees parts of it: {"z":[pinned,free],"xmin":,"xmax":,"ymin":,"max":0..1}; "calm": {"r":m,"k":f} damps it near the body chain
   body_chain (top level) a tail that is part of the body mesh: {"prefix","bone","points":[...],"y":[none,full],"z":[none,full]}
@@ -30,13 +31,25 @@ for s,f in (('.L',lambda v:v),('.R',mir)):
     bone('Shoulder'+s,'UpperChest',f(J['Shoulder']),f(J['UpperArm'])); bone('UpperArm'+s,'Shoulder'+s,f(J['UpperArm']),f(J['LowerArm']),True); bone('LowerArm'+s,'UpperArm'+s,f(J['LowerArm']),f(J['Hand']),True); bone('Hand'+s,'LowerArm'+s,f(J['Hand']),f(J['HandTip']),True)
     bone('UpperLeg'+s,'Hips',f(J['UpperLeg']),f(J['LowerLeg'])); bone('LowerLeg'+s,'UpperLeg'+s,f(J['LowerLeg']),f(J['Foot']),True); bone('Foot'+s,'LowerLeg'+s,f(J['Foot']),f(J['Toes']),True); bone('Toes'+s,'Foot'+s,f(J['Toes']),f(J['ToesTip']),True)
 chains={}
+def along(P,L):     # position along a line of points, in segments, and distance to it
+    best=np.full(len(P),1e9); pos=np.zeros(len(P))
+    for k in range(len(L)-1):
+        a,b=L[k],L[k+1]; u=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); d=np.linalg.norm(P-a-u[:,None]*(b-a),axis=1); m=d<best; best[m]=d[m]; pos[m]=k+u[m]
+    return pos,best
 for name,p in C['parts'].items():       # chain bones follow the part's centre line
     if p['mode']!='chain': continue
     o=bpy.data.objects[name]; P=np.array([o.matrix_world@v.co for v in o.data.vertices]); c=P.mean(0); ax=np.linalg.svd(P-c,full_matrices=False)[2][0]; t=(P-c)@ax
-    par=np.array(ad.edit_bones[p['bone']].head)
-    if np.linalg.norm(P[t.argmin()]-par)>np.linalg.norm(P[t.argmax()]-par): t=-t
-    t=(t-t.min())/(t.max()-t.min()); n=p.get('count',3); pre=p.get('prefix',name.split('_')[-1])
-    js=[P[np.abs(t-k/n)<=.06].mean(0) for k in range(n+1)]
+    par=np.array(ad.edit_bones[p['bone']].head); n=p.get('count',3); pre=p.get('prefix',name.split('_')[-1])
+    if 'points' in p:
+        L=np.array(p['points'],float)
+        for _ in range(4):      # settle the line into the middle of the part, evenly divided
+            cum=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(L,axis=0),axis=1))]); L=np.stack([np.interp(np.linspace(0,cum[-1],2*n+1),cum,L[:,i]) for i in range(3)],1)
+            u,_d=along(P,L); u=u/(2*n); w=np.exp(-((u[:,None]-np.linspace(0,1,2*n+1))/.04)**2); M=(w.T@P)/w.sum(0)[:,None]; M[0],M[-1]=L[0],L[-1]; L=M
+        u,_d=along(P,L); t=u/(2*n); js=list(L[::2])
+        print('RIG hose line',name,'length %.2f'%np.linalg.norm(np.diff(L,axis=0),axis=1).sum(),'radius %.3f'%np.median(_d),flush=True)
+    else:
+        if np.linalg.norm(P[t.argmin()]-par)>np.linalg.norm(P[t.argmax()]-par): t=-t
+        t=(t-t.min())/(t.max()-t.min()); js=[P[np.abs(t-k/n)<=.06].mean(0) for k in range(n+1)]
     for k in range(n): bone(f'{pre}{k+1}',p['bone'] if k==0 else f'{pre}{k}',Vector(js[k]),Vector(js[k+1]),k>0).use_deform=False
     chains[name]=(pre,n,t)
 BC=C.get('body_chain'); chains_b=C.get('body_chains',[BC] if BC else [])

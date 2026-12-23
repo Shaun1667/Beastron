@@ -1,6 +1,7 @@
 """fit_parts: small shape corrections applied to parts before rigging, from the "fit" section of rig_<Unit>.json (the game-ready .blend is not changed).
   {"type":"belt","body":..,"z":[lo,hi],"gap":m,"front_keep":f}   pull a loose ring onto the waist, angle by angle; front_keep = share of the front gap to keep (room for cloth)
   {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees,"axis":"z"|"x"}   shift (scale, turn about the vertical or the arm line through center) a part
+  {"type":"mirror","axis":"y","at":m}   flip a part (a right hand modelled for the left arm); its faces are turned back outward
   {"type":"follow","axis":"z"|"x","shift":[[t,du,dv],...]}   slide each height by its own amount (u,v = x,y or y,z), to line a straight sleeve up with a bent limb
   {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder ("sphere":[x,y,z,r] too) off as a part of their own (later fits may name it) and close the holes;
         "drop":true instead of "part" throws the cut piece away
@@ -121,6 +122,9 @@ def over(o,c):
     S=np.mean(nb(np.max(nb(S),0)),0)
     cu,cv=cen(P[:,ax]); du,dv=P[:,u]-cu,P[:,v]-cv; r=np.hypot(du,dv).clip(1e-6); a=(np.arctan2(dv,du)/(2*math.pi)*na)%na; t=np.clip((P[:,ax]-lo)/(hi-lo),0,1)*(nt-1); i0=np.minimum(t.astype(int),nt-2); f=t-i0; k0=a.astype(int)%na; g=a-np.floor(a); k1=(k0+1)%na
     s=(S[i0,k0]*(1-g)+S[i0,k1]*g)*(1-f)+(S[i0+1,k0]*(1-g)+S[i0+1,k1]*g)*f; P[:,u]+=du/r*s; P[:,v]+=dv/r*s; write(o,P); print('FIT over',o.name,'shift %.3f..%.3f'%(s.min(),s.max()),flush=True)
+def mirror(o,c):
+    import bmesh
+    P=world(o); i='xyz'.index(c['axis']); P[:,i]=2*c.get('at',0)-P[:,i]; write(o,P); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.reverse_faces(bm,faces=bm.faces); bm.to_mesh(o.data); bm.free(); o.data.update(); print('FIT mirror',o.name,flush=True)
 def curl(o,c):
     P=world(o); x0,z0,R=c['x'],c['z'],c['r']; mx=math.radians(c.get('max',170)); s=np.abs(P[:,0])-x0; m=(s>0)&(np.abs(P[:,2]-z0)<.12); s=s[m]; h=P[m,2]-z0; t=np.minimum(s/R,mx); rest=s-t*R; h=np.maximum(h,-R*.6)
     P[m,0]=np.sign(P[m,0])*(x0+(R+h)*np.sin(t)+rest*np.cos(t)); P[m,2]=z0-R+(R+h)*np.cos(t)-rest*np.sin(t); write(o,P); print('FIT curl',o.name,'verts',int(m.sum()),'most %.0f deg'%math.degrees(t.max()),flush=True)
@@ -214,6 +218,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb}
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

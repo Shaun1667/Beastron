@@ -12,10 +12,16 @@ namespace Beastron.EditorTools
     {
         public const string Folder = "Assets/Beastron/Art/Shared/Animations/Mixamo";
         static readonly string[] Looping = { "Idle", "Walk", "Run" };
+        /// <summary>Set before BuildDemoController: feet follow the clip on legs of other proportions, in all states.</summary>
+        public static bool FootIK = false;
+
+        /// <summary>Degrees each clip is turned so that a weapon worn as the forearm, without a wrist to correct it, points straight ahead.</summary>
+        static readonly Dictionary<string, float> Turn = new Dictionary<string, float> { { "PistolIdle", -19f }, { "HandCannonFire", -13.5f } };
+
         /// <summary>States whose clip name contains one of these keep a held staff upright (see UprightWeapon).</summary>
         static readonly string[] Upright = { "Idle", "Walk", "Run", "ReactSmall" };
 
-        public static string ImportClips()
+        public static string ImportClips(string[] only = null)
         {
             var log = new System.Text.StringBuilder();
             foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { Folder }))
@@ -23,6 +29,7 @@ namespace Beastron.EditorTools
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var imp = (ModelImporter)AssetImporter.GetAtPath(path);
                 string name = System.IO.Path.GetFileNameWithoutExtension(path).Replace("Mixamo@", "");
+                if (only != null && !only.Contains(name)) continue;
                 bool loop = Looping.Any(name.Contains);
                 imp.animationType = ModelImporterAnimationType.Human;
                 imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
@@ -34,6 +41,7 @@ namespace Beastron.EditorTools
                     c.name = name;
                     c.loopTime = loop;
                     c.lockRootRotation = true; c.keepOriginalOrientation = true;
+                    if (Turn.TryGetValue(name, out float turn)) c.rotationOffset = turn;
                     c.lockRootHeightY = true; c.keepOriginalPositionY = true;
                     c.lockRootPositionXZ = loop; c.keepOriginalPositionXZ = true;
                 }
@@ -64,7 +72,8 @@ namespace Beastron.EditorTools
                 if (n == "BowDraw" || n == "BowOverdraw") s.tag = Beastron.Units.HeldBow.DrawTag;
                 if (n == "BowRelease") s.tag = Beastron.Units.HeldBow.ReleaseTag;
                 // feet go where the clip puts them, also on legs of other proportions
-                if (n.StartsWith("Rifle")) s.iKOnFeet = true;
+                if (FootIK || n.StartsWith("Rifle")) s.iKOnFeet = true;
+                if (n == "PistolWalk") s.tag = Beastron.Units.ArmAim.StateTag;   // only the waist turns, so that the steps stay straight
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
