@@ -9,7 +9,8 @@ namespace Beastron.EditorTools
 {
     /// <summary>
     /// Turns a machine that is not built like a person (FBX from SourceArt/Blender/scripts/rig/rig_parts.py) into a prefab that scripts move instead of clips.
-    /// Bones: "Body", per leg "[Left|Right]Thigh..." with shin and foot below it; optional repair arms ("LeftArmMount", "Claw", "Torch", "Finger1"...).
+    /// Bones: "Body", per leg "[Left|Right]Thigh..." with shin and foot below it; optional repair arms ("LeftArmMount", "Claw", "Torch", "Finger1"...),
+    /// or "Head" and "Abdomen" for a spider that stabs with its front legs.
     /// </summary>
     public static class MachineSetup
     {
@@ -38,6 +39,13 @@ namespace Beastron.EditorTools
                     legs.Add(new LegWalker.Leg { thigh = thigh, shin = thigh.GetChild(0), foot = thigh.GetChild(0).GetChild(0), group = i++ % 2 });
             }
             walker.CaptureRest(bones["Body"], legs.ToArray());
+            foreach (var l in legs)
+            {
+                Vector3 low = Vector3.up * 1000f;
+                foreach (var v in Vertices(go, l.foot)) if (v.y < low.y) low = v;
+                l.tip = go.transform.InverseTransformPoint(low) - l.ankle;
+            }
+            walker.drop = Vertices(go, bones["Body"]).Min(v => v.y) - 0.02f;
             log.AppendLine("legs " + string.Join(", ", legs.Select(l => $"{l.thigh.name}>{l.shin.name}>{l.foot.name} group {l.group}")));
 
             if (bones.ContainsKey("Torch") && bones.ContainsKey("Claw"))
@@ -47,6 +55,12 @@ namespace Beastron.EditorTools
                 go.AddComponent<RepairArms>().CaptureRest(walker, A("Left", "Claw"), 0.31f, A("Right", "Torch"), Reach(go, bones["Torch"]), fingers, bones["Eye"], bones["Radar"]);
                 log.AppendLine($"repair arms, {fingers.Length} fingers, torch {Reach(go, bones["Torch"]):F3} m");
             }
+            if (bones.ContainsKey("Head") && bones.ContainsKey("Abdomen"))
+            {
+                walker.stride = 0.42f; walker.lift = 0.2f; walker.splay = 0.2f; walker.footLean = -28f; walker.deadLean = new Vector3(1.5f, 0f, -2f); walker.dropTime = 0.7f;
+                go.AddComponent<LegStab>().CaptureRest(walker, bones["Head"], bones["Abdomen"]);
+                log.AppendLine($"spider, drop {walker.drop:F3}");
+            }
             go.AddComponent<Beastron.Dev.MachineDemo>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
@@ -54,6 +68,16 @@ namespace Beastron.EditorTools
             log.AppendLine($"prefab {prefabPath} renderers={prefab.GetComponentsInChildren<SkinnedMeshRenderer>().Length} triangles={prefab.GetComponentsInChildren<SkinnedMeshRenderer>().Sum(r => r.sharedMesh.triangles.Length / 3)}");
             if (!string.IsNullOrEmpty(scenePath)) log.AppendLine(TestScene(prefab, scenePath));
             return log.ToString();
+        }
+
+        // world position of every vertex that follows a bone (machine parts are rigid: one bone each)
+        static IEnumerable<Vector3> Vertices(GameObject go, Transform bone)
+        {
+            foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                var w = r.sharedMesh.boneWeights; var v = r.sharedMesh.vertices;
+                for (int i = 0; i < v.Length; i++) if (r.bones[w[i].boneIndex0] == bone) yield return r.transform.TransformPoint(v[i]);
+            }
         }
 
         // distance from a tool's wrist to its farthest vertex
@@ -83,6 +107,12 @@ namespace Beastron.EditorTools
                 var block = new GameObject("RepairBlock"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block, scene);
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.3f, 0.92f), new Vector3(0.5f, 0.6f, 0.34f));
                 Make(PrimitiveType.Cylinder, "Knob", block.transform, new Vector3(-0.16f, 0.66f, 0.85f), new Vector3(0.09f, 0.07f, 0.09f));
+                demo.block = block; block.SetActive(false);
+            }
+            if (inst.GetComponent<LegStab>() != null)
+            {
+                var block = new GameObject("Target"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block, scene);
+                Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.2f, 1.72f), new Vector3(0.7f, 0.4f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
             foreach (var cam in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Camera>()))

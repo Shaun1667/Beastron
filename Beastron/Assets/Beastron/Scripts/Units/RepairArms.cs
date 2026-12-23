@@ -113,6 +113,8 @@ namespace Beastron.Units
                 Vector3 drift = new Vector3(Mathf.Sin(t * 0.8f + seed), Mathf.Sin(t * 1.1f + seed * 2f), Mathf.Sin(t * 0.6f + seed * 3f)) * 0.035f;
                 goal = ToRoot(b.TransformPoint(a.tip + drift)); aim = DirToRoot(b.TransformDirection(a.toolDir));
             }
+            // long ways go over the top, clear of the front legs
+            if (!dead) goal += new Vector3(0f, 0.4f, 0.12f) * Mathf.SmoothStep(0f, 1f, (new Vector2(goal.x - a.at.x, goal.z - a.at.z).magnitude - 0.08f) / 0.35f);
             a.at = Vector3.SmoothDamp(a.at, goal, ref a.velocity, followTime, 4f, dt);
             a.aim = Vector3.Slerp(a.aim, aim.normalized, 1f - Mathf.Exp(-7f * dt)).normalized;
 

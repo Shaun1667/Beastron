@@ -15,11 +15,13 @@ namespace Beastron.Units
             public Transform thigh, shin, foot;
             public int group;
             [HideInInspector] public Vector3 hip, ankle, thighDir, shinDir, side;      // rest pose, in the root
+            [HideInInspector] public Vector3 tip;                                       // from the ankle to where it touches the ground
             [HideInInspector] public Quaternion thighRest, shinRest, footRest;
             [HideInInspector] public float thighLength, shinLength;
             [System.NonSerialized] public Vector3 at, from, home, velocity;             // ankle in the world
             [System.NonSerialized] public Quaternion turn, turnFrom;
             [System.NonSerialized] public float swing;                                  // 0..1 while stepping, 1 = planted
+            [System.NonSerialized] public bool free;                                    // another script moves `at` and `turn` (an attack)
         }
 
         [Tooltip("Set by game code: the machine drops on its belly and stops stepping.")]
@@ -32,6 +34,10 @@ namespace Beastron.Units
         public float drop = 0.33f, splay = 0.14f, dropTime = 0.55f;
         [Tooltip("Degrees the body leans when dead.")]
         public Vector3 deadLean = new Vector3(5f, 0f, -6f);
+        [Tooltip("Degrees the feet lean over their tips when dead; for long pointed feet.")]
+        public float footLean = 0f;
+        /// <summary>Extra shift and lean of the body for attacks, in the root.</summary>
+        [System.NonSerialized] public Vector3 bodyOffset, bodyTilt;
 
         [SerializeField, HideInInspector] Transform body;
         [SerializeField, HideInInspector] Leg[] legs;
@@ -72,7 +78,7 @@ namespace Beastron.Units
         /// <summary>Puts every foot back under the body at once; call after teleporting the unit.</summary>
         public void Plant()
         {
-            foreach (var l in legs) { l.at = l.home = transform.TransformPoint(l.ankle); l.turn = transform.rotation; l.swing = 1f; l.velocity = Vector3.zero; }
+            foreach (var l in legs) { l.at = l.home = transform.TransformPoint(l.ankle); l.turn = transform.rotation; l.swing = 1f; l.velocity = Vector3.zero; l.free = false; }
             fall = 0f; jolt = joltVelocity = tilt = tiltVelocity = travel = Vector3.zero; started = true;
         }
 
@@ -94,7 +100,7 @@ namespace Beastron.Units
             float speed = 0f; bool allDown = true; travel = Vector3.zero;
             foreach (var l in legs)
             {
-                Vector3 home = transform.TransformPoint(l.ankle + Flat(l.ankle - l.hip).normalized * (splay * fall));
+                Vector3 home = transform.TransformPoint(l.ankle + l.tip + Flat(l.ankle - l.hip).normalized * (splay * fall) - Lean(l) * l.tip);
                 l.velocity = Vector3.Lerp(l.velocity, (home - l.home) / dt, 1f - Mathf.Exp(-14f * dt)); l.home = home;
                 speed = Mathf.Max(speed, l.velocity.magnitude); travel += l.velocity / legs.Length;
                 allDown &= l.swing >= 1f;
@@ -104,7 +110,7 @@ namespace Beastron.Units
                 foreach (var l in legs)
                 {
                     l.swing = 1f; l.at = Vector3.Lerp(l.at, l.home, 1f - Mathf.Exp(-10f * dt));
-                    l.turn = Quaternion.Slerp(l.turn, transform.rotation, 1f - Mathf.Exp(-10f * dt));
+                    l.turn = Quaternion.Slerp(l.turn, transform.rotation * Lean(l), 1f - Mathf.Exp(-10f * dt)); l.free = false;
                 }
                 return;
             }
@@ -114,6 +120,7 @@ namespace Beastron.Units
                 int best = -1; float most = 0f;
                 foreach (var l in legs)
                 {
+                    if (l.free) continue;
                     float v = l.velocity.magnitude, lead = Lead(v);
                     Vector3 off = l.home - l.at;
                     // setting off from a stand the first step comes early, or the second group would be left too far behind
@@ -124,7 +131,7 @@ namespace Beastron.Units
                 if (best >= 0)
                 {
                     stepTime = Mathf.Clamp(0.75f * stride / Mathf.Max(0.01f, speed), minStepTime, maxStepTime);
-                    foreach (var l in legs) if (l.group == best) { l.swing = 0f; l.from = l.at; l.turnFrom = l.turn; }
+                    foreach (var l in legs) if (l.group == best && !l.free) { l.swing = 0f; l.from = l.at; l.turnFrom = l.turn; }
                 }
             }
             foreach (var l in legs)
@@ -137,6 +144,8 @@ namespace Beastron.Units
                 l.turn = Quaternion.Slerp(l.turnFrom, transform.rotation, k);
             }
         }
+
+        Quaternion Lean(Leg l) => Quaternion.AngleAxis(footLean * fall, l.side);
 
         // how far ahead of its place a foot lands
         float Lead(float speed) => Mathf.Min(stride * 0.5f, speed * 0.2f);
@@ -155,8 +164,8 @@ namespace Beastron.Units
             tilt += tiltVelocity * dt; tiltVelocity += (170f * (goal * (1f - fall) - tilt) - 15f * tiltVelocity) * dt;
             float down = fall * fall; down -= 0.06f * Mathf.Sin(Mathf.Clamp01((fall - 0.75f) * 4f) * Mathf.PI);     // hits the ground and bounces a little
             float breath = Mathf.Sin(Time.time * 1.7f) * 0.008f * (1f - fall);
-            body.position = transform.TransformPoint(bodyRest + jolt * (1f - 0.8f * fall) + Vector3.up * (up * 0.03f + breath - drop * down));
-            body.rotation = transform.rotation * Quaternion.Euler(tilt + deadLean * down) * bodyRestRotation;
+            body.position = transform.TransformPoint(bodyRest + bodyOffset * (1f - fall) + jolt * (1f - 0.8f * fall) + Vector3.up * (up * 0.03f + breath - drop * down));
+            body.rotation = transform.rotation * Quaternion.Euler(tilt + bodyTilt * (1f - fall) + deadLean * down) * bodyRestRotation;
         }
 
         void Pose(Leg l)

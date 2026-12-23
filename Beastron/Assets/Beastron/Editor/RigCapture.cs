@@ -54,7 +54,7 @@ namespace Beastron.EditorTools
                 r.BakeMesh(mesh, true);
                 var verts = mesh.vertices; pose?.Write(verts.Length);
                 if (tris != null) { tris.Write(r.name); var t = mesh.triangles; tris.Write(t.Length); foreach (int i in t) tris.Write(i); }
-                var toWorld = r.transform.localToWorldMatrix; bool shell = r.name.EndsWith("Shell");
+                var toWorld = r.transform.localToWorldMatrix; bool shell = r.name.EndsWith("Shell") || r.name.EndsWith("Thorax");
                 foreach (var v in verts)
                 {
                     Vector3 p = toWorld.MultiplyPoint3x4(v); float y = p.y - m.transform.position.y;
@@ -67,6 +67,8 @@ namespace Beastron.EditorTools
             foreach (var l in m.GetComponent<Beastron.Units.LegWalker>().Legs) { miss = Mathf.Max(miss, (l.foot.position - l.at).magnitude); feet += l.swing < 1f ? "^" : "_"; }
             var arms = m.GetComponent<Beastron.Units.RepairArms>(); string s = $" low {low:F3} {lowest} belly {belly:F3} miss {miss:F3} feet {feet}";
             if (arms != null && arms.repairing) s += $" weld {(arms.TorchTip - m.transform.TransformPoint(arms.weldPoint)).magnitude:F3} hold {(arms.ClawTip - m.transform.TransformPoint(arms.holdPoint)).magnitude:F3}";
+            var stab = m.GetComponent<Beastron.Units.LegStab>();
+            if (stab != null && stab.attacking) s += $" stab {stab.Miss(0):F3} {stab.Miss(1):F3}";
             return s;
         }
 
