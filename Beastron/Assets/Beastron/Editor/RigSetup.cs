@@ -150,11 +150,13 @@ namespace Beastron.EditorTools
                 log.AppendLine($"upright weapon {t.name} under {t.parent.name}");
             }
 
+            var weapons = new System.Collections.Generic.List<Transform>();     // left out when the body is fitted to the ground
             // a tower shield with its own bone under the hand stays in front of the unit
             foreach (var t in go.GetComponentsInChildren<Transform>())
             {
                 if (t.name != "Shield" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
                 t.gameObject.AddComponent<Beastron.Units.ShieldGuard>().CaptureRest(animator);
+                weapons.Add(t);
                 log.AppendLine($"shield guard {t.name} under {t.parent.name}");
             }
 
@@ -167,7 +169,6 @@ namespace Beastron.EditorTools
             }
 
             // a long gun with its own bone under the right hand is carried by both hands
-            var weapons = new System.Collections.Generic.List<Transform>();
             foreach (var t in go.GetComponentsInChildren<Transform>())
             {
                 if (t.name != "Railgun" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
@@ -189,7 +190,7 @@ namespace Beastron.EditorTools
                 animator.gameObject.AddComponent<Beastron.Units.ClawDischarge>().CaptureRest(animator, claws);
                 log.AppendLine($"claw fingers {string.Join(", ", claws.Select(t => t.name))} under {claws[0].parent.name}");
             }
-            // so far only for units with a rifle, a weapon arm, rocket pods or claws; the others get it when their weapons are left out in the same way
+            // so far only for units with a shield, a rifle, a weapon arm, rocket pods or claws; the others get it when their weapons are left out in the same way
             if (weapons.Count > 0 || pods.Length > 0 || claws.Length > 0 || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
 
             if (go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.ArmAim>();   // weapon worn as the right forearm

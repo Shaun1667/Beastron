@@ -1,6 +1,6 @@
 """fit_parts: small shape corrections applied to parts before rigging, from the "fit" section of rig_<Unit>.json (the game-ready .blend is not changed).
   {"type":"belt","body":..,"z":[lo,hi],"gap":m,"front_keep":f}   pull a loose ring onto the waist, angle by angle; front_keep = share of the front gap to keep (room for cloth)
-  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees,"axis":"z"|"x"}   shift (scale, turn about the vertical or the arm line through center) a part
+  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees,"axis":"z"|"x"}   shift (scale, one factor or [x,y,z] after the turn, turn about the vertical or the arm line through center) a part
   {"type":"mirror","axis":"y","at":m}   flip a part (a right hand modelled for the left arm); its faces are turned back outward
   {"type":"follow","axis":"z"|"x","shift":[[t,du,dv],...]}   slide each height by its own amount (u,v = x,y or y,z), to line a straight sleeve up with a bent limb
   {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder ("sphere":[x,y,z,r] too) off as a part of their own (later fits may name it) and close the holes;

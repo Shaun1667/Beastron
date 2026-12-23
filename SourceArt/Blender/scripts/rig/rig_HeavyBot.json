@@ -1,0 +1,660 @@
+{
+ "unit": "HeavyBot",
+ "stem": "BST_RB_UNIT_HeavyBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.4
+  ],
+  "Spine": [
+   0,
+   0,
+   1.5
+  ],
+  "Chest": [
+   0,
+   0,
+   1.62
+  ],
+  "UpperChest": [
+   0,
+   0,
+   1.78
+  ],
+  "Neck": [
+   0,
+   -0.04,
+   1.96
+  ],
+  "Head": [
+   0,
+   -0.04,
+   2.03
+  ],
+  "HeadTop": [
+   0,
+   -0.06,
+   2.27
+  ],
+  "Shoulder": [
+   0.2,
+   0,
+   1.92
+  ],
+  "UpperArm": [
+   0.42000000000000004,
+   0,
+   1.84
+  ],
+  "LowerArm": [
+   0.7050000000000001,
+   0,
+   1.84
+  ],
+  "Hand": [
+   1.015,
+   0,
+   1.84
+  ],
+  "HandTip": [
+   1.3,
+   0,
+   1.84
+  ],
+  "UpperLeg": [
+   0.25,
+   0,
+   1.33
+  ],
+  "LowerLeg": [
+   0.29,
+   0.01,
+   0.91
+  ],
+  "Foot": [
+   0.32,
+   0,
+   0.33
+  ],
+  "Toes": [
+   0.32,
+   -0.17,
+   0.09
+  ],
+  "ToesTip": [
+   0.32,
+   -0.37,
+   0.03
+  ]
+ },
+ "fit": {
+  "HeavyBot_Shoulder.L": [
+   {
+    "type": "move",
+    "d": [
+     0.02,
+     0,
+     0
+    ]
+   }
+  ],
+  "HeavyBot_UpperArm.L": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     0.73,
+     0,
+     1.84
+    ],
+    "scale": [
+     1.1,
+     1.3,
+     1.35
+    ],
+    "d": [
+     -0.025,
+     0,
+     0.0
+    ]
+   }
+  ],
+  "HeavyBot_Forearm.L": [
+   {
+    "type": "loose",
+    "max": 4
+   },
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     0.72,
+     0,
+     1.815
+    ],
+    "scale": [
+     1.15,
+     1.75,
+     1.55
+    ],
+    "d": [
+     -0.015,
+     0,
+     0.025
+    ]
+   }
+  ],
+  "HeavyBot_Hand.L": [
+   {
+    "type": "split",
+    "part": "HeavyBot_Thumb.L",
+    "half": [
+     [
+      [
+       0,
+       0,
+       1.8255
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       1.037,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       1.13,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     0.99,
+     0,
+     1.79
+    ],
+    "scale": 1.6,
+    "d": [
+     0.025,
+     0,
+     0.05
+    ]
+   }
+  ],
+  "HeavyBot_Thumb.L": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     0.99,
+     0,
+     1.79
+    ],
+    "scale": 1.6,
+    "d": [
+     0.025,
+     0,
+     0.05
+    ]
+   },
+   {
+    "type": "hold",
+    "grip": [
+     1.127,
+     -0.062,
+     1.824
+    ],
+    "axis": [
+     0.816,
+     -0.578,
+     0
+    ],
+    "edge": [
+     0,
+     0,
+     1
+    ],
+    "to": [
+     1.125,
+     -0.064,
+     1.815
+    ],
+    "dir": [
+     0.75,
+     0,
+     -0.66
+    ],
+    "edge_to": [
+     0.66,
+     0,
+     0.75
+    ]
+   }
+  ],
+  "HeavyBot_Hand.L#2": [
+   {
+    "type": "curl",
+    "x": 1.2038,
+    "z": 1.836,
+    "r": 0.042,
+    "max": 170
+   }
+  ],
+  "HeavyBot_Thumb.L#2": [
+   {
+    "type": "join",
+    "into": "HeavyBot_Hand.L"
+   }
+  ],
+  "HeavyBot_Shoulder.R": [
+   {
+    "type": "move",
+    "d": [
+     -0.02,
+     0,
+     0
+    ]
+   }
+  ],
+  "HeavyBot_UpperArm.R": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     -0.73,
+     0,
+     1.84
+    ],
+    "scale": [
+     1.1,
+     1.3,
+     1.35
+    ],
+    "d": [
+     0.025,
+     0,
+     0.0
+    ]
+   }
+  ],
+  "HeavyBot_Forearm.R": [
+   {
+    "type": "loose",
+    "max": 4
+   },
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     -0.72,
+     0,
+     1.815
+    ],
+    "scale": [
+     1.15,
+     1.75,
+     1.55
+    ],
+    "d": [
+     0.015,
+     0,
+     0.025
+    ]
+   }
+  ],
+  "HeavyBot_Hand.R": [
+   {
+    "type": "split",
+    "part": "HeavyBot_Thumb.R",
+    "half": [
+     [
+      [
+       0,
+       0,
+       1.8255
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       -1.037,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       -1.13,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     -0.99,
+     0,
+     1.79
+    ],
+    "scale": 1.6,
+    "d": [
+     -0.025,
+     0,
+     0.05
+    ]
+   }
+  ],
+  "HeavyBot_Thumb.R": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     -0.99,
+     0,
+     1.79
+    ],
+    "scale": 1.6,
+    "d": [
+     -0.025,
+     0,
+     0.05
+    ]
+   },
+   {
+    "type": "hold",
+    "grip": [
+     1.127,
+     -0.062,
+     1.824
+    ],
+    "axis": [
+     0.816,
+     -0.578,
+     0
+    ],
+    "edge": [
+     0,
+     0,
+     1
+    ],
+    "to": [
+     1.125,
+     -0.064,
+     1.815
+    ],
+    "dir": [
+     0.75,
+     0,
+     -0.66
+    ],
+    "edge_to": [
+     0.66,
+     0,
+     0.75
+    ]
+   }
+  ],
+  "HeavyBot_Hand.R#2": [
+   {
+    "type": "curl",
+    "x": 1.2038,
+    "z": 1.836,
+    "r": 0.042,
+    "max": 170
+   }
+  ],
+  "HeavyBot_Thumb.R#2": [
+   {
+    "type": "join",
+    "into": "HeavyBot_Hand.R"
+   }
+  ],
+  "HeavyBot_Shield": [
+   {
+    "type": "hold",
+    "grip": [
+     0.907,
+     -0.193,
+     1.77
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     0,
+     1,
+     0
+    ],
+    "to": [
+     1.2038,
+     0,
+     1.794
+    ],
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "edge_to": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "HeavyBot_Shin.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0.03,
+     -0.04
+    ]
+   }
+  ],
+  "HeavyBot_Foot.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.04,
+     0
+    ]
+   }
+  ],
+  "HeavyBot_Shin.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0.03,
+     -0.04
+    ]
+   }
+  ],
+  "HeavyBot_Foot.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.04,
+     0
+    ]
+   }
+  ]
+ },
+ "extra_bones": {
+  "Shield": {
+   "bone": "Hand.L",
+   "head": [
+    1.2038,
+    0,
+    1.794
+   ],
+   "tail": [
+    1.2038,
+    -0.4,
+    1.794
+   ]
+  }
+ },
+ "parts": {
+  "HeavyBot_Shoulder.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "HeavyBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "HeavyBot_Forearm.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "HeavyBot_Hand.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "HeavyBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "HeavyBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "HeavyBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.17
+   ],
+   "width": 0.05
+  },
+  "HeavyBot_Shoulder.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "HeavyBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "HeavyBot_Forearm.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "HeavyBot_Hand.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "HeavyBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "HeavyBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "HeavyBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.17
+   ],
+   "width": 0.05
+  },
+  "HeavyBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "HeavyBot_HipPlate": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "HeavyBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "HeavyBot_Reactor": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "HeavyBot_Shield": {
+   "mode": "rigid",
+   "bone": "Shield"
+  },
+  "HeavyBot_Chest": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    1.52
+   ],
+   "width": 0.12
+  }
+ }
+}
