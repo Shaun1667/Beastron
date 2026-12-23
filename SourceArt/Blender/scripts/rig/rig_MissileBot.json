@@ -1,0 +1,448 @@
+{
+ "unit": "MissileBot",
+ "stem": "BST_RB_UNIT_MissileBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.62
+  ],
+  "Spine": [
+   0,
+   0,
+   1.9
+  ],
+  "Chest": [
+   0,
+   0,
+   1.98
+  ],
+  "UpperChest": [
+   0,
+   0,
+   2.1
+  ],
+  "Neck": [
+   0,
+   -0.15,
+   2.6
+  ],
+  "Head": [
+   0,
+   -0.17,
+   2.72
+  ],
+  "HeadTop": [
+   0,
+   -0.2,
+   3.03
+  ],
+  "Shoulder": [
+   0.27,
+   0.06,
+   2.38
+  ],
+  "UpperLeg": [
+   0.28,
+   0.01,
+   1.447
+  ],
+  "LowerLeg": [
+   0.3,
+   -0.01,
+   0.848
+  ],
+  "Foot": [
+   0.3,
+   0,
+   0.42
+  ],
+  "Toes": [
+   0.3,
+   -0.2,
+   0.12
+  ],
+  "ToesTip": [
+   0.3,
+   -0.42,
+   0.03
+  ]
+ },
+ "fit": {
+  "MissileBot_UpperArm.L": [
+   {
+    "type": "move",
+    "d": [
+     -0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_Pauldron.L": [
+   {
+    "type": "move",
+    "d": [
+     -0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_Forearm.L": [
+   {
+    "type": "move",
+    "center": [
+     0.81,
+     0,
+     0
+    ],
+    "turn": 90,
+    "d": [
+     -0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_Fist.L": [
+   {
+    "type": "mirror",
+    "axis": "x",
+    "at": 0.81
+   },
+   {
+    "type": "move",
+    "d": [
+     -0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_RocketPod.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.06
+    ]
+   }
+  ],
+  "MissileBot_Thigh.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.03
+    ]
+   }
+  ],
+  "MissileBot_UpperArm.R": [
+   {
+    "type": "move",
+    "d": [
+     0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_Pauldron.R": [
+   {
+    "type": "move",
+    "d": [
+     0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_Forearm.R": [
+   {
+    "type": "move",
+    "center": [
+     -0.81,
+     0,
+     0
+    ],
+    "turn": -90,
+    "d": [
+     0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_Fist.R": [
+   {
+    "type": "mirror",
+    "axis": "x",
+    "at": -0.81
+   },
+   {
+    "type": "move",
+    "d": [
+     0.03,
+     0.08,
+     0
+    ]
+   }
+  ],
+  "MissileBot_RocketPod.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.06
+    ]
+   }
+  ],
+  "MissileBot_Thigh.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.03
+    ]
+   }
+  ],
+  "MissileBot_Head": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.06
+    ]
+   }
+  ],
+  "MissileBot_Foot.L": [
+   {
+    "type": "stretch",
+    "axis": "z",
+    "from": 0.2,
+    "by": 0.05
+   }
+  ],
+  "MissileBot_Foot.R": [
+   {
+    "type": "stretch",
+    "axis": "z",
+    "from": 0.2,
+    "by": 0.05
+   }
+  ],
+  "MissileBot_Pelvis": [
+   {
+    "type": "bellows",
+    "part": "MissileBot_Waist",
+    "center": [
+     0,
+     0
+    ],
+    "z": [
+     1.98,
+     2.25
+    ],
+    "r": 0.14,
+    "bulge": 0.02,
+    "ribs": 4,
+    "steps": 4,
+    "seg": 24,
+    "depth": 0.02,
+    "uv_at": [
+     0.28,
+     -0.4,
+     1.55
+    ]
+   }
+  ]
+ },
+ "tpose": {
+  "shoulder": [
+   0.77,
+   0.08,
+   2.38
+  ],
+  "elbow": [
+   0.78,
+   0.08,
+   1.83
+  ],
+  "wrist": [
+   0.78,
+   0.08,
+   1.4
+  ],
+  "hand_length": 0.36,
+  "hand": {
+   "parts": [
+    "Fist"
+   ],
+   "at": [
+    0.78,
+    0.04,
+    1.37
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "palm": [
+    0,
+    1,
+    0
+   ],
+   "out": 0
+  },
+  "upper": [
+   "UpperArm"
+  ],
+  "fore": [
+   "Forearm"
+  ]
+ },
+ "extra_bones": {
+  "PodLeft": {
+   "bone": "UpperChest",
+   "head": [
+    0.5,
+    0.184,
+    2.735
+   ],
+   "tail": [
+    0.5,
+    -0.2,
+    2.735
+   ]
+  },
+  "PodRight": {
+   "bone": "UpperChest",
+   "head": [
+    -0.5,
+    0.184,
+    2.735
+   ],
+   "tail": [
+    -0.5,
+    -0.2,
+    2.735
+   ]
+  }
+ },
+ "parts": {
+  "MissileBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "MissileBot_Torso": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "MissileBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "MissileBot_RocketPod.L": {
+   "mode": "rigid",
+   "bone": "PodLeft"
+  },
+  "MissileBot_RocketPod.R": {
+   "mode": "rigid",
+   "bone": "PodRight"
+  },
+  "MissileBot_Pauldron.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "MissileBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "MissileBot_Forearm.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "MissileBot_Fist.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "MissileBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "MissileBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "MissileBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.2
+   ],
+   "width": 0.05
+  },
+  "MissileBot_Pauldron.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "MissileBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "MissileBot_Forearm.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "MissileBot_Fist.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "MissileBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "MissileBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "MissileBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.2
+   ],
+   "width": 0.05
+  },
+  "MissileBot_Waist": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    2.08
+   ],
+   "width": 0.15
+  }
+ }
+}

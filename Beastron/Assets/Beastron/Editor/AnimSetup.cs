@@ -75,6 +75,7 @@ namespace Beastron.EditorTools
                 if (FootIK || n.StartsWith("Rifle")) s.iKOnFeet = true;
                 if (n == "PistolWalk" || n == "PistolIdle") s.tag = Beastron.Units.ArmAim.StateTag;   // only the waist turns, so that the steps stay straight
                 if (n == "HandCannonFire") s.tag = Beastron.Units.SpinBarrel.FireTag;
+                if (n == "MutantBreathingIdle") s.tag = Beastron.Units.PodLauncher.FireTag;   // a braced stance that keeps facing ahead; only units with rocket pods react
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
