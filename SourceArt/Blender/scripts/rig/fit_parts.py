@@ -4,6 +4,7 @@
   {"type":"mirror","axis":"y","at":m}   flip a part (a right hand modelled for the left arm); its faces are turned back outward
   {"type":"follow","axis":"z"|"x","shift":[[t,du,dv],...]}   slide each height by its own amount (u,v = x,y or y,z), to line a straight sleeve up with a bent limb
   {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder ("sphere":[x,y,z,r] too) off as a part of their own (later fits may name it) and close the holes;
+        "half":[[point,normal],..] = the space in front of all these planes; the mesh is sliced along them first, for a clean cut through large faces
         "drop":true instead of "part" throws the cut piece away
   {"type":"mirror_patch","sphere":[x,y,z,r]}   cover a damaged spot with a copy of the same spot on the other side of the body, its rim laid onto the surface around (after a "split" with the same sphere)
   {"type":"shrink","near":part,"dist":m,"by":m,"side":"L"|"R"}   thin this part a little wherever `near` covers it closely (gloves)
@@ -30,6 +31,7 @@
   {"type":"bellows","part":name,"center":[x,y],"z":[z0,z1],"r":r,"bulge":m,"ribs":n,"depth":m,"uv_at":[x,y,z]}   new part: an upright ribbed sleeve that closes a gap between two parts (waist), coloured like this part at uv_at
   {"type":"lay","center":[x,y,z],"start":[x,y,z],"start_dir":..,"start_wide":..,"end":..,"end_dir":..,"end_wide":..,"scale":f,"end_scale":f,"taper":m}   lay an arched belt (centre of its arch given) along a new curve
         of the same length between two points; dir = the way it leaves each end, wide = where the inner side of the arch goes there; thinner at the ends. Also gives the chain its "points"
+  {"type":"array","at":[x,y,z],"dir":[x,y,z],"copies":{name:degrees,..}}   copies of this part turned about an axis (the fingers of a claw), each a part of its own
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
@@ -143,8 +145,13 @@ def thumb(o,c):
     write(o,P*k); print('FIT thumb',o.name,'verts',int(m.sum()),flush=True)
 def split(o,c):
     import bmesh
+    if 'half' in c:
+        bm=bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world)
+        for q,n in c['half']: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],dist=1e-5,plane_co=q,plane_no=n)
+        bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3]); bm.transform(o.matrix_world.inverted()); bm.to_mesh(o.data); bm.free(); o.data.update()
     P=world(o)
-    if 'box' in c: lo,hi=np.array(c['box']); I=((P>=lo)&(P<=hi)).all(1)
+    if 'half' in c: I=np.all([(P-np.array(q,float))@np.array(n,float)>=-3e-5 for q,n in c['half']],0)
+    elif 'box' in c: lo,hi=np.array(c['box']); I=((P>=lo)&(P<=hi)).all(1)
     elif 'sphere' in c: I=np.linalg.norm(P-np.array(c['sphere'][:3]),axis=1)<=c['sphere'][3]
     else: x,y,rx,ry,z0,z1=c['cyl']; I=(np.hypot((P[:,0]-x)/rx,(P[:,1]-y)/ry)<=1)&(P[:,2]>=z0)&(P[:,2]<=z1)
     n=o.copy(); n.data=o.data.copy(); n.name=c.get('part','dropped'); o.users_collection[0].objects.link(n)
@@ -268,6 +275,10 @@ def tube(o,c):
         for j in range(seg): face((R[k][j],R[k][(j+1)%seg],R[k+1][(j+1)%seg],R[k+1][j]),G if lit(k) and lit(k+1) else D,k)
     face(R[0][::-1],D,0); face(R[-1],D,n); bmesh.ops.triangulate(bm,faces=bm.faces[:]); q=o.copy(); q.data=o.data.copy(); q.name=c['part']; o.users_collection[0].objects.link(q); q.matrix_world.identity(); q.data.clear_geometry(); bm.to_mesh(q.data); m=len(bm.faces); bm.free(); q.data.update()
     CFG['parts'][q.name]['points']=it(np.linspace(0,s[-1],11),X).round(3).tolist(); print('FIT tube',q.name,'faces',m,'length %.2f'%s[-1],flush=True)
+def array(o,c):
+    a=np.array(c['at'],float); P=world(o)-a
+    for name,deg in c['copies'].items():
+        n=o.copy(); n.data=o.data.copy(); n.name=name; o.users_collection[0].objects.link(n); bpy.context.view_layer.update(); R=np.array(Quaternion(Vector(c['dir']).normalized(),math.radians(deg)).to_matrix()); write(n,P@R.T+a); print('FIT array',n.name,deg,flush=True)
 CFG=None
 def apply(C):
     global CFG; CFG=C
@@ -275,6 +286,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube}
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

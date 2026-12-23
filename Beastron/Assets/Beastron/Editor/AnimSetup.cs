@@ -64,6 +64,7 @@ namespace Beastron.EditorTools
             var ctrl = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
             var sm = ctrl.layers[0].stateMachine;
             var states = new List<AnimatorState>();
+            bool claws = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ClawDischarge>() != null;
             foreach (var n in order)
             {
                 var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
@@ -76,6 +77,7 @@ namespace Beastron.EditorTools
                 if (n == "PistolWalk" || n == "PistolIdle") s.tag = Beastron.Units.ArmAim.StateTag;   // only the waist turns, so that the steps stay straight
                 if (n == "HandCannonFire") s.tag = Beastron.Units.SpinBarrel.FireTag;
                 if (n == "MutantBreathingIdle") s.tag = Beastron.Units.PodLauncher.FireTag;   // a braced stance that keeps facing ahead; only units with rocket pods react
+                if (claws && (n.Contains("Magic") || n.Contains("CastSpell"))) s.tag = Beastron.Units.ClawDischarge.FireTag;
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
