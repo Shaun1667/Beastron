@@ -1,0 +1,40 @@
+"""rig_parts: skeleton for a machine that is not built like a person (legs like a spider's, tracks, turrets), made of separate hard parts.
+Every part follows one bone (weight 1). Such units have no Mixamo clips; Unity moves them with scripts (LegWalker, RepairArms ...).
+Config: unit, fit {part: [ops]} (see fit_parts.py),
+  bones  {name: {"parent": name or null, "head": [x,y,z], "tail": [x,y,z]}}  a name ending in .L is mirrored to .R as well (its parent too)
+  parts  {object: bone}  an object ending in .L also binds its .R counterpart
+Coordinates are those after the fit. In the FBX "Thigh.L" is called "LeftThigh".
+args: <unit>_GR.blend(open) -- rig_<Unit>.json out.blend [out.fbx]"""
+import bpy,sys,os,json
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import fit_parts
+from mathutils import Matrix
+a=sys.argv[sys.argv.index('--')+1:]; C=json.load(open(a[0],encoding='utf8')); outb=a[1]; fbx=a[2] if len(a)>2 else None
+fit_parts.apply(C)
+def sided(n): return n[:-2]+'.R' if n and n.endswith('.L') else n
+bones=[]; parts={}
+for n,b in C['bones'].items():
+    bones.append((n,b['parent'],b['head'],b['tail']))
+    if n.endswith('.L'): m=lambda v:[-v[0],v[1],v[2]]; bones.append((sided(n),sided(b['parent']),m(b['head']),m(b['tail'])))
+for o,b in C['parts'].items():
+    parts[o]=b
+    if o.endswith('.L'): parts[sided(o)]=sided(b)
+ad=bpy.data.armatures.new('Armature'); ar=bpy.data.objects.new(C['unit']+'_Rig',ad); bpy.context.scene.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT')
+for n,p,h,t in bones: e=ad.edit_bones.new(n); e.head=h; e.tail=t; e.roll=0
+for n,p,h,t in bones:
+    if p: ad.edit_bones[n].parent=ad.edit_bones[p]
+bpy.ops.object.mode_set(mode='OBJECT')
+for n,b in parts.items():
+    o=bpy.data.objects[n]; assert b in ad.bones,b
+    o.data.transform(o.matrix_world); o.parent=None; o.matrix_world=Matrix(); o.parent=ar
+    for g in list(o.vertex_groups): o.vertex_groups.remove(g)
+    o.vertex_groups.new(name=b).add(list(range(len(o.data.vertices))),1.0,'REPLACE'); m=o.modifiers.new('Armature','ARMATURE'); m.object=ar
+print('RIG bones',len(bones),'parts',len(parts),'unbound objects',[o.name for o in bpy.data.objects if o.type=='MESH' and o.parent!=ar],flush=True)
+bpy.ops.wm.save_as_mainfile(filepath=outb)
+if fbx:
+    for b in list(ad.bones):
+        if b.name.endswith(('.L','.R')): b.name=('Left' if b.name.endswith('.L') else 'Right')+b.name[:-2]
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in [ar]+[bpy.data.objects[n] for n in parts]: o.select_set(True)
+    bpy.context.view_layer.objects.active=ar
+    bpy.ops.export_scene.fbx(filepath=fbx,use_selection=True,apply_scale_options='FBX_SCALE_ALL',bake_space_transform=True,mesh_smooth_type='OFF',use_tspace=False,add_leaf_bones=False,use_armature_deform_only=False,bake_anim=False,colors_type='LINEAR',object_types={'ARMATURE','MESH'})
+    print('RIG fbx written',flush=True)

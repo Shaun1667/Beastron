@@ -1,0 +1,579 @@
+{
+ "unit": "RepairBot",
+ "stem": "BST_RB_UNIT_RepairBot",
+ "fit": {
+  "RepairBot_ArmMount.L": [
+   {
+    "type": "hold",
+    "grip": [
+     0.22,
+     -0.1,
+     1.139
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     0,
+     1,
+     0
+    ],
+    "to": [
+     0.285,
+     0.005,
+     1.085
+    ],
+    "dir": [
+     0.4067366430758002,
+     0,
+     0.9135454576426009
+    ],
+    "edge_to": [
+     0,
+     1,
+     0
+    ]
+   }
+  ],
+  "RepairBot_ArmMount.R": [
+   {
+    "type": "hold",
+    "grip": [
+     0.22,
+     -0.1,
+     1.139
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     0,
+     1,
+     0
+    ],
+    "to": [
+     0.285,
+     0.005,
+     1.085
+    ],
+    "dir": [
+     0.4067366430758002,
+     0,
+     0.9135454576426009
+    ],
+    "edge_to": [
+     0,
+     1,
+     0
+    ]
+   }
+  ],
+  "RepairBot_UpperArm.L": [
+   {
+    "type": "move",
+    "d": [
+     0.145,
+     0.105,
+     -0.079
+    ]
+   }
+  ],
+  "RepairBot_Forearm.L": [
+   {
+    "type": "move",
+    "d": [
+     0.145,
+     0.105,
+     -0.079
+    ]
+   }
+  ],
+  "RepairBot_UpperArm.R": [
+   {
+    "type": "move",
+    "d": [
+     -0.145,
+     0.105,
+     -0.079
+    ]
+   }
+  ],
+  "RepairBot_Forearm.R": [
+   {
+    "type": "move",
+    "d": [
+     -0.145,
+     0.105,
+     -0.079
+    ]
+   }
+  ],
+  "RepairBot_Claw": [
+   {
+    "type": "split",
+    "part": "RepairBot_Finger1",
+    "half": [
+     [
+      [
+       0.8647,
+       -0.162,
+       1.4929
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       0.9855,
+       -0.079,
+       1.3805
+      ],
+      [
+       0.7317,
+       0.0,
+       -0.6816
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "RepairBot_Finger2",
+    "half": [
+     [
+      [
+       0.9137,
+       -0.0375,
+       1.5455
+      ],
+      [
+       0.5903,
+       0.5,
+       0.6337
+      ]
+     ],
+     [
+      [
+       0.9855,
+       -0.079,
+       1.3805
+      ],
+      [
+       0.7317,
+       0.0,
+       -0.6816
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "RepairBot_Finger3",
+    "half": [
+     [
+      [
+       0.8157,
+       -0.0375,
+       1.4403
+      ],
+      [
+       -0.5903,
+       0.5,
+       -0.6337
+      ]
+     ],
+     [
+      [
+       0.9855,
+       -0.079,
+       1.3805
+      ],
+      [
+       0.7317,
+       0.0,
+       -0.6816
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     0.11,
+     0.082,
+     -0.044
+    ]
+   }
+  ],
+  "RepairBot_Finger1": [
+   {
+    "type": "move",
+    "d": [
+     0.11,
+     0.082,
+     -0.044
+    ]
+   }
+  ],
+  "RepairBot_Finger2": [
+   {
+    "type": "move",
+    "d": [
+     0.11,
+     0.082,
+     -0.044
+    ]
+   }
+  ],
+  "RepairBot_Finger3": [
+   {
+    "type": "move",
+    "d": [
+     0.11,
+     0.082,
+     -0.044
+    ]
+   }
+  ],
+  "RepairBot_Torch": [
+   {
+    "type": "move",
+    "d": [
+     -0.115,
+     0.105,
+     -0.049
+    ]
+   }
+  ],
+  "RepairBot_Canister": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": -10,
+    "center": [
+     0,
+     0.18,
+     1.116
+    ],
+    "d": [
+     0,
+     0,
+     -0.068
+    ]
+   }
+  ],
+  "RepairBot_Radar": [
+   {
+    "type": "move",
+    "d": [
+     -0.02,
+     -0.088,
+     -0.38
+    ]
+   }
+  ],
+  "RepairBot_ShinFront.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.012
+    ]
+   }
+  ],
+  "RepairBot_ShinFront.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.012
+    ]
+   }
+  ],
+  "RepairBot_ShinBack.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.012
+    ]
+   }
+  ],
+  "RepairBot_ShinBack.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     -0.012
+    ]
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0.62
+   ],
+   "tail": [
+    0,
+    0,
+    1.0
+   ]
+  },
+  "Eye": {
+   "parent": "Body",
+   "head": [
+    0,
+    -0.3,
+    0.775
+   ],
+   "tail": [
+    0,
+    -0.56,
+    0.775
+   ]
+  },
+  "Canister": {
+   "parent": "Body",
+   "head": [
+    0,
+    0.18,
+    1.05
+   ],
+   "tail": [
+    0,
+    0.25,
+    1.45
+   ]
+  },
+  "Radar": {
+   "parent": "Body",
+   "head": [
+    0.32,
+    0.26,
+    0.9
+   ],
+   "tail": [
+    0.32,
+    0.26,
+    1.15
+   ]
+  },
+  "ArmMount.L": {
+   "parent": "Body",
+   "head": [
+    0.285,
+    0.005,
+    1.085
+   ],
+   "tail": [
+    0.383,
+    0.01,
+    1.261
+   ]
+  },
+  "UpperArm.L": {
+   "parent": "ArmMount.L",
+   "head": [
+    0.383,
+    0.01,
+    1.261
+   ],
+   "tail": [
+    0.707,
+    0.005,
+    1.706
+   ]
+  },
+  "Forearm.L": {
+   "parent": "UpperArm.L",
+   "head": [
+    0.707,
+    0.005,
+    1.706
+   ],
+   "tail": [
+    1.005,
+    0.005,
+    1.411
+   ]
+  },
+  "Claw": {
+   "parent": "Forearm.L",
+   "head": [
+    1.005,
+    0.005,
+    1.411
+   ],
+   "tail": [
+    1.235,
+    0.002,
+    1.201
+   ]
+  },
+  "Finger1": {
+   "parent": "Claw",
+   "head": [
+    1.1211,
+    -0.08,
+    1.3126
+   ],
+   "tail": [
+    1.2528,
+    -0.107,
+    1.1899
+   ]
+  },
+  "Finger2": {
+   "parent": "Claw",
+   "head": [
+    1.1701,
+    0.0445,
+    1.3652
+   ],
+   "tail": [
+    1.3177,
+    0.058,
+    1.2596
+   ]
+  },
+  "Finger3": {
+   "parent": "Claw",
+   "head": [
+    1.0721,
+    0.0445,
+    1.26
+   ],
+   "tail": [
+    1.1878,
+    0.058,
+    1.1202
+   ]
+  },
+  "Torch": {
+   "parent": "Forearm.R",
+   "head": [
+    -1.005,
+    0.005,
+    1.411
+   ],
+   "tail": [
+    -1.24,
+    0.005,
+    1.198
+   ]
+  },
+  "ThighFront.L": {
+   "parent": "Body",
+   "head": [
+    0.43,
+    -0.385,
+    0.63
+   ],
+   "tail": [
+    0.67,
+    -0.676,
+    0.65
+   ]
+  },
+  "ShinFront.L": {
+   "parent": "ThighFront.L",
+   "head": [
+    0.67,
+    -0.676,
+    0.65
+   ],
+   "tail": [
+    0.758,
+    -0.77,
+    0.19
+   ]
+  },
+  "FootFront.L": {
+   "parent": "ShinFront.L",
+   "head": [
+    0.758,
+    -0.77,
+    0.19
+   ],
+   "tail": [
+    0.758,
+    -0.77,
+    0.0
+   ]
+  },
+  "ThighBack.L": {
+   "parent": "Body",
+   "head": [
+    0.43,
+    0.385,
+    0.63
+   ],
+   "tail": [
+    0.67,
+    0.676,
+    0.65
+   ]
+  },
+  "ShinBack.L": {
+   "parent": "ThighBack.L",
+   "head": [
+    0.67,
+    0.676,
+    0.65
+   ],
+   "tail": [
+    0.758,
+    0.77,
+    0.19
+   ]
+  },
+  "FootBack.L": {
+   "parent": "ShinBack.L",
+   "head": [
+    0.758,
+    0.77,
+    0.19
+   ],
+   "tail": [
+    0.758,
+    0.77,
+    0.0
+   ]
+  }
+ },
+ "parts": {
+  "RepairBot_Eye": "Eye",
+  "RepairBot_Canister": "Canister",
+  "RepairBot_Radar": "Radar",
+  "RepairBot_Claw": "Claw",
+  "RepairBot_Torch": "Torch",
+  "RepairBot_Finger1": "Finger1",
+  "RepairBot_Finger2": "Finger2",
+  "RepairBot_Finger3": "Finger3",
+  "RepairBot_Shell": "Body",
+  "RepairBot_ArmMount.L": "ArmMount.L",
+  "RepairBot_UpperArm.L": "UpperArm.L",
+  "RepairBot_Forearm.L": "Forearm.L",
+  "RepairBot_ThighFront.L": "ThighFront.L",
+  "RepairBot_ShinFront.L": "ShinFront.L",
+  "RepairBot_FootFront.L": "FootFront.L",
+  "RepairBot_ThighBack.L": "ThighBack.L",
+  "RepairBot_ShinBack.L": "ShinBack.L",
+  "RepairBot_FootBack.L": "FootBack.L"
+ }
+}

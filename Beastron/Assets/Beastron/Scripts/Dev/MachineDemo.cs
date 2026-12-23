@@ -1,0 +1,40 @@
+using Beastron.Units;
+using UnityEngine;
+
+namespace Beastron.Dev
+{
+    /// <summary>Rig test for machines without clips: stands, walks, turns, repairs a block, is hit and dies, over and over.</summary>
+    [DefaultExecutionOrder(-20)]
+    public class MachineDemo : MonoBehaviour
+    {
+        static readonly (string name, float time)[] Script = { ("Idle", 3f), ("Walk", 3.5f), ("Turn", 2f), ("Stop", 0.8f), ("Repair", 6f), ("Rest", 1.5f), ("Hit", 1.5f), ("Die", 3f) };
+        public float speed = 1f, turnSpeed = 60f;
+        [Tooltip("Shown while repairing.")]
+        public GameObject block;
+
+        /// <summary>What it is doing now, for the capture log.</summary>
+        public string State => Script[index].name;
+        int index; float time, moving; Vector3 startPosition; Quaternion startRotation;
+
+        void Start() { startPosition = transform.position; startRotation = transform.rotation; Enter(); }
+
+        void Enter()
+        {
+            var legs = GetComponent<LegWalker>(); var arms = GetComponent<RepairArms>();
+            legs.dead = State == "Die";
+            if (State == "Idle") { transform.SetPositionAndRotation(startPosition, startRotation); legs.Plant(); }
+            if (State == "Hit") legs.Hit(-transform.forward + transform.right * 0.4f);
+            if (arms != null) arms.repairing = State == "Repair" && block != null;
+            if (block != null) { block.SetActive(State == "Repair"); block.transform.SetPositionAndRotation(transform.position, transform.rotation); }
+        }
+
+        void Update()
+        {
+            time += Time.deltaTime;
+            if (time > Script[index].time) { time = 0f; index = (index + 1) % Script.Length; Enter(); }
+            moving = Mathf.MoveTowards(moving, State == "Walk" || State == "Turn" ? 1f : 0f, Time.deltaTime * 2.5f);
+            if (State == "Turn") transform.Rotate(0f, turnSpeed * Time.deltaTime, 0f);
+            transform.position += transform.forward * (speed * moving * Time.deltaTime);
+        }
+    }
+}
