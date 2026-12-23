@@ -1,0 +1,440 @@
+{
+ "unit": "SniperBot",
+ "stem": "BST_RB_UNIT_SniperBot",
+ "offset": [
+  0,
+  0,
+  -0.114
+ ],
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.306
+  ],
+  "Spine": [
+   0,
+   0,
+   1.486
+  ],
+  "Chest": [
+   0,
+   0,
+   1.636
+  ],
+  "UpperChest": [
+   0,
+   0,
+   1.786
+  ],
+  "Neck": [
+   0,
+   0.02,
+   2.186
+  ],
+  "Head": [
+   0,
+   0.01,
+   2.286
+  ],
+  "HeadTop": [
+   0,
+   0,
+   2.486
+  ],
+  "Shoulder": [
+   0.1,
+   0.02,
+   2.036
+  ],
+  "UpperArm": [
+   0.373,
+   0,
+   2.039
+  ],
+  "LowerArm": [
+   0.699,
+   0,
+   2.039
+  ],
+  "Hand": [
+   1.0139999999999998,
+   0,
+   2.036
+  ],
+  "HandTip": [
+   1.2839999999999998,
+   0,
+   2.026
+  ],
+  "UpperLeg": [
+   0.1695,
+   0,
+   1.256
+  ],
+  "LowerLeg": [
+   0.1695,
+   0.007,
+   0.775
+  ],
+  "Foot": [
+   0.17,
+   0.017,
+   0.19
+  ],
+  "Toes": [
+   0.17,
+   -0.1,
+   0.06
+  ],
+  "ToesTip": [
+   0.17,
+   -0.24,
+   0.03
+  ]
+ },
+ "fit": {
+  "SniperBot_Shin.L": {
+   "type": "move",
+   "d": [
+    0,
+    0,
+    0.114
+   ]
+  },
+  "SniperBot_Foot.L": {
+   "type": "move",
+   "d": [
+    0,
+    0,
+    0.114
+   ]
+  },
+  "SniperBot_Thigh.L": {
+   "type": "move",
+   "center": [
+    0.1695,
+    0,
+    1.2
+   ],
+   "turn": 90
+  },
+  "SniperBot_UpperArm.L": {
+   "type": "move",
+   "axis": "x",
+   "center": [
+    0,
+    0,
+    2.039
+   ],
+   "turn": 90
+  },
+  "SniperBot_Forearm.L": {
+   "type": "move",
+   "axis": "x",
+   "center": [
+    0,
+    0,
+    2.039
+   ],
+   "turn": 90,
+   "d": [
+    -0.116,
+    0,
+    0
+   ]
+  },
+  "SniperBot_Hand.L": [
+   {
+    "type": "move",
+    "d": [
+     -0.116,
+     0,
+     0
+    ]
+   },
+   {
+    "type": "curl",
+    "x": 1.1789999999999998,
+    "z": 2.031,
+    "r": 0.075,
+    "max": 75
+   }
+  ],
+  "SniperBot_Shin.R": {
+   "type": "move",
+   "d": [
+    0,
+    0,
+    0.114
+   ]
+  },
+  "SniperBot_Foot.R": {
+   "type": "move",
+   "d": [
+    0,
+    0,
+    0.114
+   ]
+  },
+  "SniperBot_Thigh.R": {
+   "type": "move",
+   "center": [
+    -0.1695,
+    0,
+    1.2
+   ],
+   "turn": -90
+  },
+  "SniperBot_UpperArm.R": {
+   "type": "move",
+   "axis": "x",
+   "center": [
+    0,
+    0,
+    2.039
+   ],
+   "turn": -90
+  },
+  "SniperBot_Forearm.R": {
+   "type": "move",
+   "axis": "x",
+   "center": [
+    0,
+    0,
+    2.039
+   ],
+   "turn": -90,
+   "d": [
+    0.116,
+    0,
+    0
+   ]
+  },
+  "SniperBot_Hand.R": [
+   {
+    "type": "move",
+    "d": [
+     0.116,
+     0,
+     0
+    ]
+   },
+   {
+    "type": "thumb",
+    "at": [
+     1.111,
+     -0.05,
+     2.021
+    ],
+    "dir": [
+     0.067,
+     -0.058,
+     -0.02
+    ],
+    "to": [
+     0.6,
+     -0.25,
+     -0.8
+    ],
+    "r": 0.036,
+    "blend": 0.03
+   },
+   {
+    "type": "curl",
+    "x": 1.165,
+    "z": 2.031,
+    "r": 0.045,
+    "max": 150
+   }
+  ],
+  "SniperBot_Railgun": {
+   "type": "hold",
+   "grip": [
+    -1.151,
+    -0.022,
+    2.0985
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "edge": [
+    -1,
+    0,
+    0
+   ],
+   "to": [
+    -1.137,
+    0.036,
+    1.99
+   ],
+   "dir": [
+    -0.8598522715968734,
+    -0.5105429179116057,
+    0
+   ],
+   "edge_to": [
+    0.5105429179116057,
+    -0.8598522715968734,
+    0
+   ]
+  }
+ },
+ "extra_bones": {
+  "Railgun": {
+   "bone": "Hand.R",
+   "head": [
+    -1.137,
+    0.036,
+    1.99
+   ],
+   "tail": [
+    -1.394955681479062,
+    -0.11716287537348169,
+    1.99
+   ]
+  },
+  "Stabilizer.L": {
+   "bone": "UpperChest",
+   "head": [
+    0.09,
+    0.28,
+    2.086
+   ],
+   "tail": [
+    0.12,
+    0.28,
+    1.786
+   ]
+  },
+  "Stabilizer.R": {
+   "bone": "UpperChest",
+   "head": [
+    -0.09,
+    0.28,
+    2.086
+   ],
+   "tail": [
+    -0.12,
+    0.28,
+    1.786
+   ]
+  }
+ },
+ "parts": {
+  "SniperBot_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "SniperBot_Torso": {
+   "mode": "bend",
+   "axis": "z",
+   "bones": [
+    "Spine",
+    "Chest",
+    "UpperChest"
+   ],
+   "at": [
+    1.636,
+    1.786
+   ],
+   "width": 0.1
+  },
+  "SniperBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "SniperBot_PowerPack": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "SniperBot_Railgun": {
+   "mode": "rigid",
+   "bone": "Railgun"
+  },
+  "SniperBot_Stabilizer.L": {
+   "mode": "rigid",
+   "bone": "Stabilizer.L"
+  },
+  "SniperBot_Pauldron.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "SniperBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "SniperBot_Forearm.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "SniperBot_Hand.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "SniperBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "SniperBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "SniperBot_Foot.L": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.L",
+    "Toes.L"
+   ],
+   "at": [
+    -0.12
+   ],
+   "width": 0.05
+  },
+  "SniperBot_Stabilizer.R": {
+   "mode": "rigid",
+   "bone": "Stabilizer.R"
+  },
+  "SniperBot_Pauldron.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "SniperBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "SniperBot_Forearm.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "SniperBot_Hand.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "SniperBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "SniperBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "SniperBot_Foot.R": {
+   "mode": "bend",
+   "axis": "y",
+   "sign": -1,
+   "bones": [
+    "Foot.R",
+    "Toes.R"
+   ],
+   "at": [
+    -0.12
+   ],
+   "width": 0.05
+  }
+ }
+}

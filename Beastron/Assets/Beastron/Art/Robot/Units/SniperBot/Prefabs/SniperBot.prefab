@@ -1,0 +1,1474 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8308489746157529916
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8994199601301146506, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8443974344049439132, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7943659253489625375, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7629587915976872171, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6911325798299515295, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5665965178087070195, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4894448992144783366, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4236306910815461544, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1669822821757002871, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1590088597065536979, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1401925980783917339, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1057221838735319763, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -708796421179548056, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -55646929722788694, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 192990433331300600, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 733631376203829282, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_Name
+      value: SniperBot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773558267482288103, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 2e4136ec6bd9e9a43bef8ede9425e4eb, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195810491174084078, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6395447563639607387, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105008165856576319, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8326406198119748290, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6211634685132845507}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4610028248962256293}
+    - targetCorrespondingSourceObject: {fileID: -3788938842458338760, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5611614202721937443}
+  m_SourcePrefab: {fileID: 100100000, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+--- !u!4 &817389607877633890 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -569040269004665762, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1053978288952361287 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9074142797032532603, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2372554160973032879 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6026007715306653331, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2461000380376503981 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2569130503781382690 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3392672922753330914, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2577062108867954005 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3418725579245982103, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2650095052735085782 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2915333023220459542, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2792833697335107858 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6165300433458268718, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3408962132600174554 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2593299772000051994, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3535739436703349860 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4441438532598556840, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4046294418647851268 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3788938842458338760, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5611614202721937443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4046294418647851268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cdee45e05c9b514e920a0ed341ad1b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Units.HeldRifle
+  foreEnd: {x: 0.42, y: 0.8}
+  maxWrist: 35
+  fingerAngle: 40
+  blendTime: 0.2
+  groundGap: 0.02
+  aimTime: 0.45
+  shoulderOffset: {x: 0, y: 0.08, z: 0.1}
+  headLean: 15
+  shotDelay: 0.1
+  recoil: {x: 0.07, y: 6}
+  animator: {fileID: 2461000380376503981}
+  restPosition: {x: -0.037508212, y: 0.124618255, z: -0.04005521}
+  restRotation: {x: 0.012946888, y: 0.022744413, z: -0.26495436, w: 0.96390575}
+  barrel: {x: -0.003168842, y: 0.99999124, z: 0.0027489234}
+  up: {x: 0.9999936, y: 0.0031733618, z: -0.001620333}
+  underside:
+  - -0.063323036
+  - -0.08536363
+  - 0.020602169
+  - -0.029158885
+  - -0.028661247
+  - -0.01049711
+  - 0.0024448188
+  - 0.016679646
+  - 0.07145642
+  - 0.07109541
+  - 0.07143774
+  - 0.07276301
+  - 0.08349724
+  - 0.085043706
+  - 0.08347862
+  - 0.08390367
+  - 0.08425373
+  - 0.08469939
+  - 0.070444606
+  - 0.04528259
+  - 0.02523763
+  - -0.005918158
+  - -0.040549707
+  - -0.040284585
+  - 0.09425345
+  - 0.0943373
+  - 0.103056855
+  - 0.12394802
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  - 3.4028235e+38
+  muzzle: {x: 0.18594988, y: 1.3365301, z: -0.018368911}
+  butt: {x: 0.22877853, y: -0.3662511, z: 0.003701598}
+  outline:
+  - {x: -0.0108659575, y: -0.36162126, z: -0.030583784}
+  - {x: -0.011047483, y: -0.36112678, z: 0.035101928}
+  - {x: -0.039401744, y: 1.120318, z: -0.110147014}
+  - {x: -0.08549259, y: 0.04149887, z: 0.0020193597}
+  - {x: -0.032386843, y: 1.1205667, z: 0.1220807}
+  - {x: -0.024054054, y: 1.1279556, z: -0.12234102}
+  - {x: 0.11977096, y: 1.3333476, z: 0.032937407}
+  - {x: -0.028643373, y: 1.1269208, z: 0.12239017}
+  - {x: 0.023534346, y: -0.36203015, z: -0.0572117}
+  - {x: 0.22877853, y: -0.3662511, z: 0.003701598}
+  - {x: 0.02320418, y: -0.36029732, z: 0.062264968}
+  - {x: -0.014007451, y: 1.1246439, z: 0.12608066}
+  - {x: 0.13867916, y: 1.328835, z: -0.039985627}
+  - {x: 0.18594988, y: 1.3365301, z: -0.018368911}
+  - {x: 0.15962954, y: 1.3328518, z: 0.041397203}
+  - {x: 0.2242178, y: -0.3658029, z: -0.035800215}
+  - {x: 0.21361774, y: -0.3652174, z: 0.048776787}
+  - {x: 0.33640915, y: 0.22702576, z: -0.022728514}
+  - {x: 0.33926287, y: 0.21351977, z: 0.017402349}
+  - {x: 0.33703333, y: 0.23657452, z: 0.02679653}
+  - {x: 0.19177821, y: 1.3134928, z: -0.04168902}
+  - {x: 0.19344589, y: 1.3325158, z: -0.018299824}
+  - {x: 0.1905103, y: 1.3141145, z: 0.046397556}
+  palm: {x: 0.0013540279, y: 0.11829881, z: -0.036556218}
+  palmNormal: {x: 0.03698627, y: 0.037011534, z: -0.9986299}
+  fingers: {x: -0.0010175455, y: 0.999622, z: 0.027474096}
+  buttPlate: {x: 0.10942301, y: -0.36662573, z: 0.0023714704}
+  shoulder: {x: 0.14173998, y: 0.3275905, z: 0.11650422}
+  headRest: {x: 0.02497667, y: -0, z: 0, w: 0.9996881}
+--- !u!4 &4081053030927208595 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3751639791435547729, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4453930543358318077 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3566246876504949055, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4685005249688815512 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5599711476387730268, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4776005084654560220 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3533751441312876768, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4987873763010954599 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3924275359561002587, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5007629883978801121 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3905469418361992413, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5357831036545505318 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4113890477033026330, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5377924914309573356 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4174719551257493968, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6030545049950319452 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2377165729850366048, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6162045860815314021 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2796264127404832601, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7011524103128593985 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1297141569587010941, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7339493570878387965 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7595688131642663487, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7798053650626108718 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2266980898952984082, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9008937825319954461 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8193311748737514719, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9190939426819987053 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 83ffe8098b55a934e8887b42e5abe7a0, type: 3}
+  m_PrefabInstance: {fileID: 8308489746157529916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6211634685132845507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9190939426819987053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe05dda20d83f344b661574b88fae8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Units.GroundFit
+  allowed: 0.02
+  blendTime: 0.2
+  animator: {fileID: 2461000380376503981}
+  bones:
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 9008937825319954461}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 4987873763010954599}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 5377924914309573356}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 2372554160973032879}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 6030545049950319452}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4453930543358318077}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 4776005084654560220}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 5007629883978801121}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 7339493570878387965}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 3535739436703349860}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 7798053650626108718}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 2650095052735085782}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 4685005249688815512}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 2577062108867954005}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 5357831036545505318}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 6162045860815314021}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 2792833697335107858}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 7011524103128593985}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 817389607877633890}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 1053978288952361287}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 3408962132600174554}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 2569130503781382690}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  - {fileID: 4081053030927208595}
+  points:
+  - {x: -0.04558905, y: 0.007652062, z: -0.06793147}
+  - {x: -0.04992484, y: 0.031302605, z: 0.046933513}
+  - {x: -0.056126777, y: 0.031188967, z: 0.020903826}
+  - {x: -0.030165438, y: 0.14280248, z: -0.021860711}
+  - {x: -0.031843472, y: 0.13490322, z: -0.004152082}
+  - {x: 0.03332645, y: 0.006002209, z: -0.07379204}
+  - {x: -0.0013661387, y: 0.015866427, z: -0.076648004}
+  - {x: -0.019271167, y: 0.14382248, z: -0.02062665}
+  - {x: -0.014281216, y: 0.13577634, z: -0.0020081177}
+  - {x: 0.046437893, y: 0.010054766, z: -0.065835014}
+  - {x: 0.05334215, y: 0.048808, z: 0.034461223}
+  - {x: 0.054775096, y: 0.042059485, z: 0.02516996}
+  - {x: 0.03013027, y: 0.14337094, z: -0.02108904}
+  - {x: 0.031156305, y: 0.13218579, z: -0.002140157}
+  - {x: -0.049319837, y: -0.055558242, z: -0.05192002}
+  - {x: -0.021819191, y: -0.08445722, z: -0.025260571}
+  - {x: -0.052590124, y: 0.014835492, z: 0.14175403}
+  - {x: -0.028228614, y: 0.028483894, z: -0.098863356}
+  - {x: -0.06384648, y: 0.013602732, z: -0.025476556}
+  - {x: -0.047471963, y: 0.07729036, z: 0.16614935}
+  - {x: -0.05977397, y: 0.21175049, z: 0.019948453}
+  - {x: -0.04460326, y: 0.10919942, z: 0.16120782}
+  - {x: 0.00080458814, y: -0.08457252, z: -0.03624826}
+  - {x: -0.01111488, y: -0.08967024, z: -0.0065333284}
+  - {x: 0.013577269, y: -0.042201906, z: 0.08727246}
+  - {x: -0.029956346, y: 0.07491616, z: 0.16675974}
+  - {x: 0.048784647, y: 0.2292329, z: 0.02357781}
+  - {x: -0.031185778, y: 0.10952669, z: 0.16159555}
+  - {x: 0.045014903, y: -0.06334736, z: -0.04727015}
+  - {x: 0.050341375, y: 0.01416792, z: 0.14284556}
+  - {x: 0.028630767, y: 0.029137313, z: -0.09883867}
+  - {x: 0.06401685, y: 0.011411887, z: 0.010618923}
+  - {x: 0.04720734, y: 0.07615295, z: 0.16628876}
+  - {x: 0.053280674, y: 0.22256728, z: 0.019850686}
+  - {x: 0.04480243, y: 0.10899892, z: 0.16136947}
+  - {x: -0.04643788, y: 0.010054766, z: -0.065835014}
+  - {x: -0.053342134, y: 0.048808, z: 0.034461223}
+  - {x: -0.05477508, y: 0.042059485, z: 0.02516996}
+  - {x: -0.030130256, y: 0.14337085, z: -0.02108901}
+  - {x: -0.03115629, y: 0.13218579, z: -0.002140157}
+  - {x: -0.033326436, y: 0.006002209, z: -0.07379204}
+  - {x: 0.049924854, y: 0.031302605, z: 0.046933513}
+  - {x: 0.0013661536, y: 0.015866427, z: -0.076648004}
+  - {x: 0.030165453, y: 0.14280248, z: -0.021860711}
+  - {x: 0.019271182, y: 0.14382248, z: -0.02062665}
+  - {x: 0.014281231, y: 0.13577637, z: -0.0020079985}
+  - {x: 0.045589063, y: 0.0076519167, z: -0.067931585}
+  - {x: 0.056126792, y: 0.031188967, z: 0.020903826}
+  - {x: 0.031843487, y: 0.13490328, z: -0.0041519627}
+  - {x: -0.045014888, y: -0.06334736, z: -0.04727015}
+  - {x: -0.05034136, y: 0.014167912, z: 0.14284539}
+  - {x: -0.028630752, y: 0.029137313, z: -0.09883867}
+  - {x: -0.064016834, y: 0.011411887, z: 0.010618923}
+  - {x: -0.047207326, y: 0.07615295, z: 0.16628876}
+  - {x: -0.05328066, y: 0.22256728, z: 0.019850686}
+  - {x: -0.048784632, y: 0.2292329, z: 0.02357781}
+  - {x: -0.044802416, y: 0.10899892, z: 0.16136947}
+  - {x: -0.00080457324, y: -0.08457252, z: -0.03624826}
+  - {x: 0.011114895, y: -0.089670196, z: -0.006533373}
+  - {x: -0.0135772545, y: -0.042201906, z: 0.08727246}
+  - {x: 0.02822863, y: 0.028483976, z: -0.098863445}
+  - {x: 0.029956361, y: 0.07491616, z: 0.16675974}
+  - {x: 0.031185793, y: 0.10952669, z: 0.16159555}
+  - {x: 0.049319852, y: -0.055558242, z: -0.05192002}
+  - {x: 0.021819206, y: -0.08445722, z: -0.025260571}
+  - {x: 0.05259014, y: 0.014835492, z: 0.14175403}
+  - {x: 0.06384649, y: 0.013602732, z: -0.025476556}
+  - {x: 0.047471978, y: 0.07729036, z: 0.16614935}
+  - {x: 0.059773985, y: 0.2117504, z: 0.019948378}
+  - {x: 0.044603273, y: 0.10919942, z: 0.16120782}
+  - {x: -0.048132643, y: -0.03958817, z: -0.013589037}
+  - {x: -0.03890838, y: -0.05046581, z: 0.012256438}
+  - {x: -0.04721064, y: 0.073743835, z: -0.042479593}
+  - {x: -0.06575034, y: 0.07057724, z: -0.014727654}
+  - {x: -0.0531728, y: 0.07814309, z: 0.03746395}
+  - {x: -0.020768419, y: 0.33187062, z: -0.023422208}
+  - {x: -0.029698411, y: 0.3344029, z: 0.016141087}
+  - {x: -0.017061137, y: 0.3350509, z: 0.029318903}
+  - {x: 0.014566052, y: -0.059636604, z: -0.016833853}
+  - {x: 0.018436123, y: -0.061301887, z: 0.014373442}
+  - {x: 0.016483264, y: -0.053846233, z: 0.022031628}
+  - {x: 0.004325589, y: 0.077645816, z: -0.061629366}
+  - {x: 0.0032152175, y: 0.076483145, z: 0.06298062}
+  - {x: 0.018576972, y: 0.34145308, z: -0.022525126}
+  - {x: 0.009573557, y: 0.35096532, z: -0.009667626}
+  - {x: 0.009824566, y: 0.33974695, z: 0.03080352}
+  - {x: 0.052640226, y: -0.04024389, z: -0.013601224}
+  - {x: 0.040130995, y: -0.053697187, z: 0.013801276}
+  - {x: 0.070012785, y: 0.093683496, z: -0.022547398}
+  - {x: 0.07403602, y: 0.07878661, z: 0.016683806}
+  - {x: 0.0706425, y: 0.10160485, z: 0.023517251}
+  - {x: 0.034673497, y: 0.33782944, z: -0.009348879}
+  - {x: 0.027195185, y: 0.33100626, z: 0.029664911}
+  - {x: -0.038917255, y: -0.05021624, z: -0.013217684}
+  - {x: -0.048139594, y: -0.039831012, z: 0.012830538}
+  - {x: -0.053158384, y: 0.07885194, z: -0.035971016}
+  - {x: -0.06573726, y: 0.0702959, z: 0.016067041}
+  - {x: -0.047197122, y: 0.07292992, z: 0.043874364}
+  - {x: -0.017000157, y: 0.33555165, z: -0.02293469}
+  - {x: -0.029637383, y: 0.3346551, z: -0.009771618}
+  - {x: -0.020708015, y: 0.33136812, z: 0.02973628}
+  - {x: 0.018425332, y: -0.06102032, z: -0.015540555}
+  - {x: -0.009847912, y: -0.05871383, z: 0.016930096}
+  - {x: 0.0032293831, y: 0.07766809, z: -0.061514754}
+  - {x: 0.0043398202, y: 0.076457225, z: 0.06309488}
+  - {x: 0.009886399, y: 0.34027028, z: -0.024329668}
+  - {x: 0.009637449, y: 0.35071585, z: 0.016347807}
+  - {x: 0.018639162, y: 0.3409588, z: 0.02902178}
+  - {x: 0.040121615, y: -0.053431917, z: -0.014823922}
+  - {x: 0.05263308, y: -0.040505245, z: 0.01283003}
+  - {x: 0.07066109, y: 0.102021396, z: -0.021580461}
+  - {x: 0.07405048, y: 0.07907666, z: -0.01518284}
+  - {x: 0.07002979, y: 0.09322438, z: 0.024325214}
+  - {x: 0.027255485, y: 0.33150628, z: -0.023357749}
+  - {x: 0.034735132, y: 0.33758384, z: 0.015778892}
+  - {x: -0.0075185443, y: 0.024755517, z: -0.03207373}
+  - {x: -0.025426235, y: 0.022677373, z: 0.01091035}
+  - {x: -0.020392738, y: 0.022223387, z: 0.030001033}
+  - {x: -0.09751905, y: 0.15776764, z: -0.047917705}
+  - {x: -0.107454844, y: 0.1634221, z: -0.03131858}
+  - {x: -0.106573276, y: 0.15890707, z: -0.022559509}
+  - {x: -0.04638858, y: 0.21931861, z: -0.05933667}
+  - {x: -0.04458395, y: 0.22724615, z: -0.047797114}
+  - {x: -0.03681646, y: 0.21129477, z: 0.000031327363}
+  - {x: 0.020046385, y: 0.022378372, z: -0.030916482}
+  - {x: 0.00787044, y: 0.020993229, z: 0.038690533}
+  - {x: 0.02822366, y: 0.022479244, z: 0.0457646}
+  - {x: 0.025896553, y: 0.22010814, z: -0.0735495}
+  - {x: 0.015800795, y: 0.038049024, z: 0.049246684}
+  - {x: 0.026928894, y: 0.22811808, z: -0.06873732}
+  - {x: 0.020795742, y: 0.23452039, z: -0.024462553}
+  - {x: 0.05298608, y: 0.20878288, z: 0.010277145}
+  - {x: 0.048634037, y: 0.024312245, z: -0.018819956}
+  - {x: 0.054111112, y: 0.02275159, z: 0.01876969}
+  - {x: 0.10580781, y: 0.20528616, z: -0.03809583}
+  - {x: 0.10951646, y: 0.21346411, z: -0.02790834}
+  - {x: 0.061539583, y: 0.13208874, z: 0.040129468}
+  - {x: 0.10704705, y: 0.21151163, z: -0.036156934}
+  - {x: 0.09856887, y: 0.20766857, z: 0.0023434826}
+  - {x: -0.048634037, y: 0.024312245, z: -0.018819956}
+  - {x: -0.054110993, y: 0.02275159, z: 0.018769687}
+  - {x: -0.02822366, y: 0.022479244, z: 0.0457646}
+  - {x: -0.11014718, y: 0.18434966, z: -0.044939943}
+  - {x: -0.06153959, y: 0.13208862, z: 0.040129464}
+  - {x: -0.09940603, y: 0.20136496, z: -0.0202597}
+  - {x: -0.020046385, y: 0.022378372, z: -0.030916482}
+  - {x: -0.00787044, y: 0.020993229, z: 0.038690533}
+  - {x: 0.057744153, y: 0.13805382, z: -0.08689579}
+  - {x: -0.015800795, y: 0.038049024, z: 0.049246684}
+  - {x: -0.022140076, y: 0.20238519, z: -0.06075751}
+  - {x: -0.008997863, y: 0.20893802, z: -0.03763512}
+  - {x: -0.00976304, y: 0.17239876, z: 0.0329543}
+  - {x: 0.0075185443, y: 0.024755517, z: -0.03207373}
+  - {x: 0.025426235, y: 0.022677373, z: 0.01091035}
+  - {x: 0.020392738, y: 0.022223387, z: 0.030001033}
+  - {x: 0.070723526, y: 0.1522636, z: -0.08090938}
+  - {x: 0.07478457, y: 0.15257475, z: -0.07189298}
+  - {x: 0.03353088, y: 0.12643369, z: 0.03631972}
+  - {x: 0.042938937, y: 0.20083468, z: -0.053139273}
+  - {x: 0.033922814, y: 0.2002367, z: -0.003565553}
+  - {x: -0.074915625, y: -0.059587687, z: -0.05904021}
+  - {x: -0.08689538, y: -0.072792426, z: 0.012882369}
+  - {x: -0.032408968, y: -0.09341303, z: 0.091337726}
+  - {x: -0.116325416, y: 0.09957763, z: -0.07165608}
+  - {x: -0.12272987, y: 0.119311914, z: -0.047715064}
+  - {x: -0.014809856, y: 0.04468832, z: 0.14274868}
+  - {x: -0.11396116, y: 0.2940676, z: -0.031822816}
+  - {x: -0.1137242, y: 0.29421347, z: -0.021300096}
+  - {x: 0.00024757918, y: -0.047728386, z: -0.10639582}
+  - {x: 0.022365643, y: -0.09546511, z: 0.094100825}
+  - {x: -0.019976066, y: -0.09520452, z: 0.095001124}
+  - {x: -0.019880213, y: 0.11030349, z: -0.1307359}
+  - {x: -0.10803683, y: 0.29652187, z: -0.034156524}
+  - {x: -0.106516376, y: 0.29734206, z: -0.019886723}
+  - {x: 0.02620967, y: 0.18950984, z: 0.09422591}
+  - {x: 0.07377113, y: -0.058675118, z: -0.061199438}
+  - {x: 0.08637064, y: -0.07257778, z: 0.014859426}
+  - {x: 0.033567425, y: -0.093861125, z: 0.09204357}
+  - {x: 0.112825125, y: 0.09936528, z: -0.0745134}
+  - {x: 0.12289186, y: 0.12084666, z: 0.012293832}
+  - {x: 0.025631571, y: 0.083063535, z: 0.13186565}
+  - {x: 0.09957441, y: 0.18191224, z: -0.046788342}
+  - {x: 0.09981672, y: 0.18808433, z: -0.03275033}
+  - {x: 0.039231025, y: 0.18857343, z: 0.094451755}
+  - {x: -0.04779945, y: 0.16308554, z: -0.051896118}
+  - {x: -0.06328612, y: 0.16345769, z: 0.02270085}
+  - {x: -0.05331339, y: 0.17005733, z: 0.08098397}
+  - {x: -0.110813975, y: 0.31080097, z: -0.029412866}
+  - {x: -0.11888908, y: 0.2727357, z: -0.008077085}
+  - {x: -0.07389205, y: 0.30527833, z: 0.11436}
+  - {x: -0.09838874, y: 0.3457642, z: -0.024129689}
+  - {x: -0.10113929, y: 0.3614542, z: 0.014656223}
+  - {x: -0.069651, y: 0.3747799, z: 0.07894014}
+  - {x: 0.009613845, y: 0.1565371, z: -0.05895643}
+  - {x: 0.009238685, y: 0.14458622, z: -0.040846687}
+  - {x: -0.013964018, y: 0.18346147, z: 0.10612629}
+  - {x: 0.0046309866, y: 0.30044907, z: 0.15104657}
+  - {x: 0.012717621, y: 0.3979206, z: -0.010036593}
+  - {x: 0.0036847405, y: 0.41640744, z: 0.07138459}
+  - {x: -0.02283635, y: 0.38149476, z: 0.11241443}
+  - {x: 0.033207804, y: 0.15766814, z: -0.051076815}
+  - {x: 0.075553335, y: 0.18011478, z: 0.026197754}
+  - {x: 0.03974192, y: 0.16327246, z: 0.0801086}
+  - {x: 0.113982745, y: 0.29272327, z: -0.031351693}
+  - {x: 0.120846555, y: 0.29839534, z: -0.008822307}
+  - {x: 0.052197065, y: 0.29652202, z: 0.14207949}
+  - {x: 0.10720807, y: 0.33079258, z: -0.026232384}
+  - {x: 0.11279461, y: 0.34639022, z: 0.012981296}
+  - {x: 0.05190426, y: 0.37504438, z: 0.10540384}
+  - {x: -0.03320793, y: 0.15766817, z: -0.05107657}
+  - {x: -0.075553335, y: 0.18011482, z: 0.026197992}
+  - {x: -0.03974192, y: 0.16327249, z: 0.08010884}
+  - {x: -0.113982625, y: 0.2927233, z: -0.031351447}
+  - {x: -0.12084657, y: 0.29839534, z: -0.008822069}
+  - {x: -0.052197065, y: 0.29652202, z: 0.14207949}
+  - {x: -0.10720809, y: 0.33079258, z: -0.026232146}
+  - {x: -0.11279449, y: 0.3463902, z: 0.012981541}
+  - {x: -0.05190423, y: 0.37504435, z: 0.10540384}
+  - {x: -0.0096139675, y: 0.15653712, z: -0.058956187}
+  - {x: -0.009238803, y: 0.14458624, z: -0.04084658}
+  - {x: 0.013964018, y: 0.1834615, z: 0.10612629}
+  - {x: -0.0046309866, y: 0.30044907, z: 0.15104657}
+  - {x: -0.012717625, y: 0.39792058, z: -0.010036353}
+  - {x: -0.0036847442, y: 0.41640744, z: 0.07138482}
+  - {x: 0.02283635, y: 0.38149476, z: 0.11241443}
+  - {x: 0.047799446, y: 0.16308556, z: -0.051895875}
+  - {x: 0.06328612, y: 0.16345772, z: 0.022701092}
+  - {x: 0.053313375, y: 0.17005736, z: 0.080984205}
+  - {x: 0.11081396, y: 0.31080097, z: -0.029412627}
+  - {x: 0.11888906, y: 0.2727357, z: -0.008076847}
+  - {x: 0.07389205, y: 0.30527833, z: 0.11436}
+  - {x: 0.09838874, y: 0.34576416, z: -0.02412945}
+  - {x: 0.10113929, y: 0.36145416, z: 0.014656462}
+  - {x: 0.069650985, y: 0.37477985, z: 0.07894038}
+  - {x: -0.11371475, y: -0.08622813, z: -0.16568956}
+  - {x: -0.16944239, y: -0.09894764, z: -0.018056616}
+  - {x: -0.13381673, y: -0.08221207, z: 0.1422323}
+  - {x: -0.09843779, y: -0.013170749, z: -0.19837187}
+  - {x: -0.20435618, y: -0.02824974, z: -0.017948264}
+  - {x: -0.102468476, y: 0.011835009, z: 0.19560598}
+  - {x: -0.13874178, y: 0.15617463, z: -0.111288786}
+  - {x: -0.16402592, y: 0.17010723, z: 0.020065889}
+  - {x: -0.12993963, y: 0.15916657, z: 0.12386856}
+  - {x: -0.11358764, y: -0.120035164, z: 0.009529486}
+  - {x: 0.116485655, y: -0.08271489, z: 0.15870237}
+  - {x: -0.028637294, y: 0.106050454, z: -0.19876349}
+  - {x: -0.097583145, y: -0.03216526, z: 0.19954048}
+  - {x: 0.017619751, y: 0.1542289, z: -0.16851997}
+  - {x: -0.10725345, y: 0.17822169, z: -0.017101899}
+  - {x: 0.018260365, y: 0.16245508, z: 0.16902766}
+  - {x: 0.11751529, y: -0.08294892, z: -0.16438708}
+  - {x: 0.17031747, y: -0.10013091, z: 0.018479362}
+  - {x: 0.12015065, y: -0.07304511, z: 0.16586757}
+  - {x: 0.10449017, y: -0.01975301, z: -0.19467197}
+  - {x: 0.20477642, y: -0.027408242, z: -0.018299574}
+  - {x: 0.105796956, y: -0.026878804, z: 0.19644581}
+  - {x: 0.11758789, y: 0.1593034, z: -0.13425398}
+  - {x: 0.16620989, y: 0.16726182, z: -0.018137708}
+  - {x: 0.1335745, y: 0.16425228, z: 0.11634538}
+  - {x: -0.09651309, y: -0.08477238, z: -0.37977523}
+  - {x: -0.112187564, y: -0.081496306, z: -0.28107587}
+  - {x: -0.098423764, y: -0.07247856, z: -0.24924766}
+  - {x: -0.11975574, y: -0.025939735, z: -0.39681774}
+  - {x: -0.15877207, y: 0.04239522, z: -0.33421484}
+  - {x: -0.112243965, y: 0.25572273, z: -0.22408757}
+  - {x: -0.0985172, y: 0.32028076, z: -0.3624626}
+  - {x: -0.11232634, y: 0.31457993, z: -0.34425262}
+  - {x: -0.09989075, y: 0.31202573, z: -0.24513398}
+  - {x: 0.09118895, y: -0.08659774, z: -0.37908924}
+  - {x: -0.09469189, y: -0.09475463, z: -0.28395215}
+  - {x: 0.063202865, y: -0.077256285, z: -0.25322604}
+  - {x: -0.040615577, y: 0.06344639, z: -0.42770258}
+  - {x: -0.03793259, y: 0.17106618, z: -0.20203103}
+  - {x: -0.09250601, y: 0.29240778, z: -0.39137155}
+  - {x: 0.064002216, y: 0.3245267, z: -0.3435396}
+  - {x: 0.06402309, y: 0.31745768, z: -0.25016522}
+  - {x: 0.09731353, y: -0.074983835, z: -0.39036188}
+  - {x: 0.11111726, y: -0.082577504, z: -0.2823734}
+  - {x: 0.09835117, y: -0.076089926, z: -0.252567}
+  - {x: 0.11561477, y: 0.05320727, z: -0.40392455}
+  - {x: 0.15859891, y: -0.028639253, z: -0.30626494}
+  - {x: 0.11202318, y: 0.25580898, z: -0.224853}
+  - {x: 0.09917866, y: 0.3214559, z: -0.35818824}
+  - {x: 0.11212046, y: 0.3143259, z: -0.34341657}
+  - {x: 0.10021592, y: 0.31019098, z: -0.24698207}
+  - {x: -0.023390425, y: -0.016837321, z: -0.029693747}
+  - {x: -0.025723565, y: -0.0314275, z: 0.07327913}
+  - {x: -0.057217967, y: 0.2166235, z: -0.08505696}
+  - {x: -0.020062083, y: 0.046353087, z: 0.09274733}
+  - {x: -0.019215941, y: 0.56382716, z: -0.04842216}
+  - {x: -0.031246962, y: 0.57091963, z: -0.016286219}
+  - {x: -0.019561166, y: 0.56786746, z: 0.022893466}
+  - {x: -0.0063853217, y: -0.022051826, z: -0.027895244}
+  - {x: -0.020774648, y: -0.03395067, z: 0.0031241763}
+  - {x: 0.014150712, y: -0.03330135, z: 0.08081734}
+  - {x: -0.012735464, y: 0.2228651, z: -0.11652147}
+  - {x: -0.016422952, y: 0.0011333529, z: 0.09301772}
+  - {x: 0.0037508828, y: 0.5679361, z: -0.045020115}
+  - {x: 0.019410705, y: 0.58372283, z: -0.00513432}
+  - {x: 0.021423534, y: -0.029848525, z: -0.016747184}
+  - {x: 0.025612848, y: -0.03120794, z: 0.072594106}
+  - {x: 0.052430596, y: 0.21328263, z: -0.089371786}
+  - {x: 0.057937745, y: 0.20449717, z: -0.08234007}
+  - {x: 0.01927522, y: 0.050249152, z: 0.09186755}
+  - {x: 0.020144157, y: 0.5779689, z: -0.03242965}
+  - {x: 0.021063909, y: 0.568452, z: 0.022241404}
+  - {x: -0.021423548, y: -0.029848525, z: -0.016747184}
+  - {x: -0.025612863, y: -0.03120794, z: 0.072594106}
+  - {x: -0.05243061, y: 0.21328263, z: -0.089371786}
+  - {x: -0.05793776, y: 0.20449717, z: -0.08234007}
+  - {x: -0.019275235, y: 0.050249152, z: 0.09186755}
+  - {x: -0.020144172, y: 0.5779689, z: -0.03242965}
+  - {x: -0.01941072, y: 0.58372283, z: -0.00513432}
+  - {x: -0.021063924, y: 0.568452, z: 0.022241404}
+  - {x: 0.006385307, y: -0.022051826, z: -0.027895244}
+  - {x: 0.020774633, y: -0.03395067, z: 0.0031241763}
+  - {x: -0.014150727, y: -0.03330135, z: 0.08081734}
+  - {x: 0.012735449, y: 0.2228651, z: -0.11652147}
+  - {x: 0.016422937, y: 0.0011333529, z: 0.09301772}
+  - {x: -0.0037508977, y: 0.5679361, z: -0.045020115}
+  - {x: 0.019561151, y: 0.56786746, z: 0.022893466}
+  - {x: 0.02339041, y: -0.016837321, z: -0.029693747}
+  - {x: 0.02572355, y: -0.0314275, z: 0.07327913}
+  - {x: 0.057217952, y: 0.2166235, z: -0.08505696}
+  - {x: 0.020062068, y: 0.046353087, z: 0.09274733}
+  - {x: 0.019215927, y: 0.56382716, z: -0.04842216}
+  - {x: 0.031246947, y: 0.57091963, z: -0.016286219}
+  - {x: -0.120734334, y: -0.046796497, z: -0.049111336}
+  - {x: -0.13117291, y: -0.03756703, z: -0.045085017}
+  - {x: -0.05236763, y: -0.07668548, z: 0.048185937}
+  - {x: -0.22359844, y: 0.85567176, z: 0.014778055}
+  - {x: -0.22422826, y: 0.8574038, z: 0.029145516}
+  - {x: -0.21424703, y: 0.8700874, z: 0.006136316}
+  - {x: -0.2175758, y: 0.87286776, z: 0.013805829}
+  - {x: -0.21369873, y: 0.8751222, z: 0.031590175}
+  - {x: -0.039565444, y: -0.08866436, z: -0.02283445}
+  - {x: -0.030544134, y: -0.08961006, z: 0.03058514}
+  - {x: -0.042790562, y: -0.08276374, z: 0.04574175}
+  - {x: -0.049870104, y: 0.029110514, z: -0.08775972}
+  - {x: -0.031561356, y: 0.029038474, z: 0.09593414}
+  - {x: -0.092782386, y: 0.9077417, z: -0.01775921}
+  - {x: -0.090217635, y: 0.9079935, z: 0.00888364}
+  - {x: -0.1192434, y: 0.9051625, z: 0.03838334}
+  - {x: 0.056034446, y: -0.044732068, z: -0.034998406}
+  - {x: 0.0559514, y: -0.053491373, z: 0.010553082}
+  - {x: 0.05400552, y: -0.052573286, z: 0.02308853}
+  - {x: 0.0480633, y: 0.03965464, z: -0.06823728}
+  - {x: 0.06627601, y: -0.036025107, z: 0.010139075}
+  - {x: 0.037423108, y: 0.027923234, z: 0.060655784}
+  - {x: 0.0051864013, y: 0.8914159, z: -0.00998788}
+  - {x: 0.018129036, y: 0.88204956, z: 0.0053466232}
+  - {x: 0.0023085226, y: 0.88970244, z: 0.014422203}
+  - {x: -0.056034394, y: -0.04473206, z: -0.034998402}
+  - {x: -0.055951335, y: -0.05349137, z: 0.010552971}
+  - {x: -0.054005455, y: -0.05257328, z: 0.023088418}
+  - {x: -0.048063252, y: 0.039654642, z: -0.06823728}
+  - {x: -0.06627597, y: -0.036024872, z: 0.0101389745}
+  - {x: -0.037423022, y: 0.027922995, z: 0.06065568}
+  - {x: -0.005186349, y: 0.89141566, z: -0.009987863}
+  - {x: -0.018128961, y: 0.8820492, z: 0.00534656}
+  - {x: -0.002308463, y: 0.8897022, z: 0.014422159}
+  - {x: 0.03956547, y: -0.088664114, z: -0.022834443}
+  - {x: 0.03054416, y: -0.08960982, z: 0.030585164}
+  - {x: 0.0427906, y: -0.08276349, z: 0.045741744}
+  - {x: 0.04987015, y: 0.02911052, z: -0.08775971}
+  - {x: 0.0315614, y: 0.029038478, z: 0.09593414}
+  - {x: 0.09278244, y: 0.9077415, z: -0.017759193}
+  - {x: 0.09021769, y: 0.90799326, z: 0.008883659}
+  - {x: 0.11924346, y: 0.90516216, z: 0.038383316}
+  - {x: 0.12073437, y: -0.04679626, z: -0.049111344}
+  - {x: 0.13117297, y: -0.037567258, z: -0.04508489}
+  - {x: 0.052367676, y: -0.076685235, z: 0.04818581}
+  - {x: 0.22359847, y: 0.8556715, z: 0.01477804}
+  - {x: 0.22422828, y: 0.8574036, z: 0.029145498}
+  - {x: 0.21424706, y: 0.87008715, z: 0.006136301}
+  - {x: 0.21757582, y: 0.8728675, z: 0.013805844}
+  - {x: 0.21369879, y: 0.87512195, z: 0.03159016}
+  - {x: -0.047225803, y: -0.037019797, z: -0.045193464}
+  - {x: -0.0550185, y: -0.053374946, z: 0.0031945887}
+  - {x: -0.046744198, y: -0.04765207, z: 0.032832842}
+  - {x: -0.035788625, y: 0.12799968, z: -0.106339455}
+  - {x: -0.08780846, y: 0.13923684, z: -0.020998612}
+  - {x: -0.035983324, y: 0.12998943, z: 0.10294113}
+  - {x: -0.025285974, y: 0.5579127, z: -0.03914892}
+  - {x: -0.028121874, y: 0.54985476, z: 0.024347484}
+  - {x: -0.007762596, y: -0.01856702, z: -0.07186097}
+  - {x: 0.026664644, y: -0.058686316, z: 0.010901492}
+  - {x: 0.014091492, y: -0.015644746, z: 0.073273376}
+  - {x: 0.025948077, y: 0.23971337, z: -0.1096873}
+  - {x: 0.031093925, y: 0.16467918, z: 0.10371279}
+  - {x: -0.018650636, y: 0.55360425, z: -0.046982765}
+  - {x: 0.021343812, y: 0.5497299, z: 0.024598062}
+  - {x: 0.046779215, y: -0.03373568, z: -0.04868892}
+  - {x: 0.04685525, y: -0.058304377, z: -0.009754134}
+  - {x: 0.046765976, y: -0.047559995, z: 0.03299961}
+  - {x: 0.038487077, y: 0.108999446, z: -0.10357514}
+  - {x: 0.08758884, y: 0.1492028, z: -0.020486139}
+  - {x: 0.038051277, y: 0.11670792, z: 0.100077696}
+  - {x: 0.024510339, y: 0.55658966, z: -0.0438378}
+  - {x: 0.028357983, y: 0.5492858, z: 0.024391957}
+  - {x: -0.046779215, y: -0.03373568, z: -0.04868892}
+  - {x: -0.04685525, y: -0.058304377, z: -0.009754134}
+  - {x: -0.046765976, y: -0.047559995, z: 0.03299961}
+  - {x: -0.038487077, y: 0.108999446, z: -0.10357526}
+  - {x: -0.08758884, y: 0.1492028, z: -0.020486139}
+  - {x: -0.038051277, y: 0.11670792, z: 0.100077696}
+  - {x: -0.024510339, y: 0.55658966, z: -0.0438378}
+  - {x: -0.028357983, y: 0.5492858, z: 0.024391957}
+  - {x: 0.007762596, y: -0.01856702, z: -0.07186109}
+  - {x: -0.026664644, y: -0.058686316, z: 0.010901492}
+  - {x: -0.014091492, y: -0.015644746, z: 0.073273376}
+  - {x: -0.025948077, y: 0.23971337, z: -0.1096873}
+  - {x: -0.031093925, y: 0.16467918, z: 0.10371279}
+  - {x: 0.018650636, y: 0.55360425, z: -0.046982765}
+  - {x: 0.025285974, y: 0.5579127, z: -0.03914898}
+  - {x: -0.021343812, y: 0.5497299, z: 0.024598062}
+  - {x: 0.047225803, y: -0.037019797, z: -0.045193464}
+  - {x: 0.0550185, y: -0.053374946, z: 0.0031945887}
+  - {x: 0.046744198, y: -0.04765207, z: 0.032832842}
+  - {x: 0.035788625, y: 0.12799968, z: -0.106339455}
+  - {x: 0.08780846, y: 0.13923684, z: -0.020998731}
+  - {x: 0.035983324, y: 0.12998943, z: 0.10294113}
+  - {x: 0.028121874, y: 0.54985476, z: 0.024347484}
+  - {x: -0.14223187, y: 0.06268905, z: -0.123184904}
+  - {x: -0.31032613, y: 0.17523445, z: 0.031698965}
+  - {x: -0.14233966, y: 0.051947687, z: 0.13070604}
+  - {x: -0.2957908, y: 0.22736514, z: -0.08584107}
+  - {x: -0.33097693, y: 0.22061583, z: -0.012023667}
+  - {x: -0.2940852, y: 0.20624653, z: 0.10745206}
+  - {x: -0.29582754, y: 0.27598578, z: -0.057874605}
+  - {x: -0.2812566, y: 0.31444427, z: -0.008289918}
+  - {x: -0.2940094, y: 0.27124932, z: 0.085070565}
+  - {x: 0.037979934, y: 0.020724587, z: -0.13811605}
+  - {x: 0.017059099, y: -0.006619881, z: 0.13492388}
+  - {x: 0.038892474, y: 0.1899353, z: -0.19868228}
+  - {x: -0.038831312, y: 0.16944312, z: 0.2167881}
+  - {x: 0.012630051, y: 0.4492241, z: -0.0040424094}
+  - {x: 0.016515957, y: 0.40227297, z: 0.1191479}
+  - {x: 0.1417567, y: 0.06421732, z: -0.12493002}
+  - {x: 0.16031812, y: 0.025472349, z: 0.056114595}
+  - {x: 0.1427798, y: 0.049698375, z: 0.12822348}
+  - {x: 0.29187414, y: 0.21117498, z: -0.08694754}
+  - {x: 0.33166477, y: 0.23776886, z: -0.010740505}
+  - {x: 0.29598746, y: 0.21672307, z: 0.10795572}
+  - {x: 0.29545745, y: 0.2768145, z: -0.05781968}
+  - {x: 0.28140706, y: 0.31401893, z: -0.008262487}
+  - {x: 0.29475456, y: 0.270447, z: 0.08517129}
+  - {x: -0.016688379, y: -0.047225036, z: -0.1455369}
+  - {x: -0.055497766, y: -0.039199743, z: -0.0891633}
+  - {x: -0.015054912, y: -0.045237903, z: 0.15061483}
+  - {x: -0.17454717, y: 0.14542983, z: -0.036126167}
+  - {x: -0.17425506, y: 0.1459987, z: 0.034944385}
+  - {x: -0.014622886, y: -0.040639196, z: -0.15282989}
+  - {x: 0.017364874, y: -0.05065251, z: 0.14011332}
+  - {x: 0.019174293, y: 0.0054530804, z: -0.15770197}
+  - {x: 0.019190237, y: 0.0021789076, z: 0.15776882}
+  - {x: 0.020999849, y: 0.14561923, z: -0.13293946}
+  - {x: 0.16129328, y: 0.1496117, z: -0.044127017}
+  - {x: 0.002143723, y: 0.14701344, z: 0.1328258}
+  - {x: 0.017271856, y: -0.048646607, z: -0.14328647}
+  - {x: 0.055588484, y: -0.038947854, z: -0.08802533}
+  - {x: 0.015739353, y: -0.041066293, z: 0.15183982}
+  - {x: 0.15567283, y: 0.13770662, z: -0.055122763}
+  - {x: 0.17494316, y: 0.14563762, z: 0.033754915}
+  - {x: 0.15426293, y: 0.13909446, z: 0.056491584}
+  - {x: -0.15790187, y: 0.002664432, z: -0.044982463}
+  - {x: -0.15835598, y: 0.0014340729, z: 0.045172304}
+  - {x: -0.077132836, y: 0.14982232, z: -0.09578496}
+  - {x: -0.11438043, y: 0.1497649, z: -0.05711752}
+  - {x: -0.113947906, y: 0.14966694, z: 0.057317555}
+  - {x: -0.0573673, y: 0.010221794, z: -0.108887345}
+  - {x: 0.013042264, y: 0.0001001209, z: 0.08238444}
+  - {x: 0.0570732, y: 0.010570422, z: 0.10816905}
+  - {x: 0.015945286, y: 0.14841339, z: -0.13482863}
+  - {x: -0.016729716, y: 0.14999631, z: 0.1350066}
+  - {x: 0.1148389, y: 0.01411818, z: -0.06395391}
+  - {x: 0.15852286, y: 0.0047216266, z: 0.044562668}
+  - {x: 0.154254, y: 0.047096133, z: -0.036991775}
+  - {x: 0.07654349, y: 0.14976034, z: -0.09599191}
+  - {x: 0.1271284, y: 0.13727582, z: -0.028987706}
+  - {x: 0.11444957, y: 0.14955178, z: 0.056440175}
+  - {x: 0.003348909, y: -0.06850385, z: -0.013181311}
+  - {x: -0.009883323, y: -0.06891368, z: 0.00050224}
+  - {x: -0.033201113, y: 0.34245646, z: -0.031247515}
+  - {x: -0.054214865, y: 0.3299057, z: 0.0046073035}
+  - {x: -0.032953583, y: 0.3415551, z: 0.031384807}
+  - {x: -0.046261206, y: 0.35667393, z: -0.011040338}
+  - {x: -0.04029479, y: 0.3674703, z: -0.0039319033}
+  - {x: -0.03919687, y: 0.36752838, z: 0.0094967885}
+  - {x: 0.002186143, y: -0.073257335, z: 0.003859191}
+  - {x: 0.008291566, y: -0.06666925, z: 0.013868706}
+  - {x: -0.005815897, y: 0.15728097, z: -0.04372001}
+  - {x: -0.0021563387, y: 0.15312743, z: 0.045161363}
+  - {x: -0.013772382, y: 0.36279857, z: -0.031388175}
+  - {x: 0.0031135995, y: 0.37835744, z: -0.0058182706}
+  - {x: -0.010399673, y: 0.36498266, z: 0.03121316}
+  - {x: 0.017926292, y: -0.06742393, z: -0.0044420753}
+  - {x: 0.03789887, y: 0.16370969, z: -0.033260234}
+  - {x: 0.057906836, y: 0.14230913, z: 0.008552653}
+  - {x: 0.036967672, y: 0.16382939, z: 0.03384127}
+  - {x: 0.016281007, y: 0.3617188, z: -0.031526703}
+  - {x: 0.038987752, y: 0.35815632, z: 0.0074158814}
+  - {x: 0.022463737, y: 0.35756302, z: 0.031541698}
+  - {x: -0.009883002, y: -0.068913594, z: -0.0005041025}
+  - {x: 0.0033492283, y: -0.06850375, z: 0.013179432}
+  - {x: -0.032953363, y: 0.34155512, z: -0.031386524}
+  - {x: -0.054214317, y: 0.32990575, z: -0.0046090167}
+  - {x: -0.03320091, y: 0.3424565, z: 0.031245796}
+  - {x: -0.03919658, y: 0.3675284, z: -0.009498508}
+  - {x: -0.040294494, y: 0.36747044, z: 0.0039301794}
+  - {x: -0.046260927, y: 0.35667408, z: 0.011038633}
+  - {x: 0.008291883, y: -0.06666916, z: -0.01387033}
+  - {x: 0.0021864627, y: -0.07325725, z: -0.0038610534}
+  - {x: -0.0021561086, y: 0.1531275, z: -0.045163028}
+  - {x: -0.0058156503, y: 0.15728106, z: 0.043718223}
+  - {x: -0.010399425, y: 0.36498272, z: -0.031214857}
+  - {x: 0.0031138957, y: 0.37835747, z: 0.0058165607}
+  - {x: -0.01377218, y: 0.36279863, z: 0.03138647}
+  - {x: 0.017926622, y: -0.067423835, z: 0.004440211}
+  - {x: 0.036967903, y: 0.16382943, z: -0.033843163}
+  - {x: 0.057907015, y: 0.14230917, z: -0.008554341}
+  - {x: 0.037899107, y: 0.16370974, z: 0.03325856}
+  - {x: 0.022463929, y: 0.35756308, z: -0.031543393}
+  - {x: 0.038988005, y: 0.35815638, z: -0.0074175713}
+  - {x: 0.01628119, y: 0.36171883, z: 0.031524997}
+  limb: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000
+--- !u!114 &4610028248962256293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9190939426819987053}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c000554d570cf764d9e3902cd52c24ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Dev.RigTestMotion
+  turnDegrees: 50
+  legSwingDegrees: 30
+  armDropDegrees: 65
+  speed: 1.2

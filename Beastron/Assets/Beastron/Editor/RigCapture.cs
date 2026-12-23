@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace Beastron.EditorTools
 {
-    /// <summary>Play-mode check of a rig test scene: renders the unit from the front and the back every few frames and logs the clip that was playing.</summary>
+    /// <summary>Play-mode check of a rig test scene: renders the unit from the front and the back every few frames and logs the clip that was playing,
+    /// the lowest point of the body and of a weapon with its own bone, and for a rifle its direction and how well both hands hold it.</summary>
     public static class RigCapture
     {
         static string dir; static int start, shots, total, every; static float size;
@@ -20,6 +21,25 @@ namespace Beastron.EditorTools
             return "recording " + total + " shots";
         }
 
+        static string Measure(Animator an)
+        {
+            var rifle = an.GetComponentInChildren<Beastron.Units.HeldRifle>();
+            float body = float.MaxValue, weapon = float.MaxValue;
+            var mesh = new Mesh();
+            foreach (var r in an.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                r.BakeMesh(mesh, true);
+                var m = r.transform.localToWorldMatrix; float low = float.MaxValue;
+                foreach (var v in mesh.vertices) low = Mathf.Min(low, m.MultiplyPoint3x4(v).y - an.transform.position.y);
+                if (rifle != null && System.Array.IndexOf(r.bones, rifle.transform) >= 0 && r.name.Contains(rifle.name)) weapon = Mathf.Min(weapon, low); else body = Mathf.Min(body, low);
+            }
+            Object.Destroy(mesh);
+            string s = $" body {body:F2}";
+            if (rifle == null) return s;
+            Vector3 b = an.transform.InverseTransformDirection(rifle.Barrel);
+            return s + $" weapon {weapon:F2} yaw {Mathf.Atan2(b.x, b.z) * Mathf.Rad2Deg:F0} pitch {Mathf.Asin(Mathf.Clamp(b.y, -1f, 1f)) * Mathf.Rad2Deg:F0} palm {rifle.PalmGap:F3} grip {rifle.GripSlip:F3}";
+        }
+
         static void Tick()
         {
             if (!EditorApplication.isPlaying) { EditorApplication.update -= Tick; return; }
@@ -29,7 +49,7 @@ namespace Beastron.EditorTools
                 shots = f / every;
                 var an = Object.FindFirstObjectByType<Animator>();
                 var clips = an.GetCurrentAnimatorClipInfo(0);
-                log.Append(shots + " " + (clips.Length > 0 ? clips[0].clip.name : "") + "\n");
+                log.Append(shots + " " + (clips.Length > 0 ? clips[0].clip.name : "") + Measure(an) + "\n");
                 Vector3 c = an.GetBoneTransform(HumanBodyBones.Hips).position;
                 var cam = Camera.main;
                 for (int k = 0; k < 2; k++)

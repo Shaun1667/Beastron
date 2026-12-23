@@ -1,6 +1,6 @@
 """fit_parts: small shape corrections applied to parts before rigging, from the "fit" section of rig_<Unit>.json (the game-ready .blend is not changed).
   {"type":"belt","body":..,"z":[lo,hi],"gap":m,"front_keep":f}   pull a loose ring onto the waist, angle by angle; front_keep = share of the front gap to keep (room for cloth)
-  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees}   shift (scale, turn about the vertical through center) a part
+  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees,"axis":"z"|"x"}   shift (scale, turn about the vertical or the arm line through center) a part
   {"type":"follow","axis":"z"|"x","shift":[[t,du,dv],...]}   slide each height by its own amount (u,v = x,y or y,z), to line a straight sleeve up with a bent limb
   {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder ("sphere":[x,y,z,r] too) off as a part of their own (later fits may name it) and close the holes;
         "drop":true instead of "part" throws the cut piece away
@@ -22,11 +22,12 @@
   {"type":"over","body":..,"axis":"z"|"x","center":[[t,u,v],...],"range":[lo,hi],"gap":m,"cap":r,"snug":bool}   push a ring, sleeve or skirt out until its inner side clears the body by `gap`,
         measured around the limb's centre line (t along the axis; u,v = x,y or y,z); snug = also pull it in; cap = largest body radius to believe
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
+  {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
-from mathutils import Vector
+from mathutils import Vector,Quaternion
 from mathutils.bvhtree import BVHTree
 def world(o): return np.array([o.matrix_world@v.co for v in o.data.vertices])
 def write(o,P):
@@ -58,7 +59,7 @@ def tail_root(o,c):
     t=np.clip(s/L,0,1); t=t*t*(3-2*t); k=c.get('taper',1)*(1-t)+t; ph=np.interp(s,g,phi); dx=(P[:,0]-cx)*k; dy=(P[:,1]-cy)*k; to=c['to']
     Q=np.stack([to[0]+dx,to[1]+np.interp(s,g,Y)+dy*np.cos(ph),to[2]-np.interp(s,g,Z)+dy*np.sin(ph)],1); write(o,Q); print('FIT tail_root',o.name,'z %.2f..%.2f y %.2f..%.2f'%(Q[:,2].min(),Q[:,2].max(),Q[:,1].min(),Q[:,1].max()),flush=True)
 def move(o,c):
-    P=world(o); k=c.get('scale',1); q=np.array(c.get('center',P.mean(0))); t=math.radians(c.get('turn',0)); R=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]]); write(o,(P-q)@R.T*k+q+np.array(c.get('d',[0,0,0]))); print('FIT move',o.name,flush=True)
+    P=world(o); k=c.get('scale',1); q=np.array(c.get('center',P.mean(0))); t=math.radians(c.get('turn',0)); R=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]]); R=np.roll(np.roll(R,1,0),1,1) if c.get('axis')=='x' else R; write(o,(P-q)@R.T*k+q+np.array(c.get('d',[0,0,0]))); print('FIT move',o.name,flush=True)
 def follow(o,c):
     P=world(o); a='xyz'.index(c['axis']); u,v=[i for i in range(3) if i!=a]; T=np.array(c['shift'],float); t=P[:,a].copy(); P[:,u]+=np.interp(t,T[:,0],T[:,1]); P[:,v]+=np.interp(t,T[:,0],T[:,2]); write(o,P); print('FIT follow',o.name,flush=True)
 def cut_inside(o,c):
@@ -127,6 +128,10 @@ def hold(o,c):
     k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
     def frame(a,e): a=np.array(a,float); a/=np.linalg.norm(a); e=np.array(e,float); e-=a*(e@a); e/=np.linalg.norm(e); return np.stack([a,e,np.cross(a,e)],1)
     R=frame(c['dir'],c['edge_to'])@frame(c['axis'],c['edge']).T; write(o,(((world(o)*k-np.array(c['grip']))@R.T)+np.array(c['to']))*k); print('FIT hold',o.name,flush=True)
+def thumb(o,c):
+    k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3); P=world(o)*k; b=np.array(c['at'],float); d=Vector(c['dir']).normalized(); q=d.rotation_difference(Vector(c['to']).normalized()); s=(P-b)@np.array(d); m=(s>0)&(np.linalg.norm(P-b-s[:,None]*np.array(d),axis=1)<c['r']); I=Quaternion()
+    for i in np.nonzero(m)[0]: P[i]=b+np.array(I.slerp(q,min(1,s[i]/c['blend']))@Vector(P[i]-b))
+    write(o,P*k); print('FIT thumb',o.name,'verts',int(m.sum()),flush=True)
 def split(o,c):
     import bmesh
     P=world(o)
@@ -209,6 +214,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join}
+    F={'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

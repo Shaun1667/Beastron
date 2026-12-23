@@ -159,6 +159,18 @@ namespace Beastron.EditorTools
                 log.AppendLine($"held bow {t.name} under {t.parent.name}");
             }
 
+            // a long gun with its own bone under the right hand is carried by both hands
+            var weapons = new System.Collections.Generic.List<Transform>();
+            foreach (var t in go.GetComponentsInChildren<Transform>())
+            {
+                if (t.name != "Railgun" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
+                t.gameObject.AddComponent<Beastron.Units.HeldRifle>().CaptureRest(animator);
+                weapons.Add(t);
+                log.AppendLine($"held rifle {t.name} under {t.parent.name}");
+            }
+            // so far only for units with a rifle; the others get it when their weapons are left out in the same way
+            if (weapons.Count > 0) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
+
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);

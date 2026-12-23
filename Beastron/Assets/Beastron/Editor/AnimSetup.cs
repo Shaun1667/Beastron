@@ -63,6 +63,10 @@ namespace Beastron.EditorTools
                 if (n.Contains("Death") || n.Contains("Dying")) s.tag = Beastron.Units.ShieldGuard.LooseTag;
                 if (n == "BowDraw" || n == "BowOverdraw") s.tag = Beastron.Units.HeldBow.DrawTag;
                 if (n == "BowRelease") s.tag = Beastron.Units.HeldBow.ReleaseTag;
+                // feet go where the clip puts them, also on legs of other proportions
+                if (n.StartsWith("Rifle")) s.iKOnFeet = true;
+                if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
+                if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
             for (int i = 0; i < states.Count; i++)
             {
@@ -73,6 +77,8 @@ namespace Beastron.EditorTools
                 // an arrow is let go at once, from the fully drawn pose
                 string next = order[(i + 1) % states.Count];
                 if (next == "BowRelease" || next == "BowOverdraw") { t.exitTime = 1f; t.duration = next == "BowRelease" ? 0.03f : 0.1f; }
+                // aim, shot and lowering follow each other from the held pose
+                if (next == "RifleFire" || next == "RifleLower") { t.exitTime = 1f; t.duration = 0.08f; }
             }
             sm.defaultState = states[0];
 
