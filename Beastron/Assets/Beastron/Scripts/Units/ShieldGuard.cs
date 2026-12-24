@@ -22,6 +22,9 @@ namespace Beastron.Units
         public float blendTime = 0.25f;
         [Tooltip("The lowest corner is kept this far above the unit's feet.")]
         public float groundGap = 0.03f;
+        [System.Serializable] public struct Ball { public Transform bone; public Vector3 center; public float radius; }
+        [Tooltip("The unit's own body as balls, each around a point in the space of a bone: the arm holds the shield in front of them. Empty = not looked after.")]
+        public Ball[] body = new Ball[0];
 
         [SerializeField, HideInInspector] Animator animator;
         [SerializeField, HideInInspector] Vector3 restPosition;       // in the hand
@@ -35,7 +38,7 @@ namespace Beastron.Units
         [Tooltip("How far the released shield is thrown forwards, so that the legs of the falling unit do not end up in it.")]
         public float throwDistance = 0.75f;
 
-        float freedom, loose, sinceDrop;
+        float freedom, loose, sinceDrop, ahead;
         bool dropped;
         Vector3 dropPoint;                // the lower edge when released, relative to the unit
         Quaternion dropRotation;
@@ -68,7 +71,7 @@ namespace Beastron.Units
             }
         }
 
-        void OnEnable() { freedom = steadyFreedom; loose = 0f; dropped = false; }
+        void OnEnable() { freedom = steadyFreedom; loose = 0f; ahead = 0f; dropped = false; }
 
         void LateUpdate()
         {
@@ -91,6 +94,15 @@ namespace Beastron.Units
             Quaternion wrist = Quaternion.FromToRotation(held * up, target * up);
             hand.rotation = Quaternion.RotateTowards(Quaternion.identity, wrist, maxWrist * (1f - loose)) * hand.rotation;
             transform.rotation = target;
+            if (body.Length > 0)
+            {
+                ahead = Mathf.MoveTowards(ahead, falling ? 0f : Buried(unit), 4f * unit.lossyScale.x * Time.deltaTime);
+                if (ahead > 0.001f && !falling)
+                {
+                    Reach(hand.parent.parent, hand.parent, hand, hand.position + target * Quaternion.Inverse(standRotation) * Vector3.forward * ahead);
+                    transform.rotation = target;
+                }
+            }
 
             if (falling && !dropped)
             {
@@ -108,6 +120,32 @@ namespace Beastron.Units
             }
             float below = groundGap * unit.lossyScale.y - lowest;
             if (below > 0f) transform.position += unit.up * below;
+        }
+
+        // How far the shield, taken as a disc, has to move the way it faces to be in front of the body.
+        float Buried(Transform unit)
+        {
+            float scale = unit.lossyScale.x, most = 0f, disc = Mathf.Min(box.extents.magnitude, Vector3.Scale(box.extents, up).magnitude) * transform.lossyScale.x;
+            Vector3 n = transform.rotation * Quaternion.Inverse(standRotation) * Vector3.forward;
+            foreach (var ball in body)
+            {
+                Vector3 d = transform.TransformPoint(box.center) - ball.bone.TransformPoint(ball.center);
+                float r = ball.radius * scale, along = Vector3.Dot(d, n), side = Mathf.Max(0f, (d - n * along).magnitude - disc);
+                if (side < r) most = Mathf.Max(most, Mathf.Sqrt(r * r - side * side) - along);
+            }
+            return Mathf.Min(most, 0.4f * scale);
+        }
+
+        // Bends the elbow and turns the upper arm so that the hand gets to a point; the hand keeps its rotation.
+        static void Reach(Transform upper, Transform lower, Transform hand, Vector3 target)
+        {
+            Quaternion keep = hand.rotation;
+            Vector3 u = upper.position - lower.position, v = hand.position - lower.position;
+            float a = u.magnitude, b = v.magnitude, d = Mathf.Clamp((target - upper.position).magnitude, Mathf.Abs(a - b) + 0.01f, (a + b) * 0.995f);
+            float bend = Mathf.Acos(Mathf.Clamp((a * a + b * b - d * d) / (2f * a * b), -1f, 1f)) * Mathf.Rad2Deg;
+            lower.rotation = Quaternion.AngleAxis(bend - Vector3.Angle(u, v), Vector3.Cross(u, v).normalized) * lower.rotation;
+            upper.rotation = Quaternion.FromToRotation(hand.position - upper.position, target - upper.position) * upper.rotation;
+            hand.rotation = keep;
         }
 
         // The middle of the lower edge, in the shield's own space.

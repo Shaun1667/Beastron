@@ -10,6 +10,8 @@
   body_chain (top level) a tail that is part of the body mesh: {"prefix","bone","points":[...],"y":[none,full],"z":[none,full]}
   body_chains (top level) several such chains (ears, a jaw of one bone): a list; each also takes "x":[none,full] and "half":[[point,normal,width],..] = only in front of these planes, fading in over `width`,
             and "island":{"seed":[x,y,z],"box":[[lo],[hi]]} = only the part of the surface that hangs together with the point nearest `seed` inside this box (a trunk close in front of the chest)
+  hard_body (top level) {"bone","y":[none,full],"z":[none,full],"x":[none,full] (leaves the elbows out),"color":{"min":f,"x":m,"z":[lo,hi]}}: a shell that is part of the body mesh and must not bend follows one bone: everything behind
+            the y ramp and above the z ramp, and the breast plate, told from the green skin by its texture colour (red over green, share of the brightness, above `min`)
   wing      a bat-like wing, left and right part, see "wings"
   wings (top level) {"parts":"<Name>_Wing","bone","arm":[shoulder,elbow,wrist],"fingers":[[knuckle,tip],..],"edge":[[..],..]}: left-hand points as [x,z], the depth is taken from the mesh. Bones Wing, WingFore and
             WingF<k>a, WingF<k>b per finger; the skin between them follows the nearest ones, the inner edge follows Wing
@@ -101,6 +103,20 @@ if 'body' in C:
     for v in body.data.vertices:
         for g in v.groups: BW[v.index,g.group]=g.weight
     BW/=BW.sum(1,keepdims=True)
+    if 'hard_body' in C:
+        c=C['hard_body']; f=smooth(BP[:,1],*c['y'])*smooth(BP[:,2],*c['z'])*smooth(np.abs(BP[:,0]),*c.get('x',[1e9,1e8])); E=np.array([e.vertices for e in body.data.edges]); deg=np.bincount(E.ravel(),minlength=len(BP)).clip(1)
+        def blur(q,n):
+            for _ in range(n): t=np.zeros(len(q)); np.add.at(t,E[:,0],q[E[:,1]]); np.add.at(t,E[:,1],q[E[:,0]]); q=.5*q+.5*t/deg
+            return q
+        if 'color' in c:
+            k=c['color']; im=[n.image for m in body.data.materials for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and 'color' in n.image.name.lower()][0]; tw,th=im.size; px=np.empty(tw*th*4,np.float32); im.pixels.foreach_get(px); px=px.reshape(th,tw,4)
+            uv=np.empty(len(body.data.loops)*2); body.data.uv_layers.active.data.foreach_get('uv',uv); uv=uv.reshape(-1,2); vi=np.empty(len(body.data.loops),int); body.data.loops.foreach_get('vertex_index',vi)
+            q=px[(uv[:,1]%1*th).astype(int)%th,(uv[:,0]%1*tw).astype(int)%tw,:3]; q=(q[:,0]-q[:,1])/(q.max(1)+1e-6); red=np.zeros(len(BP)); np.add.at(red,vi,q); red/=np.bincount(vi,minlength=len(BP)).clip(1)
+            p=(blur(red,2)>k['min'])&(np.abs(BP[:,0])<k['x'])&(BP[:,2]>k['z'][0])&(BP[:,2]<k['z'][1]); p=blur(p.astype(float),6)>.5; print('RIG breast plate verts',int(p.sum()),flush=True); f=np.maximum(f,p)
+        f=np.maximum(f,blur(f,3))[:,None]; one=np.zeros(len(names)); one[names.index(c['bone'])]=1; BW=BW*(1-f)+one*f; print('RIG hard body verts',int((f>.99).sum()),flush=True)
+        for g in body.vertex_groups:
+            g.remove(list(range(len(BP))))
+            for i in np.nonzero(BW[:,g.index]>1e-3)[0]: g.add([int(i)],float(BW[i,g.index]),'REPLACE')
     def polyline(P,pts):    # distance to a polyline and position along it, in bones
         best=np.full(len(P),1e9); pos=np.zeros(len(P))
         for k in range(len(pts)-1):

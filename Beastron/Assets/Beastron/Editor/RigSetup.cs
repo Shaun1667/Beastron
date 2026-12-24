@@ -22,6 +22,8 @@ namespace Beastron.EditorTools
         public static bool CalmCloth = false;
         /// <summary>Long animal feet under a high ankle: keeps the soles (and a fallen body and its tail) on the ground for units whose weapon has no bone of its own.</summary>
         public static bool LongFeet = false;
+        /// <summary>For a shield on the arm of a unit with a thick torso: centre (unit space) and radius (w) of a ball for the torso, which shield and forearms stay out of (the shield also out of pelvis, head and legs, sized after it); the shield also follows the arm more. w = 0: not used.</summary>
+        public static Vector4 Torso = Vector4.zero;
 
         /// <summary>Creates M_&lt;unit&gt; in &lt;unitFolder&gt;/Materials from a template material and the unit's three textures, copying the template textures' import settings.</summary>
         public static string SetupMaterial(string unit, string unitFolder, string templateMatPath)
@@ -159,7 +161,24 @@ namespace Beastron.EditorTools
             foreach (var t in go.GetComponentsInChildren<Transform>())
             {
                 if (t.name != "Shield" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
-                t.gameObject.AddComponent<Beastron.Units.ShieldGuard>().CaptureRest(animator);
+                var guard = t.gameObject.AddComponent<Beastron.Units.ShieldGuard>(); guard.CaptureRest(animator);
+                if (Torso.w > 0f)
+                {
+                    Vector3 middle = animator.GetBoneTransform(HumanBodyBones.UpperChest).InverseTransformPoint(go.transform.TransformPoint(Torso));
+                    var balls = new System.Collections.Generic.List<Beastron.Units.ShieldGuard.Ball>();
+                    void Ball(HumanBodyBones bone, Vector3 at, float r) { var b = animator.GetBoneTransform(bone); balls.Add(new Beastron.Units.ShieldGuard.Ball { bone = b, center = b.InverseTransformPoint(at), radius = r * Torso.w }); }
+                    Vector3 P(HumanBodyBones bone) => animator.GetBoneTransform(bone).position;
+                    Ball(HumanBodyBones.UpperChest, go.transform.TransformPoint(Torso), 1f);
+                    Ball(HumanBodyBones.Hips, P(HumanBodyBones.Hips), 0.85f);
+                    Ball(HumanBodyBones.Head, P(HumanBodyBones.Head) + (go.transform.up + go.transform.forward) * 0.1f, 0.56f);
+                    foreach (var (up, low, foot) in new[] { (HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot), (HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot) })
+                    {
+                        Ball(up, Vector3.Lerp(P(up), P(low), 0.5f), 0.4f); Ball(low, P(low), 0.38f); Ball(low, Vector3.Lerp(P(low), P(foot), 0.5f), 0.32f);
+                    }
+                    guard.body = balls.ToArray(); guard.steadyFreedom = 40f; guard.actionFreedom = 60f;
+                    var clear = animator.gameObject.AddComponent<Beastron.Units.ArmClear>();
+                    clear.armRadius = 0.11f; clear.legRadius = 0.16f; clear.chestCenter = middle; clear.chestRadius = Torso.w - 0.15f;   // it adds the arm's own 0.25
+                }
                 weapons.Add(t);
                 log.AppendLine($"shield guard {t.name} under {t.parent.name}");
             }

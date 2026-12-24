@@ -1,6 +1,6 @@
 """fit_parts: small shape corrections applied to parts before rigging, from the "fit" section of rig_<Unit>.json (the game-ready .blend is not changed).
   {"type":"belt","body":..,"z":[lo,hi],"gap":m,"front_keep":f}   pull a loose ring onto the waist, angle by angle; front_keep = share of the front gap to keep (room for cloth)
-  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees,"axis":"z"|"x"}   shift (scale, one factor or [x,y,z] after the turn, turn about the vertical or the arm line through center) a part
+  {"type":"move","d":[x,y,z],"scale":f,"center":[x,y,z],"turn":degrees,"axis":"z"|"x"|"y"}   shift (scale, one factor or [x,y,z] after the turn, turn about the vertical, the arm line or the front-back line through center) a part
   {"type":"mirror","axis":"y","at":m}   flip a part (a right hand modelled for the left arm); its faces are turned back outward
   {"type":"follow","axis":"z"|"x","shift":[[t,du,dv],...]}   slide each height by its own amount (u,v = x,y or y,z), to line a straight sleeve up with a bent limb
   {"type":"split","part":new name,"box":[[x,y,z],[x,y,z]] | "cyl":[x,y,rx,ry,z0,z1]}   cut the faces inside a box / upright cylinder ("sphere":[x,y,z,r] too) off as a part of their own (later fits may name it) and close the holes;
@@ -25,6 +25,7 @@
   {"type":"tail_root","to":[x,y,z],"angle":[root,rest],"bend":m,"taper":f}   seat a hanging tail's cut end at `to` inside the body and bend it back down over `bend` metres
   {"type":"over","body":..,"axis":"z"|"x","center":[[t,u,v],...],"range":[lo,hi],"gap":m,"cap":r,"snug":bool}   push a ring, sleeve or skirt out until its inner side clears the body by `gap`,
         measured around the limb's centre line (t along the axis; u,v = x,y or y,z); snug = also pull it in; cap = largest body radius to believe
+        "axis":"loop" + "at":[x,y,z] instead of center: a strap lying in a tilted plane of its own (bandolier) moves in that plane, away from the point `at`
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
   {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R; "both":true = both hands of a body)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
@@ -74,7 +75,7 @@ def tail_root(o,c):
     t=np.clip(s/L,0,1); t=t*t*(3-2*t); k=c.get('taper',1)*(1-t)+t; ph=np.interp(s,g,phi); dx=(P[:,0]-cx)*k; dy=(P[:,1]-cy)*k; to=c['to']
     Q=np.stack([to[0]+dx,to[1]+np.interp(s,g,Y)+dy*np.cos(ph),to[2]-np.interp(s,g,Z)+dy*np.sin(ph)],1); write(o,Q); print('FIT tail_root',o.name,'z %.2f..%.2f y %.2f..%.2f'%(Q[:,2].min(),Q[:,2].max(),Q[:,1].min(),Q[:,1].max()),flush=True)
 def move(o,c):
-    P=world(o); k=c.get('scale',1); q=np.array(c.get('center',P.mean(0))); t=math.radians(c.get('turn',0)); R=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]]); R=np.roll(np.roll(R,1,0),1,1) if c.get('axis')=='x' else R; write(o,(P-q)@R.T*k+q+np.array(c.get('d',[0,0,0]))); print('FIT move',o.name,flush=True)
+    P=world(o); k=c.get('scale',1); q=np.array(c.get('center',P.mean(0))); t=math.radians(c.get('turn',0)); R=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]]); R=np.roll(R,'zxy'.index(c.get('axis','z')),(0,1)); write(o,(P-q)@R.T*k+q+np.array(c.get('d',[0,0,0]))); print('FIT move',o.name,flush=True)
 def follow(o,c):
     P=world(o); a='xyz'.index(c['axis']); u,v=[i for i in range(3) if i!=a]; T=np.array(c['shift'],float); t=P[:,a].copy(); P[:,u]+=np.interp(t,T[:,0],T[:,1]); P[:,v]+=np.interp(t,T[:,0],T[:,2]); write(o,P); print('FIT follow',o.name,flush=True)
 def cut_inside(o,c):
@@ -120,6 +121,11 @@ def tuck(o,c):
             nr=max(h[3]-m,.2*r); deep=max(deep,r-nr); P[i]=q+(p-q)*nr/r; tot+=1
     write(o,P); print('FIT tuck',o.name,'under',c['under'],'verts',tot,'deepest %.3f'%deep,flush=True)
 def over(o,c):
+    if c['axis']=='loop':       # turn body and strap so that the plane of the strap is level, fit, turn back
+        b=bpy.data.objects[c['body']]; P=world(o); q=np.array(c['at'],float); n=np.linalg.svd(P-P.mean(0),full_matrices=False)[2][2]; n*=np.sign(n[2]) or 1
+        R=np.array(Vector(n).rotation_difference(Vector((0,0,1))).to_matrix()); B=world(b); keep=np.empty(len(B)*3,np.float32); b.data.vertices.foreach_get('co',keep)
+        write(b,(B-q)@R.T); T=(P-q)@R.T; write(o,T); z=T[:,2]; over(o,{**c,'axis':'z','center':[[-1,0,0],[1,0,0]],'range':[float(np.percentile(z,8)),float(np.percentile(z,92))]})
+        write(o,world(o)@R+q); b.data.vertices.foreach_set('co',keep); b.data.update(); print('FIT loop normal',n.round(2).tolist(),flush=True); return
     B,K=tree(bpy.data.objects[c['body']]),tree(o); P=world(o); ax='xyz'.index(c['axis']); u,v=[i for i in range(3) if i!=ax]; cl=np.array(c['center'],float); cap=c.get('cap',9); lo,hi=c.get('range',[P[:,ax].min()+.004,P[:,ax].max()-.004])
     cen=lambda t:(np.interp(t,cl[:,0],cl[:,1]),np.interp(t,cl[:,0],cl[:,2])); nt,na=c.get('grid',[14,48]); T=np.linspace(lo,hi,nt); S=np.full((nt,na),np.nan)
     for i,t in enumerate(T):
@@ -187,7 +193,7 @@ def plug(o,c):
         for l in g.loops: l[lay].uv=info[V.index(l.vert)][0]
     bm.to_mesh(me); bm.free(); me.update(); U=np.array([i[0] for i in info]); print('FIT plug',o.name,'level %.3f (%.3f..%.3f) uv size %s'%(z,min(top),max(top),np.ptp(U,axis=0).round(3)),flush=True)
 def curl(o,c):
-    P=world(o); x0,z0,R=c['x'],c['z'],c['r']; mx=math.radians(c.get('max',170)); s=np.abs(P[:,0])-x0; m=(s>0)&(np.abs(P[:,2]-z0)<.12); s=s[m]; h=P[m,2]-z0; t=np.minimum(s/R,mx); rest=s-t*R; h=np.maximum(h,-R*.6)
+    P=world(o); x0,z0,R=c['x'],c['z'],c['r']; mx=math.radians(c.get('max',170)); s=np.abs(P[:,0])-x0; m=(s>0)&(np.abs(P[:,2]-z0)<c.get('h',.12)); s=s[m]; h=P[m,2]-z0; t=np.minimum(s/R,mx); rest=s-t*R; h=np.maximum(h,-R*.6)
     P[m,0]=np.sign(P[m,0])*(x0+(R+h)*np.sin(t)+rest*np.cos(t)); P[m,2]=z0-R+(R+h)*np.cos(t)-rest*np.sin(t); write(o,P); print('FIT curl',o.name,'verts',int(m.sum()),'most %.0f deg'%math.degrees(t.max()),flush=True)
 def hold(o,c):
     k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
