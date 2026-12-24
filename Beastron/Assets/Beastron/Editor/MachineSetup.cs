@@ -13,6 +13,7 @@ namespace Beastron.EditorTools
     /// or "Head" and "Abdomen" for a spider that stabs with its front legs,
     /// or "Yaw", "Head" and "LeftBarrel"/"RightBarrel" for a turret that stands on its legs.
     /// A tank has no legs but "Chassis" and belt links "LeftBelt00"... (see track_belt.py), and may have "Boom", "Drill" and "Cupola".
+    /// A totem has "Bear", "Wolf", "Ram", "BandLow", "BandMid", "LeftHorn" and "LeftCharm1".
     /// A drone has "LeftRotorFront" and "LeftBladeFront" (and Right, Back), "LeftGun" with "LeftBarrel", and "Eye".
     /// </summary>
     public static class MachineSetup
@@ -34,6 +35,7 @@ namespace Beastron.EditorTools
             var bones = go.GetComponentsInChildren<Transform>().Where(t => t.GetComponent<Renderer>() == null).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
 
             if (bones.ContainsKey("LeftBelt00")) { Tank(go, bones, log); return Save(go, prefabPath, scenePath, log); }
+            if (bones.ContainsKey("Ram") && bones.ContainsKey("BandLow")) { Totem(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("LeftRotorFront")) { Drone(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             var walker = go.AddComponent<LegWalker>(); var legs = new List<LegWalker.Leg>();
             // neighbouring legs step in turn, the ones opposite each other in different groups: diagonal pairs with four legs, tripods with six
@@ -87,6 +89,31 @@ namespace Beastron.EditorTools
             var tip = Vertices(go, bones["Drill"]).OrderByDescending(v => v.z).First();
             go.AddComponent<DrillRam>().CaptureRest(drive, bones["Boom"], bones["Drill"], bones["Cupola"], bones.Values.Where(b => b.name.Contains("Exhaust")).ToArray(), tip);
             log.AppendLine($"drill, point at {tip}");
+        }
+
+        static void Totem(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
+        {
+            var ram = bones["Ram"]; var horns = new[] { bones["LeftHorn"], bones["RightHorn"] };
+            var gem = Vertices(go, ram).OrderByDescending(v => v.z).First();        // the gem sticks out furthest
+            Vector3[] Hull(Transform joint, params Transform[] parts)
+            {
+                var all = parts.SelectMany(b => Vertices(go, b)).Select(p => go.transform.InverseTransformPoint(p) - go.transform.InverseTransformPoint(joint.position)).ToArray(); var far = new HashSet<Vector3>();
+                for (int e = -90; e <= 90; e += 15) for (int a = 0; a < 360; a += 15)
+                {
+                    Vector3 d = Quaternion.Euler(-e, a, 0f) * Vector3.forward, best = all[0]; float most = float.MinValue;
+                    foreach (var p in all) { float k = Vector3.Dot(p, d); if (k > most) { most = k; best = p; } }
+                    far.Add(best);
+                }
+                return far.ToArray();
+            }
+            var wolfHull = Hull(bones["Wolf"], bones["Wolf"]); var ramHull = Hull(ram, ram, horns[0], horns[1]);
+            go.AddComponent<TotemPole>().CaptureRest(bones["Body"], new[] { bones["Bear"], bones["Wolf"], ram }, horns, new[] { bones["BandLow"], bones["BandMid"] }, gem, wolfHull, ramHull);
+            foreach (var side in new[] { "Left", "Right" })
+            {
+                var c = bones[side + "Charm1"].gameObject.AddComponent<SpringChain>();      // hangs loosely: gravity does most of the work
+                c.stiffness = 12f; c.damping = 1.6f; c.gravity = 9.8f; c.falloff = 1f; c.maxAngle = 75f; c.ground = go.transform; c.radius = 0.11f;
+            }
+            log.AppendLine($"totem, gem {gem:F2}, {wolfHull.Length} + {ramHull.Length} contact points");
         }
 
         static void Drone(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
@@ -191,7 +218,7 @@ namespace Beastron.EditorTools
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
-            if (inst.GetComponent<RailTurret>() != null)
+            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null)
             {
                 GameObject Target(string name, Vector3 at)
                 {
@@ -218,6 +245,7 @@ namespace Beastron.EditorTools
             foreach (var cam in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Camera>()))
             {
                 cam.transform.position = new Vector3(2.6f, 1.9f, -4.2f); cam.transform.LookAt(new Vector3(0f, 0.8f, 0f));
+                if (inst.GetComponent<TotemPole>() != null) { cam.transform.position = new Vector3(3.4f, 3.2f, -6f); cam.transform.LookAt(new Vector3(0f, 1.8f, 0f)); }
                 if (inst.GetComponent<DroneFlight>() != null) { cam.transform.position = new Vector3(4.2f, 4.4f, -6.2f); cam.transform.LookAt(new Vector3(0f, 1.8f, 0f)); }
             }
             EditorSceneManager.SaveScene(scene, scenePath); EditorSceneManager.CloseScene(scene, true);

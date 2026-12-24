@@ -96,6 +96,12 @@ namespace Beastron.EditorTools
                 if (drone.target != null) for (int g = 0; g < 2; g++) d += $" off {Vector3.Cross(drone.Direction(g), drone.target.position - drone.Muzzle(g)).magnitude:F3}";
                 return d;
             }
+            if (m.TryGetComponent<Beastron.Units.TotemPole>(out var totem))
+            {
+                string t = $" low {low:F3} {lowest} yaw {totem.Yaw:F0} charge {totem.Charge:F2} fold {totem.Fold:F2} shots {totem.Shots} pulses {totem.Pulses}";
+                if (totem.target != null) t += $" off {Vector3.Angle(Vector3.ProjectOnPlane(totem.Direction, Vector3.up), Vector3.ProjectOnPlane(totem.target.position - m.transform.position, Vector3.up)):F1}";
+                return t;
+            }
             foreach (var l in m.GetComponent<Beastron.Units.LegWalker>().Legs) { miss = Mathf.Max(miss, (l.foot.position - l.at).magnitude); feet += l.swing < 1f ? "^" : "_"; }
             var arms = m.GetComponent<Beastron.Units.RepairArms>(); string s = $" low {low:F3} {lowest} belly {belly:F3} miss {miss:F3} feet {feet}";
             if (arms != null && arms.repairing) s += $" weld {(arms.TorchTip - m.transform.TransformPoint(arms.weldPoint)).magnitude:F3} hold {(arms.ClawTip - m.transform.TransformPoint(arms.holdPoint)).magnitude:F3}";

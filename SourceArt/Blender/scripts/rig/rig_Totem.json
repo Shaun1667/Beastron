@@ -1,0 +1,280 @@
+{
+ "unit": "Totem",
+ "stem": "BST_BS_UNIT_Totem",
+ "fit": {
+  "Totem_Bear": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.12,
+     0
+    ]
+   }
+  ],
+  "Totem_Wolf": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.135,
+     0
+    ]
+   }
+  ],
+  "Totem_Ram": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.14,
+     0
+    ]
+   }
+  ],
+  "Totem_Horn.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.05,
+     0
+    ]
+   }
+  ],
+  "Totem_Charm.L": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.055,
+     0
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Totem_CharmRing.L",
+    "half": [
+     [
+      [
+       0,
+       0,
+       2.58
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Totem_CharmFeather.L",
+    "half": [
+     [
+      [
+       0,
+       0,
+       2.27
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ]
+   }
+  ],
+  "Totem_Horn.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.05,
+     0
+    ]
+   }
+  ],
+  "Totem_Charm.R": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     -0.055,
+     0
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Totem_CharmRing.R",
+    "half": [
+     [
+      [
+       0,
+       0,
+       2.58
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Totem_CharmFeather.R",
+    "half": [
+     [
+      [
+       0,
+       0,
+       2.27
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.3
+   ]
+  },
+  "Bear": {
+   "parent": "Body",
+   "head": [
+    0,
+    0,
+    0.57
+   ],
+   "tail": [
+    0,
+    0,
+    1.4
+   ]
+  },
+  "Wolf": {
+   "parent": "Bear",
+   "head": [
+    0,
+    0,
+    1.46
+   ],
+   "tail": [
+    0,
+    0,
+    2.4
+   ]
+  },
+  "Ram": {
+   "parent": "Wolf",
+   "head": [
+    0,
+    0,
+    2.46
+   ],
+   "tail": [
+    0,
+    0,
+    3.5
+   ]
+  },
+  "BandLow": {
+   "parent": "Body",
+   "head": [
+    0,
+    0,
+    0.62
+   ],
+   "tail": [
+    0,
+    0,
+    0.72
+   ]
+  },
+  "BandMid": {
+   "parent": "Bear",
+   "head": [
+    0,
+    0,
+    1.465
+   ],
+   "tail": [
+    0,
+    0,
+    1.565
+   ]
+  },
+  "Horn.L": {
+   "parent": "Ram",
+   "head": [
+    0.22,
+    0,
+    2.6
+   ],
+   "tail": [
+    0.9,
+    0,
+    2.9
+   ]
+  },
+  "Charm1.L": {
+   "parent": "Horn.L",
+   "head": [
+    0.5,
+    0,
+    2.5
+   ],
+   "tail": [
+    0.5,
+    0,
+    2.27
+   ]
+  },
+  "Charm2.L": {
+   "parent": "Charm1.L",
+   "head": [
+    0.5,
+    0,
+    2.27
+   ],
+   "tail": [
+    0.5,
+    0,
+    2.04
+   ]
+  }
+ },
+ "parts": {
+  "Totem_StoneBase": "Body",
+  "Totem_Bear": "Bear",
+  "Totem_Wolf": "Wolf",
+  "Totem_Ram": "Ram",
+  "Totem_Band.03": "BandLow",
+  "Totem_Band": "BandMid",
+  "Totem_Band.02": "Ram",
+  "Totem_Horn.L": "Horn.L",
+  "Totem_CharmRing.L": "Horn.L",
+  "Totem_Charm.L": "Charm1.L",
+  "Totem_CharmFeather.L": "Charm2.L"
+ }
+}
