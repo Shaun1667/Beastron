@@ -229,6 +229,8 @@ namespace Beastron.EditorTools
             {
                 var flight = animator.gameObject.AddComponent<Beastron.Units.DragonFlight>(); flight.CaptureRest(animator);
                 if (ArmWings) { flight.armWings = true; flight.height = 1.3f; flight.beat = 1.15f; flight.fastBeat = 1.5f; flight.lean = 40f; flight.fastLean = 62f; }
+                // a small one (bat) beats faster, bobs less and strikes shorter
+                if (ArmWings && animator.GetBoneTransform(HumanBodyBones.Hips).position.y - go.transform.position.y < 0.7f) { flight.height = 1.0f; flight.bob *= 0.5f; flight.beat = 2.3f; flight.fastBeat = 3f; flight.strikeTime = 1.0f; flight.strikeReach = 0.5f; flight.strikeDrop = 0.3f; }
                 else if (!flight.HasJaw) { flight.feathered = true; flight.height = 1.2f; flight.bob = 0.09f; flight.beat = 1.6f; flight.fastBeat = 2.1f; flight.lean = 16f; flight.fastLean = 42f; }     // a winged warrior: smaller, quicker, more upright
                 // a warrior falls on the thick shoulders of the wings; a dragon's thin ones are left out
                 foreach (var root in new[] { wing, wing.parent.Find("RightWing") }) weapons.Add(!flight.feathered ? root : root.GetChild(0));
