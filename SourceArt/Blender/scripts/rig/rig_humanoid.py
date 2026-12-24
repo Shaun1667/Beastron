@@ -8,6 +8,7 @@
   skin      garments that bend with the body (sleeves): weights copied from the nearest body surface; below `hips_below` only Hips.
             optional "cloth": [zones] frees parts of it: {"z":[pinned,free],"xmin":,"xmax":,"ymin":,"max":0..1}; "calm": {"r":m,"k":f} damps it near the body chain
   body_chain (top level) a tail that is part of the body mesh: {"prefix","bone","points":[...],"y":[none,full],"z":[none,full]}
+            "also":{"x":..,"y":..,"z":..} = and everything inside these ramps too (a tail that curls round to the front), "r":[none,full] = only within this distance of the line of points
   body_chains (top level) several such chains (ears, a jaw of one bone): a list; each also takes "x":[none,full] and "half":[[point,normal,width],..] = only in front of these planes, fading in over `width`,
             and "island":{"seed":[x,y,z],"box":[[lo],[hi]]} = only the part of the surface that hangs together with the point nearest `seed` inside this box (a trunk close in front of the chest)
   hard_body (top level) {"bone","y":[none,full],"z":[none,full],"x":[none,full] (leaves the elbows out),"color":{"min":f,"x":m,"z":[lo,hi]}}: a shell that is part of the body mesh and must not bend follows one bone: everything behind
@@ -99,7 +100,7 @@ if 'body' in C:
         for k in range(n): ad.bones[f'{pre}{k+1}'].use_deform=True
     print('RIG body verts',len(W),'unweighted',int((W<1e-4).sum()),'groups',len(body.vertex_groups),flush=True)
     if (W<1e-4).any():      # automatic weights can miss loose pieces: give them the nearest bone
-        hb={b.name:(ar.matrix_world@b.head_local,ar.matrix_world@b.tail_local) for b in ad.bones}
+        hb={b.name:(ar.matrix_world@b.head_local,ar.matrix_world@b.tail_local) for b in ad.bones if b.name in body.vertex_groups}
         for i in np.nonzero(W<1e-4)[0]:
             p=body.matrix_world@body.data.vertices[i].co; best=min(hb,key=lambda n:((p-hb[n][0]).length+(p-hb[n][1]).length)); body.vertex_groups[best].add([int(i)],1.0,'REPLACE')
     BP=np.array([body.matrix_world@v.co for v in body.data.vertices]); names=[g.name for g in body.vertex_groups]; BW=np.zeros((len(BP),len(names)))
@@ -148,6 +149,12 @@ if 'body' in C:
         n=len(c['points'])-1; f=np.ones(len(BP))
         for i,ax in enumerate('xyz'):
             if ax in c: f*=smooth(BP[:,i],*c[ax])
+        if 'also' in c:
+            g=np.ones(len(BP))
+            for i,ax in enumerate('xyz'):
+                if ax in c['also']: g*=smooth(BP[:,i],*c['also'][ax])
+            f=np.maximum(f,g)
+        if 'r' in c: f*=smooth(polyline(BP,c['points'])[0],*c['r'])
         for q,m,wd in c.get('half',[]): m=np.array(m,float); f*=smooth((BP-np.array(q,float))@(m/np.linalg.norm(m)),-wd/2,wd/2)
         if 'island' in c:
             lo,hi=np.array(c['island']['box'],float); inb=((BP>=lo)&(BP<=hi)).all(1); link=[[] for _ in BP]
