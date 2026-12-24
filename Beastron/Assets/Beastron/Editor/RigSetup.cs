@@ -18,6 +18,8 @@ namespace Beastron.EditorTools
         public static float ColliderScale = 1f;
         /// <summary>The wings are the arms (wyvern, bat): skin wings without feathers on a lighter body.</summary>
         public static bool ArmWings;
+        /// <summary>A dragon on four legs: its arms are forelegs, clips for a person do not fit (see QuadBody).</summary>
+        public static bool Quadruped;
         /// <summary>Same for the torso alone, for slim units; 0 = use ColliderScale.</summary>
         public static float TorsoScale = 0f;
         /// <summary>Stiffer, more damped cloth with a finer solver step, for narrow panels that crumple in fast clips.</summary>
@@ -229,6 +231,7 @@ namespace Beastron.EditorTools
             {
                 var flight = animator.gameObject.AddComponent<Beastron.Units.DragonFlight>(); flight.CaptureRest(animator);
                 if (ArmWings) { flight.armWings = true; flight.height = 1.3f; flight.beat = 1.15f; flight.fastBeat = 1.5f; flight.lean = 40f; flight.fastLean = 62f; }
+                if (Quadruped) { flight.quadruped = true; flight.height = 1.7f; flight.bob = 0.16f; flight.beat = 0.9f; flight.fastBeat = 1.2f; flight.lean = 5f; flight.fastLean = 14f; flight.stroke = 38f; animator.gameObject.AddComponent<Beastron.Units.QuadBody>().CaptureRest(animator); }
                 // a small one (bat) beats faster, bobs less and strikes shorter
                 if (ArmWings && animator.GetBoneTransform(HumanBodyBones.Hips).position.y - go.transform.position.y < 0.7f) { flight.height = 1.0f; flight.bob *= 0.5f; flight.beat = 2.3f; flight.fastBeat = 3f; flight.strikeTime = 1.0f; flight.strikeReach = 0.5f; flight.strikeDrop = 0.3f; }
                 else if (!flight.HasJaw) { flight.feathered = true; flight.height = 1.2f; flight.bob = 0.09f; flight.beat = 1.6f; flight.fastBeat = 2.1f; flight.lean = 16f; flight.fastLean = 42f; }     // a winged warrior: smaller, quicker, more upright
@@ -237,9 +240,10 @@ namespace Beastron.EditorTools
                 foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>()) { tail.ground = go.transform; // stiff enough not to swing in time with the wing beats
                     tail.radius = ArmWings ? 0.12f : 0.24f; tail.stiffness = 420f; tail.falloff = 0.92f; tail.damping = 12f; tail.maxAngle = 9f;
                     // a tail of nine bones: what each bone lags behind adds up along the chain, so it is stiffer, drags less and settles (see SpringChain.settle)
-                    if (ArmWings) { tail.stiffness = 900f; tail.falloff = 0.95f; tail.damping = 4f; tail.settle = 45f; tail.maxAngle = 6f; } }
+                    if (ArmWings || Quadruped) { tail.stiffness = 900f; tail.falloff = 0.95f; tail.damping = 4f; tail.settle = 45f; tail.maxAngle = 6f; } }
                 // the thick root of the tail is part of the body that has to lie on the ground; only its thin end is left out
-                var thin = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Tail4"); if (thin != null) weapons.Add(thin);
+                // on four legs it lies on its belly: the whole tail finds the ground by itself (it would hold the hips up otherwise)
+                var thin = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == (Quadruped ? "Tail1" : "Tail4")); if (thin != null) weapons.Add(thin);
                 log.AppendLine($"wings under {wing.parent.name}");
             }
             // an armoured shoulder is there to ram with
