@@ -1,0 +1,497 @@
+fileFormatVersion: 2
+guid: aa6c3bf01aa9a2d4197cafecda395152
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hyena
+    second: {fileID: 2100000, guid: b256427134d69584ca11f9ba960951cf, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 1
+    materialSearch: 2
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftUpperLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightUpperLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftLowerLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightLowerLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Chest
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftUpperArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightUpperArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftLowerArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightLowerArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftToes
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightToes
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: UpperChest
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: BST_BS_UNIT_Hyena(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_ArmWrap.L
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_ArmWrap.R
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_Body
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_Dagger
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_Loincloth
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_Pouch.L
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_Pouch.R
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_Rig
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hips
+      parentName: Hyena_Rig
+      position: {x: -0, y: 0.04, z: 1.02}
+      rotation: {x: 0.65113086, y: 0, z: -0, w: 0.7589655}
+      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+    - name: Spine
+      parentName: Hips
+      position: {x: -0, y: 0.13152945, z: 0.000000014901161}
+      rotation: {x: 0.07625059, y: 0, z: -0, w: 0.99708873}
+      scale: {x: 1, y: 1, z: 0.9999999}
+    - name: Chest
+      parentName: Spine
+      position: {x: -0, y: 0.14999998, z: -0.0000000029802312}
+      rotation: {x: -0.03327792, y: 0, z: -0, w: 0.99944615}
+      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+    - name: UpperChest
+      parentName: Chest
+      position: {x: -0, y: 0.15033308, z: 0.0000000055879354}
+      rotation: {x: 0.03327793, y: 0, z: -0, w: 0.99944615}
+      scale: {x: 1, y: 0.99999994, z: 0.9999999}
+    - name: Neck
+      parentName: UpperChest
+      position: {x: -0, y: 0.23000003, z: -0.000000007450581}
+      rotation: {x: 0.2116997, y: 0, z: -0, w: 0.97733474}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: Head
+      parentName: Neck
+      position: {x: -0, y: 0.12083046, z: -0.000000018626451}
+      rotation: {x: -0.10608344, y: 0, z: -0, w: 0.9943572}
+      scale: {x: 1, y: 1, z: 1}
+    - name: EarL1
+      parentName: Head
+      position: {x: -0.1, y: 0.13977867, z: 0.031014752}
+      rotation: {x: -0.14402923, y: 0.22067149, z: 0.17785358, w: 0.94811803}
+      scale: {x: 1, y: 1, z: 1}
+    - name: EarL2
+      parentName: EarL1
+      position: {x: -0.000000033527613, y: 0.08732127, z: 0}
+      rotation: {x: 0.023680246, y: -0.07049601, z: -0.066587344, w: 0.99500537}
+      scale: {x: 1.0000001, y: 0.99999994, z: 1}
+    - name: EarR1
+      parentName: Head
+      position: {x: 0.1, y: 0.13977867, z: 0.031014752}
+      rotation: {x: -0.14402923, y: -0.22067149, z: -0.17785358, w: 0.94811803}
+      scale: {x: 1, y: 1, z: 1}
+    - name: EarR2
+      parentName: EarR1
+      position: {x: 0.000000033527613, y: 0.08732127, z: 0}
+      rotation: {x: 0.023680246, y: 0.07049601, z: 0.066587344, w: 0.99500537}
+      scale: {x: 1.0000001, y: 0.99999994, z: 1}
+    - name: LeftShoulder
+      parentName: UpperChest
+      position: {x: -0.05, y: 0.17000009, z: -0.010000013}
+      rotation: {x: -0.4355383, y: 0.48743218, z: 0.48743227, w: 0.5789007}
+      scale: {x: 0.9999999, y: 0.9999997, z: 1}
+    - name: LeftUpperArm
+      parentName: LeftShoulder
+      position: {x: 0.000000006519258, y: 0.17190114, z: 0.00000014249235}
+      rotation: {x: -0.09344628, y: 0.10445465, z: 0.052399285, w: 0.98874235}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: LeftLowerArm
+      parentName: LeftUpperArm
+      position: {x: 0.000000015133992, y: 0.33693483, z: 0.00000003608875}
+      rotation: {x: 0.017325096, y: 0.0072689876, z: 0.0018101335, w: 0.9998219}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHand
+      parentName: LeftLowerArm
+      position: {x: 0.000000018626451, y: 0.3154759, z: 0.000000052154064}
+      rotation: {x: -0.044889938, y: 0.06540557, z: -0.009836416, w: 0.9968}
+      scale: {x: 0.9999998, y: 0.99999976, z: 0.99999994}
+    - name: RightShoulder
+      parentName: UpperChest
+      position: {x: 0.05, y: 0.17000009, z: -0.010000013}
+      rotation: {x: -0.4355383, y: -0.48743218, z: -0.48743227, w: 0.5789007}
+      scale: {x: 0.9999999, y: 0.9999997, z: 1}
+    - name: RightUpperArm
+      parentName: RightShoulder
+      position: {x: -0.000000006519258, y: 0.17190114, z: 0.00000014249235}
+      rotation: {x: -0.09344628, y: -0.10445465, z: -0.052399285, w: 0.98874235}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: RightLowerArm
+      parentName: RightUpperArm
+      position: {x: -0.000000015133992, y: 0.33693483, z: 0.00000003608875}
+      rotation: {x: 0.017325096, y: -0.0072689876, z: -0.0018101335, w: 0.9998219}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHand
+      parentName: RightLowerArm
+      position: {x: -0.000000018626451, y: 0.3154759, z: 0.000000052154064}
+      rotation: {x: -0.044889938, y: -0.06540557, z: 0.009836416, w: 0.9968}
+      scale: {x: 0.9999998, y: 0.99999976, z: 0.99999994}
+    - name: LeftUpperLeg
+      parentName: Hips
+      position: {x: -0.12, y: -0.03953481, z: -0.0060822777}
+      rotation: {x: 0.9877149, y: -0.1017495, z: -0.11860007, w: 0.0006654148}
+      scale: {x: 1.0000025, y: 1, z: 1}
+    - name: LeftLowerLeg
+      parentName: LeftUpperLeg
+      position: {x: 0.000000013504177, y: 0.37343007, z: 0.000000014901161}
+      rotation: {x: 0.21799608, y: 0.05589176, z: -0.09330086, w: 0.9698705}
+      scale: {x: 0.9999999, y: 0.99999994, z: 0.99999994}
+    - name: LeftFoot
+      parentName: LeftLowerLeg
+      position: {x: -0.000000007450581, y: 0.43960202, z: 0.000000010244548}
+      rotation: {x: -0.601525, y: -0.0841697, z: 0.16327515, w: 0.77744734}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: LeftToes
+      parentName: LeftFoot
+      position: {x: -0.000000011175871, y: 0.31084564, z: 0.0000000121071935}
+      rotation: {x: -0.10747673, y: -0.3870239, z: 0.13046597, w: 0.90644354}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: RightUpperLeg
+      parentName: Hips
+      position: {x: 0.12, y: -0.03953481, z: -0.0060822777}
+      rotation: {x: 0.9877149, y: 0.1017495, z: 0.11860007, w: 0.0006654148}
+      scale: {x: 1.0000025, y: 1, z: 1}
+    - name: RightLowerLeg
+      parentName: RightUpperLeg
+      position: {x: -0.000000013504177, y: 0.37343007, z: 0.000000014901161}
+      rotation: {x: 0.21799608, y: -0.05589176, z: 0.09330086, w: 0.9698705}
+      scale: {x: 0.9999999, y: 0.99999994, z: 0.99999994}
+    - name: RightFoot
+      parentName: RightLowerLeg
+      position: {x: 0.000000007450581, y: 0.43960202, z: 0.000000010244548}
+      rotation: {x: -0.601525, y: 0.0841697, z: -0.16327515, w: 0.77744734}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: RightToes
+      parentName: RightFoot
+      position: {x: 0.000000011175871, y: 0.31084564, z: 0.0000000121071935}
+      rotation: {x: -0.10747673, y: 0.3870239, z: -0.13046597, w: 0.90644354}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: Tail1
+      parentName: Hips
+      position: {x: -0, y: 0.039534852, z: -0.12544718}
+      rotation: {x: 0.9086997, y: -0, z: 0, w: -0.41745046}
+      scale: {x: 1, y: 1, z: 1.0000002}
+    - name: Tail2
+      parentName: Tail1
+      position: {x: -0, y: 0.18439086, z: -0.000000029802322}
+      rotation: {x: -0.06859045, y: 0, z: -0, w: 0.9976449}
+      scale: {x: 1, y: 0.99999976, z: 0.9999999}
+    - name: Tail3
+      parentName: Tail2
+      position: {x: -0, y: 0.16643319, z: -0.000000029802322}
+      rotation: {x: 0.008332452, y: 0, z: -0, w: 0.9999653}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Tail4
+      parentName: Tail3
+      position: {x: -0, y: 0.14422208, z: 0}
+      rotation: {x: 0.13665476, y: 0, z: -0, w: 0.99061877}
+      scale: {x: 1, y: 0.99999994, z: 0.99999994}
+    - name: Hyena_Sash
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hyena_ShoulderWrap
+      parentName: BST_BS_UNIT_Hyena(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

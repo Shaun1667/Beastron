@@ -26,7 +26,7 @@
   {"type":"over","body":..,"axis":"z"|"x","center":[[t,u,v],...],"range":[lo,hi],"gap":m,"cap":r,"snug":bool}   push a ring, sleeve or skirt out until its inner side clears the body by `gap`,
         measured around the limb's centre line (t along the axis; u,v = x,y or y,z); snug = also pull it in; cap = largest body radius to believe
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
-  {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R)
+  {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R; "both":true = both hands of a body)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
   {"type":"tube","part":name,"start":..,"start_dir":..,"end":..,"end_dir":..,"length":m,"r":r,"rib":m,"pitch":m,"dark":[part,[x,y,z]],"glow":[part,[x,y,z]],"glowing":[[0..1,0..1],..]}   new part: a ribbed hose between two points,
         coloured like the given places; "glowing" stretches are smooth. Also gives the chain its "points"
@@ -193,8 +193,10 @@ def hold(o,c):
     k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
     def frame(a,e): a=np.array(a,float); a/=np.linalg.norm(a); e=np.array(e,float); e-=a*(e@a); e/=np.linalg.norm(e); return np.stack([a,e,np.cross(a,e)],1)
     R=frame(c['dir'],c['edge_to'])@frame(c['axis'],c['edge']).T; write(o,(((world(o)*k-np.array(c['grip']))@R.T)+np.array(c['to']))*k); print('FIT hold',o.name,flush=True)
-def thumb(o,c):
-    k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3); P=world(o)*k; b=np.array(c['at'],float); d=Vector(c['dir']).normalized(); q=d.rotation_difference(Vector(c['to']).normalized()); s=(P-b)@np.array(d); m=(s>0)&(np.linalg.norm(P-b-s[:,None]*np.array(d),axis=1)<c['r']); I=Quaternion()
+def thumb(o,c,k=None):
+    if c.get('both') and k is None: thumb(o,c,np.array([-1,1,1])); k=np.ones(3)
+    if k is None: k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
+    P=world(o)*k; b=np.array(c['at'],float); d=Vector(c['dir']).normalized(); q=d.rotation_difference(Vector(c['to']).normalized()); s=(P-b)@np.array(d); m=(s>0)&(np.linalg.norm(P-b-s[:,None]*np.array(d),axis=1)<c['r']); I=Quaternion()
     for i in np.nonzero(m)[0]: P[i]=b+np.array(I.slerp(q,min(1,s[i]/c['blend']))@Vector(P[i]-b))
     write(o,P*k); print('FIT thumb',o.name,'verts',int(m.sum()),flush=True)
 def split(o,c):
