@@ -13,6 +13,7 @@ namespace Beastron.EditorTools
     /// or "Head" and "Abdomen" for a spider that stabs with its front legs,
     /// or "Yaw", "Head" and "LeftBarrel"/"RightBarrel" for a turret that stands on its legs.
     /// A tank has no legs but "Chassis" and belt links "LeftBelt00"... (see track_belt.py), and may have "Boom", "Drill" and "Cupola".
+    /// A two-legged walker has one "LeftThigh" chain, "Torso", "LeftGun" with "LeftBarrel" and "LeftPod" (and Right).
     /// A totem has "Bear", "Wolf", "Ram", "BandLow", "BandMid", "LeftHorn" and "LeftCharm1".
     /// A drone has "LeftRotorFront" and "LeftBladeFront" (and Right, Back), "LeftGun" with "LeftBarrel", and "Eye".
     /// </summary>
@@ -45,6 +46,7 @@ namespace Beastron.EditorTools
                 foreach (var thigh in bones.Values.Where(b => b.name.StartsWith(side + "Thigh")).OrderByDescending(b => b.position.z))
                     legs.Add(new LegWalker.Leg { thigh = thigh, shin = thigh.GetChild(0), foot = thigh.GetChild(0).GetChild(0), group = i++ % 2 });
             }
+            walker.biped = legs.Count == 2;
             walker.CaptureRest(bones["Body"], legs.ToArray());
             foreach (var l in legs)
             {
@@ -67,6 +69,15 @@ namespace Beastron.EditorTools
                 walker.stride = 0.42f; walker.lift = 0.2f; walker.splay = 0.2f; walker.footLean = -28f; walker.deadLean = new Vector3(1.5f, 0f, -2f); walker.dropTime = 0.7f;
                 go.AddComponent<LegStab>().CaptureRest(walker, bones["Head"], bones["Abdomen"]);
                 log.AppendLine($"spider, drop {walker.drop:F3}");
+            }
+            if (bones.ContainsKey("Torso") && bones.ContainsKey("LeftGun"))
+            {
+                walker.stride = 0.5f; walker.lift = 0.14f; walker.minStepTime = 0.3f; walker.maxStepTime = 0.5f; walker.hitScale = 0.45f; walker.breathing = 0.004f;
+                walker.drop = 0.66f; walker.splay = 0.08f; walker.dropTime = 0.8f; walker.deadLean = new Vector3(9f, 0f, 4f);
+                var barrels = new[] { bones["LeftBarrel"], bones["RightBarrel"] };
+                var muzzles = barrels.Select(b => new Vector3(b.position.x, b.position.y, Vertices(go, b).Max(v => v.z))).ToArray();
+                go.AddComponent<WalkerGuns>().CaptureRest(bones["Torso"], new[] { bones["LeftGun"], bones["RightGun"] }, barrels, muzzles, new[] { bones["LeftPod"], bones["RightPod"] });
+                log.AppendLine($"biped walker, muzzles {muzzles[0]} {muzzles[1]}");
             }
             if (bones.ContainsKey("Yaw") && bones.ContainsKey("LeftBarrel"))
             {
@@ -218,7 +229,7 @@ namespace Beastron.EditorTools
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
-            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null)
+            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null)
             {
                 GameObject Target(string name, Vector3 at)
                 {

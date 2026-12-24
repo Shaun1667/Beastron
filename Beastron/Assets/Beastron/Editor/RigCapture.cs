@@ -104,6 +104,7 @@ namespace Beastron.EditorTools
             }
             foreach (var l in m.GetComponent<Beastron.Units.LegWalker>().Legs) { miss = Mathf.Max(miss, (l.foot.position - l.at).magnitude); feet += l.swing < 1f ? "^" : "_"; }
             var arms = m.GetComponent<Beastron.Units.RepairArms>(); string s = $" low {low:F3} {lowest} belly {belly:F3} miss {miss:F3} feet {feet}";
+            if (m.TryGetComponent<Beastron.Units.WalkerGuns>(out var wg)) s += $" yaw {wg.Yaw:F0} spin {wg.Spin:F2} shots {wg.Shots} missiles {wg.Missiles} off {wg.Off:F1}";
             if (arms != null && arms.repairing) s += $" weld {(arms.TorchTip - m.transform.TransformPoint(arms.weldPoint)).magnitude:F3} hold {(arms.ClawTip - m.transform.TransformPoint(arms.holdPoint)).magnitude:F3}";
             var stab = m.GetComponent<Beastron.Units.LegStab>();
             if (m.TryGetComponent<Beastron.Units.RailTurret>(out var gun))

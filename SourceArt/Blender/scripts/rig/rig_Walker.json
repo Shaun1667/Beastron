@@ -1,0 +1,123 @@
+{
+ "unit": "Walker",
+ "stem": "BST_RB_UNIT_Walker",
+ "fit": {},
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    1.25
+   ],
+   "tail": [
+    0,
+    0,
+    1.45
+   ]
+  },
+  "Thigh.L": {
+   "parent": "Body",
+   "head": [
+    0.31,
+    0,
+    1.3
+   ],
+   "tail": [
+    0.32,
+    0.01,
+    0.82
+   ]
+  },
+  "Shin.L": {
+   "parent": "Thigh.L",
+   "head": [
+    0.32,
+    0.01,
+    0.82
+   ],
+   "tail": [
+    0.33,
+    0,
+    0.19
+   ]
+  },
+  "Foot.L": {
+   "parent": "Shin.L",
+   "head": [
+    0.33,
+    0,
+    0.19
+   ],
+   "tail": [
+    0.33,
+    -0.2,
+    0.05
+   ]
+  },
+  "Torso": {
+   "parent": "Body",
+   "head": [
+    0,
+    -0.04,
+    1.47
+   ],
+   "tail": [
+    0,
+    -0.04,
+    1.9
+   ]
+  },
+  "Gun.L": {
+   "parent": "Torso",
+   "head": [
+    0.48,
+    0,
+    1.725
+   ],
+   "tail": [
+    0.48,
+    -0.23,
+    1.725
+   ]
+  },
+  "Barrel.L": {
+   "parent": "Gun.L",
+   "head": [
+    0.48,
+    -0.23,
+    1.725
+   ],
+   "tail": [
+    0.48,
+    -0.78,
+    1.725
+   ]
+  },
+  "Pod.L": {
+   "parent": "Torso",
+   "head": [
+    0.3,
+    0.1,
+    2.0
+   ],
+   "tail": [
+    0.3,
+    -0.19,
+    2.0
+   ]
+  }
+ },
+ "parts": {
+  "Walker_Hip": "Body",
+  "Walker_Thigh.L": "Thigh.L",
+  "Walker_Shin.L": "Shin.L",
+  "Walker_Foot.L": "Foot.L",
+  "Walker_Cockpit": "Torso",
+  "Walker_AmmoDrum.L": "Torso",
+  "Walker_AmmoBelt.L": "Torso",
+  "Walker_GunArm.L": "Gun.L",
+  "Walker_GatlingBarrel.L": "Barrel.L",
+  "Walker_MissilePod.L": "Pod.L"
+ }
+}

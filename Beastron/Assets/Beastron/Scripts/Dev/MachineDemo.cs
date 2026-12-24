@@ -23,7 +23,7 @@ namespace Beastron.Dev
         void Start() { startPosition = transform.position; startRotation = transform.rotation; Enter(); }
 
         bool Can(string state) => GetComponent<DroneFlight>() != null ? state != "Repair" && state != "Dig" && state != "Emerge" : GetComponent<RailTurret>() != null || GetComponent<TotemPole>() != null ? state != "Walk" && state != "Turn" && state != "Stop" && state != "Repair" && state != "Dig" && state != "Emerge"
-            : state == "AttackAir" || state == "Unfold" ? false : state == "Repair" ? GetComponent<RepairArms>() != null : state == "Attack" ? GetComponent<LegStab>() != null || GetComponent<DrillRam>() != null
+            : state == "AttackAir" ? GetComponent<WalkerGuns>() != null : state == "Unfold" ? false : state == "Repair" ? GetComponent<RepairArms>() != null : state == "Attack" ? GetComponent<WalkerGuns>() != null || GetComponent<LegStab>() != null || GetComponent<DrillRam>() != null
             : state != "Dig" && state != "Emerge" || GetComponent<DrillRam>() != null;
 
         void Enter()
@@ -47,6 +47,11 @@ namespace Beastron.Dev
             {
                 totem.folded = false; totem.target = State == "Attack" && block != null ? block.transform.GetChild(0) : State == "AttackAir" && airBlock != null ? airBlock.transform.GetChild(0) : null;
                 if (State == "Unfold") { totem.folded = true; totem.Plant(); }
+                if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
+            }
+            if (TryGetComponent<WalkerGuns>(out var guns))
+            {
+                guns.target = State == "Attack" && block != null ? block.transform.GetChild(0) : State == "AttackAir" && airBlock != null ? airBlock.transform.GetChild(0) : null; guns.missiles = State == "AttackAir";
                 if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
             }
             if (TryGetComponent<DroneFlight>(out var drone))

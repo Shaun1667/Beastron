@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Beastron.Units
 {
     /// <summary>
-    /// Walks a machine with four or more legs without animation clips. Feet stay planted on the ground and step in two alternating groups whenever the unit
+    /// Walks a machine with four or more legs, or with two legs under its hips (<see cref="biped"/>), without animation clips. Feet stay planted on the ground and step in two alternating groups whenever the unit
     /// has moved or turned away from them, so they never slide; just move the root transform. Also sways the body, jolts it on <see cref="Hit"/> and lets it drop when <see cref="dead"/>.
     /// </summary>
     [DefaultExecutionOrder(-10)]
@@ -40,6 +40,10 @@ namespace Beastron.Units
         public float breathing = 0.008f;
         [Tooltip("How strongly a blow shakes the body; less for heavy machines.")]
         public float hitScale = 1f;
+        [Tooltip("Two legs that hang straight down: the knees bend forwards and the body shifts over the standing foot. Set before CaptureRest.")]
+        public bool biped;
+        [Tooltip("For a biped: how far the hips sink so that the knees can bend, and how far they shift over the standing foot.")]
+        public float crouch = 0.06f, sway = 0.05f;
         /// <summary>Extra shift and lean of the body for attacks, in the root.</summary>
         [System.NonSerialized] public Vector3 bodyOffset, bodyTilt;
 
@@ -68,7 +72,7 @@ namespace Beastron.Units
                 l.hip = transform.InverseTransformPoint(l.thigh.position); l.ankle = transform.InverseTransformPoint(l.foot.position);
                 Vector3 knee = transform.InverseTransformPoint(l.shin.position);
                 l.thighDir = knee - l.hip; l.shinDir = l.ankle - knee; l.thighLength = l.thighDir.magnitude; l.shinLength = l.shinDir.magnitude;
-                l.side = Vector3.Cross(Vector3.up, Flat(l.ankle - l.hip)).normalized;
+                l.side = biped ? Vector3.right : Vector3.Cross(Vector3.up, Flat(l.ankle - l.hip)).normalized;
                 l.thighRest = inv * l.thigh.rotation; l.shinRest = inv * l.shin.rotation; l.footRest = inv * l.foot.rotation;
             }
         }
@@ -105,7 +109,7 @@ namespace Beastron.Units
             float speed = 0f; bool allDown = true; travel = Vector3.zero;
             foreach (var l in legs)
             {
-                Vector3 home = transform.TransformPoint(l.ankle + l.tip + Flat(l.ankle - l.hip).normalized * (splay * fall) - Lean(l) * l.tip);
+                Vector3 home = transform.TransformPoint(l.ankle + l.tip + (biped ? Vector3.right * Mathf.Sign(l.ankle.x) : Flat(l.ankle - l.hip).normalized) * (splay * fall) - Lean(l) * l.tip);
                 l.velocity = Vector3.Lerp(l.velocity, (home - l.home) / dt, 1f - Mathf.Exp(-14f * dt)); l.home = home;
                 speed = Mathf.Max(speed, l.velocity.magnitude); travel += l.velocity / legs.Length;
                 allDown &= l.swing >= 1f;
@@ -157,10 +161,11 @@ namespace Beastron.Units
 
         void MoveBody(float dt)
         {
-            Vector3 lean = Vector3.zero; float up = 0f;
+            Vector3 lean = Vector3.zero; float up = 0f, shift = 0f;
             foreach (var l in legs)
             {
                 float raised = l.swing < 1f ? Mathf.Sin(l.swing * Mathf.PI) / legs.Length : 0f;
+                if (biped) shift -= Mathf.Sign(l.ankle.x) * raised * 2f * sway;
                 up += raised; lean += new Vector3(l.ankle.z, 0f, -l.ankle.x).normalized * (raised * (l.group == 0 ? 1f : -1f));
             }
             Vector3 local = transform.InverseTransformDirection(travel);
@@ -169,7 +174,7 @@ namespace Beastron.Units
             tilt += tiltVelocity * dt; tiltVelocity += (170f * (goal * (1f - fall) - tilt) - 15f * tiltVelocity) * dt;
             float down = fall * fall; down -= 0.06f * Mathf.Sin(Mathf.Clamp01((fall - 0.75f) * 4f) * Mathf.PI);     // hits the ground and bounces a little
             float breath = Mathf.Sin(Time.time * 1.7f) * breathing * (1f - fall);
-            body.position = transform.TransformPoint(bodyRest + bodyOffset * (1f - fall) + jolt * (1f - 0.8f * fall) + Vector3.up * (up * 0.03f + breath - drop * down));
+            body.position = transform.TransformPoint(bodyRest + bodyOffset * (1f - fall) + jolt * (1f - 0.8f * fall) + Vector3.up * (up * 0.03f + breath - drop * down) + (biped ? (Vector3.right * shift + Vector3.down * crouch) * (1f - fall) : Vector3.zero));
             body.rotation = transform.rotation * Quaternion.Euler(tilt + bodyTilt * (1f - fall) + deadLean * down) * bodyRestRotation;
         }
 
@@ -179,6 +184,7 @@ namespace Beastron.Units
             float d = Mathf.Clamp(line.magnitude, Mathf.Abs(l.thighLength - l.shinLength) + 0.01f, l.thighLength + l.shinLength - 0.003f);
             Vector3 dir = line.normalized, side = Vector3.Cross(up, line).normalized;
             Vector3 out2 = Vector3.Cross(dir, side).normalized; if (Vector3.Dot(out2, up) < 0f) out2 = -out2;       // the knee points upwards
+            if (biped) { out2 = Vector3.ProjectOnPlane(transform.forward, dir).normalized; side = Vector3.Cross(out2, dir); }      // the knee points ahead
             float along = (d * d + l.thighLength * l.thighLength - l.shinLength * l.shinLength) / (2f * d);
             Vector3 knee = hip + dir * along + out2 * Mathf.Sqrt(Mathf.Max(0f, l.thighLength * l.thighLength - along * along));
             Vector3 ankle = hip + dir * d;
