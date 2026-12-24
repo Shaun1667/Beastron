@@ -103,6 +103,8 @@ namespace Beastron.EditorTools
                 if (totem.target != null) t += $" off {Vector3.Angle(Vector3.ProjectOnPlane(totem.Direction, Vector3.up), Vector3.ProjectOnPlane(totem.target.position - m.transform.position, Vector3.up)):F1}";
                 return t;
             }
+            if (m.TryGetComponent<Beastron.Units.WatchTower>(out var watch))
+                return $" low {low:F3} {lowest} lean {watch.Lean:F1} fold {watch.Fold:F2} shots {watch.Shots} muzzle {m.transform.InverseTransformPoint(watch.Muzzle):F2}";
             if (m.TryGetComponent<Beastron.Units.TowerGun>(out var tower))
             {
                 string t = $" low {low:F3} {lowest} yaw {tower.Yaw:F0} pitch {tower.Pitch:F1} slide {tower.Slide:F2} charge {tower.Charge:F2} fold {tower.Fold:F2} shots {tower.Shots}";

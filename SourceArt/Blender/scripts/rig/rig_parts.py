@@ -2,7 +2,7 @@
 Every part follows one bone (weight 1). Such units have no Mixamo clips; Unity moves them with scripts (LegWalker, RepairArms ...).
 Config: unit, fit {part: [ops]} (see fit_parts.py),
   bones  {name: {"parent": name or null, "head": [x,y,z], "tail": [x,y,z]}}  a name ending in .L is mirrored to .R as well (its parent too)
-  parts  {object: bone}  an object ending in .L also binds its .R counterpart
+  parts  {object: bone}  an object ending in .L also binds its .R counterpart; {object: [bones from the top down]} = a hanging strip that bends along them
   tracks [ ... ]   optional running belts, see track_belt.py
   cull [parts], poses, movers [parts]   optional: delete faces that can never be seen, see track_belt.cull
 Coordinates are those after the fit. In the FBX "Thigh.L" is called "LeftThigh".
@@ -19,7 +19,7 @@ for n,b in C['bones'].items():
     if n.endswith('.L'): m=lambda v:[-v[0],v[1],v[2]]; bones.append((sided(n),sided(b['parent']),m(b['head']),m(b['tail'])))
 for o,b in C['parts'].items():
     parts[o]=b
-    if o.endswith('.L'): parts[sided(o)]=sided(b)
+    if o.endswith('.L') and isinstance(b,str): parts[sided(o)]=sided(b)
 belts=[]
 for c in C.get('tracks',[]): b,p=track_belt.build(c); bones+=b; belts+=p
 if 'cull' in C: track_belt.cull(C['cull'],C.get('movers',[]),C.get('poses',[]))
@@ -29,7 +29,18 @@ for n,p,h,t in bones:
     if p: ad.edit_bones[n].parent=ad.edit_bones[p]
 bpy.ops.object.mode_set(mode='OBJECT')
 for n,b in parts.items():
-    o=bpy.data.objects[n]; assert b in ad.bones,b
+    o=bpy.data.objects[n]
+    if isinstance(b,list):      # a hanging strip (banner): bones from the top down, each takes over from the one above around its head
+        o.data.transform(o.matrix_world); o.parent=None; o.matrix_world=Matrix(); o.parent=ar
+        for g in list(o.vertex_groups): o.vertex_groups.remove(g)
+        G=[o.vertex_groups.new(name=x) for x in b]; H=[ad.bones[x].head_local.z for x in b]
+        for v in o.data.vertices:
+            w=[1.0]+[min(1.0,max(0.0,(H[i]-v.co.z)/(0.5*(H[i-1]-H[i]))+0.5)) for i in range(1,len(b))]
+            for i in range(len(b)):
+                x=w[i]*(1-w[i+1]) if i+1<len(b) else w[i]
+                if x>0: G[i].add([v.index],x,'REPLACE')
+        m=o.modifiers.new('Armature','ARMATURE'); m.object=ar; continue
+    assert b in ad.bones,b
     o.data.transform(o.matrix_world); o.parent=None; o.matrix_world=Matrix(); o.parent=ar
     for g in list(o.vertex_groups): o.vertex_groups.remove(g)
     o.vertex_groups.new(name=b).add(list(range(len(o.data.vertices))),1.0,'REPLACE'); m=o.modifiers.new('Armature','ARMATURE'); m.object=ar

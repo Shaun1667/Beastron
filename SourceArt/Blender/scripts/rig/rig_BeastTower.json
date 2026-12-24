@@ -1,0 +1,240 @@
+{
+ "unit": "BeastTower",
+ "stem": "BST_BS_BLDG_BeastTower",
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  "Frame": {
+   "parent": "Body",
+   "head": [
+    0,
+    0,
+    1.5
+   ],
+   "tail": [
+    0,
+    0,
+    2.2
+   ]
+  },
+  "Top": {
+   "parent": "Frame",
+   "head": [
+    0,
+    0,
+    3.05
+   ],
+   "tail": [
+    0,
+    0,
+    3.6
+   ]
+  },
+  "Skull": {
+   "parent": "Top",
+   "head": [
+    0,
+    -0.86,
+    3.75
+   ],
+   "tail": [
+    0,
+    -0.86,
+    3.3
+   ]
+  },
+  "BannerFront1": {
+   "parent": "Top",
+   "head": [
+    0,
+    -0.9,
+    3.35
+   ],
+   "tail": [
+    0,
+    -0.9,
+    2.95
+   ]
+  },
+  "BannerFront2": {
+   "parent": "BannerFront1",
+   "head": [
+    0,
+    -0.9,
+    2.95
+   ],
+   "tail": [
+    0,
+    -0.9,
+    2.55
+   ]
+  },
+  "BannerFront3": {
+   "parent": "BannerFront2",
+   "head": [
+    0,
+    -0.9,
+    2.55
+   ],
+   "tail": [
+    0,
+    -0.9,
+    2.15
+   ]
+  },
+  "BannerRight1": {
+   "parent": "Top",
+   "head": [
+    -0.97,
+    0,
+    3.4
+   ],
+   "tail": [
+    -0.97,
+    0,
+    3.1
+   ]
+  },
+  "BannerRight2": {
+   "parent": "BannerRight1",
+   "head": [
+    -0.97,
+    0,
+    3.1
+   ],
+   "tail": [
+    -0.97,
+    0,
+    2.8
+   ]
+  },
+  "BannerRight3": {
+   "parent": "BannerRight2",
+   "head": [
+    -0.97,
+    0,
+    2.8
+   ],
+   "tail": [
+    -0.97,
+    0,
+    2.5
+   ]
+  },
+  "BannerLeft1": {
+   "parent": "Top",
+   "head": [
+    0.97,
+    0,
+    3.4
+   ],
+   "tail": [
+    0.97,
+    0,
+    3.1
+   ]
+  },
+  "BannerLeft2": {
+   "parent": "BannerLeft1",
+   "head": [
+    0.97,
+    0,
+    3.1
+   ],
+   "tail": [
+    0.97,
+    0,
+    2.8
+   ]
+  },
+  "BannerLeft3": {
+   "parent": "BannerLeft2",
+   "head": [
+    0.97,
+    0,
+    2.8
+   ],
+   "tail": [
+    0.97,
+    0,
+    2.5
+   ]
+  },
+  "BannerLow1": {
+   "parent": "Body",
+   "head": [
+    0,
+    -1.0,
+    1.15
+   ],
+   "tail": [
+    0,
+    -1.0,
+    0.8833333333333333
+   ]
+  },
+  "BannerLow2": {
+   "parent": "BannerLow1",
+   "head": [
+    0,
+    -1.0,
+    0.8833333333333333
+   ],
+   "tail": [
+    0,
+    -1.0,
+    0.6166666666666666
+   ]
+  },
+  "BannerLow3": {
+   "parent": "BannerLow2",
+   "head": [
+    0,
+    -1.0,
+    0.6166666666666666
+   ],
+   "tail": [
+    0,
+    -1.0,
+    0.35
+   ]
+  }
+ },
+ "parts": {
+  "BeastTower_StoneBase": "Body",
+  "BeastTower_Frame": "Frame",
+  "BeastTower_Platform": "Top",
+  "BeastTower_Skull": "Skull",
+  "BeastTower_Banner": [
+   "BannerFront1",
+   "BannerFront2",
+   "BannerFront3"
+  ],
+  "BeastTower_Banner.02": [
+   "BannerRight1",
+   "BannerRight2",
+   "BannerRight3"
+  ],
+  "BeastTower_Banner.03": [
+   "BannerLeft1",
+   "BannerLeft2",
+   "BannerLeft3"
+  ],
+  "BeastTower_Banner.04": [
+   "BannerLow1",
+   "BannerLow2",
+   "BannerLow3"
+  ]
+ }
+}
