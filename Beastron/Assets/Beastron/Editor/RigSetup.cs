@@ -270,6 +270,7 @@ namespace Beastron.EditorTools
                 animator.gameObject.AddComponent<Beastron.Units.DishScan>().CaptureRest(animator, dish);
                 log.AppendLine($"radar dish {dish.name} under {dish.parent.name}");
             }
+            if (LongFeet) foreach (var staff in go.GetComponentsInChildren<Beastron.Units.UprightWeapon>()) weapons.Add(staff.transform);
             if (LongFeet) foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>().Where(c => c.name == "Tail1")) { tail.ground = go.transform; tail.radius = 0.09f; weapons.Add(tail.transform); }
             // so far only for units with a shield, a rifle, a weapon arm, rocket pods, claws or a dish; the others get it when their weapons are left out in the same way
             if (LongFeet || weapons.Count > 0 || pods.Length > 0 || cannon != null || claws.Length > 0 || dish != null || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
