@@ -8,7 +8,10 @@
   skin      garments that bend with the body (sleeves): weights copied from the nearest body surface; below `hips_below` only Hips.
             optional "cloth": [zones] frees parts of it: {"z":[pinned,free],"xmin":,"xmax":,"ymin":,"max":0..1}; "calm": {"r":m,"k":f} damps it near the body chain
   body_chain (top level) a tail that is part of the body mesh: {"prefix","bone","points":[...],"y":[none,full],"z":[none,full]}
-  body_chains (top level) several such chains (ears): a list; each also takes "x":[none,full]
+  body_chains (top level) several such chains (ears, a jaw of one bone): a list; each also takes "x":[none,full] and "half":[[point,normal,width],..] = only in front of these planes, fading in over `width`
+  wing      a bat-like wing, left and right part, see "wings"
+  wings (top level) {"parts":"<Name>_Wing","bone","arm":[shoulder,elbow,wrist],"fingers":[[knuckle,tip],..],"edge":[[..],..]}: left-hand points as [x,z], the depth is taken from the mesh. Bones Wing, WingFore and
+            WingF<k>a, WingF<k>b per finger; the skin between them follows the nearest ones, the inner edge follows Wing
   string    a bowstring: its ends follow `bone`, its middle follows `mid` (see extra_bones), straight in between
   extra_bones (top level) {name: {"bone","head","tail"}}: a bone of its own for a held weapon, so Unity can turn it apart from the hand (UprightWeapon)
   cloth     follows one bone; vertex colour 'Cloth' red channel = how free the vertex is (0 pinned at the top edge, 1 fully free)
@@ -60,6 +63,18 @@ for name,p in C['parts'].items():       # chain bones follow the part's centre l
 BC=C.get('body_chain'); chains_b=C.get('body_chains',[BC] if BC else [])
 for BC in chains_b:
     for k in range(len(BC['points'])-1): bone(f"{BC['prefix']}{k+1}",BC['bone'] if k==0 else f"{BC['prefix']}{k}",Vector(BC['points'][k]),Vector(BC['points'][k+1]),k>0).use_deform=False
+wing=C.get('wings'); wsegs={}
+if wing:
+    for s,sg in (('.L',1),('.R',-1)):
+        o=bpy.data.objects[wing['parts']+s]; P=np.array([o.matrix_world@v.co for v in o.data.vertices])
+        def at(q):
+            d=np.hypot(P[:,0]-sg*q[0],P[:,2]-q[1]); k=d<max(.05,d.min()+.02); return Vector((sg*q[0],float(P[k,1].mean()),q[1]))
+        A=[at(q) for q in wing['arm']]; seg=[]
+        for n,h,t,par in (('Wing',A[0],A[1],wing['bone']),('WingFore',A[1],A[2],'Wing'+s)): bone(n+s,par,h,t).use_deform=False; seg.append((n+s,h,t))
+        for k,f in enumerate(wing['fingers']):
+            a1,b1=at(f[0]),at(f[1])
+            for n,h,t,par in ((f'WingF{k+1}a',A[2],a1,'WingFore'+s),(f'WingF{k+1}b',a1,b1,f'WingF{k+1}a'+s)): bone(n+s,par,h,t).use_deform=False; seg.append((n+s,h,t))
+        E=[at(q) for q in wing['edge']]; seg+=[('Wing'+s,a,b) for a,b in zip(E,E[1:])]; wsegs[o.name]=seg
 for n,e in C.get('extra_bones',{}).items(): bone(n,e['bone'],Vector(e['head']),Vector(e['tail'])).use_deform=False
 for b in ad.edit_bones: b.roll=0
 bpy.ops.object.mode_set(mode='OBJECT')
@@ -95,6 +110,7 @@ if 'body' in C:
         n=len(c['points'])-1; f=np.ones(len(BP))
         for i,ax in enumerate('xyz'):
             if ax in c: f*=smooth(BP[:,i],*c[ax])
+        for q,m,wd in c.get('half',[]): m=np.array(m,float); f*=smooth((BP-np.array(q,float))@(m/np.linalg.norm(m)),-wd/2,wd/2)
         d,t=polyline(BP,c['points']); t=t-.5; tw=np.zeros((len(BP),n)); i0=np.clip(np.floor(t),0,n-1).astype(int); i1=np.clip(np.floor(t)+1,0,n-1).astype(int); w=np.clip(t-np.floor(t),0,1); ix=np.arange(len(BP))
         np.add.at(tw,(ix,i0),1-w); np.add.at(tw,(ix,i1),w); new=[f"{c['prefix']}{k+1}" for k in range(n)]
         for nm in new: ad.bones[nm].use_deform=True; body.vertex_groups.new(name=nm)
@@ -149,6 +165,16 @@ for name,p in C['parts'].items():
         if p['mode']=='cloth' and 'legs' in p: legs(o,p)
         elif p['mode']=='cloth': o.vertex_groups.new(name=p['bone']).add(list(range(len(o.data.vertices))),1.0,'REPLACE')
     if p['mode']=='skin': skin(o,p)
+    if p['mode']=='wing':
+        P=np.array([mw@v.co for v in o.data.vertices]); seg=wsegs[name]; nm=list(dict.fromkeys(x[0] for x in seg)); w=np.zeros((len(P),len(nm))); ed=np.array([e.vertices for e in o.data.edges]); deg=np.bincount(ed.ravel(),minlength=len(P))[:,None].clip(1)
+        for n,a0,b0 in seg: d,_=polyline(P,[a0,b0]); j=nm.index(n); w[:,j]=np.maximum(w[:,j],1/(d+.012)**4)
+        w/=w.sum(1,keepdims=True)
+        for _ in range(p.get('smooth',6)): q=np.zeros_like(w); np.add.at(q,ed[:,0],w[ed[:,1]]); np.add.at(q,ed[:,1],w[ed[:,0]]); w=.5*w+.5*q/deg
+        top=np.sort(w,1)[:,-4][:,None]; w=np.where(w>=top,w,0); w/=w.sum(1,keepdims=True)
+        for j,n in enumerate(nm):
+            g=o.vertex_groups.new(name=n)
+            for i in np.nonzero(w[:,j]>1e-3)[0]: g.add([int(i)],float(w[i,j]),'REPLACE')
+        print('RIG wing',name,len(nm),'bones',flush=True); continue
     if p['mode']=='skin' or 'cloth' in p: continue
     if p['mode']=='bend':
         x=np.array([(mw@v.co)['xyz'.index(p['axis'])] for v in o.data.vertices]); wd=p.get('width',.06)/2; sg=p.get('sign',1); step=[smooth(sg*x,sg*c-wd,sg*c+wd) for c in p['at']]; st=[np.ones(len(x))]+step+[np.zeros(len(x))]

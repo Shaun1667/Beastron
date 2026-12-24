@@ -68,9 +68,13 @@ namespace Beastron.EditorTools
             bool dish = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.DishScan>() != null;
             bool fists = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.FistGrip>() != null;
             bool charge = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ShoulderCharge>() != null;
-            foreach (var n in order)
+            bool dragon = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.DragonFlight>() != null;
+            var clipNames = order.Select(e => e.Contains("=") ? e.Substring(e.IndexOf('=') + 1) : e).ToArray();
+            foreach (var entry in order)
             {
-                var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
+                // "State=Clip" plays a clip a second time under another state name
+                string n = entry.Contains("=") ? entry.Substring(entry.IndexOf('=') + 1) : entry, stateName = entry.Contains("=") ? entry.Substring(0, entry.IndexOf('=')) : entry;
+                var s = sm.AddState(stateName); s.motion = all[n]; states.Add(s);
                 if (Upright.Any(n.Contains)) s.tag = Beastron.Units.UprightWeapon.StateTag;
                 if (n.Contains("Death") || n.Contains("Dying")) s.tag = Beastron.Units.ShieldGuard.LooseTag;
                 if (n == "BowDraw" || n == "BowOverdraw") s.tag = Beastron.Units.HeldBow.DrawTag;
@@ -79,23 +83,25 @@ namespace Beastron.EditorTools
                 if (FootIK || n.StartsWith("Rifle")) s.iKOnFeet = true;
                 if (n == "PistolWalk" || n == "PistolIdle") s.tag = Beastron.Units.ArmAim.StateTag;   // only the waist turns, so that the steps stay straight
                 if (n == "HandCannonFire") s.tag = Beastron.Units.SpinBarrel.FireTag;
-                if (n == "MutantBreathingIdle") s.tag = Beastron.Units.PodLauncher.FireTag;   // a braced stance that keeps facing ahead; only units with rocket pods react
+                if (n == "MutantBreathingIdle" && stateName == n) s.tag = Beastron.Units.PodLauncher.FireTag;   // a braced stance that keeps facing ahead; only units with rocket pods react
                 if (claws && (n.Contains("Magic") || n.Contains("CastSpell"))) s.tag = Beastron.Units.ClawDischarge.FireTag;
                 if (dish && (n.Contains("Magic") || n.Contains("Cast"))) s.tag = Beastron.Units.DishScan.HackTag;
                 if (fists && (n.Contains("Punch") || n.Contains("MeleeAttack"))) s.tag = Beastron.Units.FistGrip.FistTag;
                 if (fists && n.Contains("Roaring")) s.tag = Beastron.Units.FistGrip.OpenTag;
                 if (charge && n.Contains("Run")) s.tag = Beastron.Units.ShoulderCharge.StateTag;
+                if (dragon && stateName == "Breath") s.tag = Beastron.Units.DragonFlight.BreathTag;     // the hover clip again: the script does the breathing; a roar clip throws the body about in the air
+                if (dragon && (n.Contains("Walk") || n == "OrcIdle")) s.tag = Beastron.Units.DragonFlight.GroundTag;     // shown once on its feet, wings folded
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
             for (int i = 0; i < states.Count; i++)
             {
                 var t = states[i].AddTransition(states[(i + 1) % states.Count]);
-                bool loop = all[order[i]].isLooping;
+                bool loop = all[clipNames[i]].isLooping;
                 t.hasExitTime = true; t.duration = 0.25f; t.hasFixedDuration = true;
-                t.exitTime = loop ? Mathf.Max(1f, Mathf.Round(2.5f / all[order[i]].length)) : 0.9f;
+                t.exitTime = loop ? Mathf.Max(1f, Mathf.Round(2.5f / all[clipNames[i]].length)) : 0.9f;
                 // an arrow is let go at once, from the fully drawn pose
-                string next = order[(i + 1) % states.Count];
+                string next = clipNames[(i + 1) % states.Count];
                 if (next == "BowRelease" || next == "BowOverdraw") { t.exitTime = 1f; t.duration = next == "BowRelease" ? 0.03f : 0.1f; }
                 // aim, shot and lowering follow each other from the held pose
                 if (next == "RifleFire" || next == "RifleLower") { t.exitTime = 1f; t.duration = 0.08f; }
@@ -116,7 +122,7 @@ namespace Beastron.EditorTools
                 EditorSceneManager.SaveScene(scene);
                 EditorSceneManager.CloseScene(scene, true);
             }
-            return $"controller {controllerPath} states={states.Count} total={order.Sum(n => all[n].length):F1}s";
+            return $"controller {controllerPath} states={states.Count} total={clipNames.Sum(n => all[n].length):F1}s";
         }
     }
 }

@@ -187,6 +187,18 @@ namespace Beastron.EditorTools
                 foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>()) { tail.ground = go.transform; weapons.Add(tail.transform); }
                 log.AppendLine($"flail {flail.name} under {flail.parent.name}");
             }
+            // wings: a dragon flies
+            var wing = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "LeftWing" && t.GetComponent<SkinnedMeshRenderer>() == null);
+            if (wing != null)
+            {
+                animator.gameObject.AddComponent<Beastron.Units.DragonFlight>().CaptureRest(animator);
+                weapons.Add(wing); weapons.Add(wing.parent.Find("RightWing"));
+                foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>()) { tail.ground = go.transform; // stiff enough not to swing in time with the wing beats
+                    tail.radius = 0.24f; tail.stiffness = 420f; tail.falloff = 0.92f; tail.damping = 12f; tail.maxAngle = 9f; }
+                // the thick root of the tail is part of the body that has to lie on the ground; only its thin end is left out
+                var thin = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Tail4"); if (thin != null) weapons.Add(thin);
+                log.AppendLine($"wings under {wing.parent.name}");
+            }
             // an armoured shoulder is there to ram with
             if (go.GetComponentsInChildren<SkinnedMeshRenderer>().Any(r => r.name.EndsWith("RamShield"))) { animator.gameObject.AddComponent<Beastron.Units.ShoulderCharge>(); log.AppendLine("shoulder charge"); }
             // rocket pods have bones of their own on the shoulders

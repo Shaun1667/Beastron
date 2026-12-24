@@ -35,13 +35,14 @@ namespace Beastron.EditorTools
                 var m = r.transform.localToWorldMatrix; float low = float.MaxValue;
                 var verts = mesh.vertices; pose?.Write(verts.Length);
                 if (tris != null) { tris.Write(r.name); var t = mesh.triangles; tris.Write(t.Length); foreach (int i in t) tris.Write(i); }
-                foreach (var v in verts)
+                int at = 0;
+                for (int i = 0; i < verts.Length; i++)
                 {
-                    Vector3 p = m.MultiplyPoint3x4(v); low = Mathf.Min(low, p.y - an.transform.position.y);
+                    Vector3 p = m.MultiplyPoint3x4(verts[i]); if (p.y - an.transform.position.y < low) { low = p.y - an.transform.position.y; at = i; }
                     if (pose != null) { pose.Write(p.x); pose.Write(p.y); pose.Write(p.z); }
                 }
                 if (r.GetComponent<Cloth>() != null) continue;      // baked without its simulation: not where it is seen
-                if (low < body) lowest = r.name;
+                if (low < body) lowest = r.name + "/" + r.bones[r.sharedMesh.boneWeights[at].boneIndex0].name;
                 if (rifle != null && System.Array.IndexOf(r.bones, rifle.transform) >= 0 && r.name.Contains(rifle.name)) weapon = Mathf.Min(weapon, low); else body = Mathf.Min(body, low);
             }
             Object.Destroy(mesh); pose?.Dispose(); tris?.Dispose();
@@ -51,6 +52,7 @@ namespace Beastron.EditorTools
             if (an.TryGetComponent<Beastron.Units.ShoulderCharge>(out var charge)) s += $" charge {charge.Weight:F1} off {charge.Off:F0}";
             var flail = an.GetComponentInChildren<Beastron.Units.FlailSwing>();
             if (flail != null) s += $" taut {flail.Taut:F2} ball {flail.Ball.y - an.transform.position.y:F2}";
+            if (an.TryGetComponent<Beastron.Units.DragonFlight>(out var dragon)) s += $" lift {dragon.Lift:F2} breath {dragon.Breath:F1} aim {Mathf.Asin(Mathf.Clamp(dragon.Aim.y, -1f, 1f)) * Mathf.Rad2Deg:F0} wing {dragon.WingLow:F2}";
             if (rifle == null) return s;
             Vector3 b = an.transform.InverseTransformDirection(rifle.Barrel);
             return s + $" weapon {weapon:F2} yaw {Mathf.Atan2(b.x, b.z) * Mathf.Rad2Deg:F0} pitch {Mathf.Asin(Mathf.Clamp(b.y, -1f, 1f)) * Mathf.Rad2Deg:F0} palm {rifle.PalmGap:F3} grip {rifle.GripSlip:F3}";
