@@ -104,7 +104,7 @@ namespace Beastron.EditorTools
                 return t;
             }
             if (m.TryGetComponent<Beastron.Units.WatchTower>(out var watch))
-                return $" low {low:F3} {lowest} lean {watch.Lean:F1} fold {watch.Fold:F2} shots {watch.Shots} muzzle {m.transform.InverseTransformPoint(watch.Muzzle):F2}";
+                return $" low {low:F3} {lowest} lean {watch.Lean:F1} fold {watch.Fold:F2} shots {watch.Shots} muzzle {m.transform.InverseTransformPoint(watch.Muzzle):F2} aim {watch.AimError:F1}";
             if (m.TryGetComponent<Beastron.Units.TowerGun>(out var tower))
             {
                 string t = $" low {low:F3} {lowest} yaw {tower.Yaw:F0} pitch {tower.Pitch:F1} slide {tower.Slide:F2} charge {tower.Charge:F2} fold {tower.Fold:F2} shots {tower.Shots}";

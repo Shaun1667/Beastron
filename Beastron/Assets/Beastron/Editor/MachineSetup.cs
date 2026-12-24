@@ -124,7 +124,49 @@ namespace Beastron.EditorTools
             Vector3 perch = new Vector3(go.transform.position.x, Mathf.Lerp(floor, roof, 0.5f), go.transform.position.z);
             go.AddComponent<WatchTower>().CaptureRest(bones["Body"], bones["Frame"], top, bones["Skull"], chains, perch, 0.75f);
             log.AppendLine($"watchtower, {chains.Length} banners, perch {perch:F2}");
+
+            // the archer: the rabbit with its bow, small enough to stand under the roof and shoot over the rail
+            var rabbit = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Beastron/Art/Beast/Units/Rabbit/Prefabs/Rabbit.prefab");
+            if (rabbit == null) return;
+            float stand = Vertices(go, top).Where(v => Mathf.Abs(v.x - go.transform.position.x) < 0.45f && Mathf.Abs(v.z - go.transform.position.z) < 0.45f && v.y < Mathf.Lerp(floor, roof, 0.3f)).Max(v => v.y);
+            var archer = (GameObject)PrefabUtility.InstantiatePrefab(rabbit); archer.name = "Archer";
+            archer.transform.SetParent(top, true); archer.transform.SetPositionAndRotation(new Vector3(go.transform.position.x, stand, go.transform.position.z), go.transform.rotation);
+            archer.transform.localScale = Vector3.one * (ArcherScale / top.lossyScale.x);
+            var animator = archer.GetComponent<Animator>(); animator.runtimeAnimatorController = ArcherController(System.IO.Path.GetDirectoryName(System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(go)))).Replace('\\', '/') + "/Animations/BeastTower_Archer.controller", 1.1f);
+            animator.applyRootMotion = false; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            go.GetComponent<WatchTower>().SetArcher(animator, archer.GetComponentInChildren<HeldBow>().transform);
+            log.AppendLine($"archer on the floor at {stand:F2}, scale {ArcherScale}");
+            log.AppendLine(log2);
         }
+
+        public static float ArcherScale = 0.62f;
+
+        // idle, and on the trigger "Shoot" a draw and release that fit into the time between two shots; "Dead" drops it
+        static RuntimeAnimatorController ArcherController(string path, float interval)
+        {
+            var all = AssetDatabase.FindAssets("t:Model", new[] { "Assets/Beastron/Art/Shared/Animations/Mixamo" }).Select(AssetDatabase.GUIDToAssetPath)
+                .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>()).Where(c => !c.name.StartsWith("__preview")).GroupBy(c => c.name).ToDictionary(g => g.Key, g => g.First());
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)); AssetDatabase.Refresh();
+            AssetDatabase.DeleteAsset(path);
+            var ctrl = UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(path);
+            ctrl.AddParameter("Shoot", AnimatorControllerParameterType.Trigger); ctrl.AddParameter("Dead", AnimatorControllerParameterType.Bool);
+            var sm = ctrl.layers[0].stateMachine;
+            var idle = sm.AddState("BowIdle"); idle.motion = all["BowIdle"]; idle.tag = UprightWeapon.StateTag;
+            var draw = sm.AddState("BowDraw"); draw.motion = all["BowDraw"]; draw.tag = HeldBow.DrawTag;
+            var release = sm.AddState("BowRelease"); release.motion = all["BowRelease"]; release.tag = HeldBow.ReleaseTag;
+            var death = sm.AddState("BowDeathBackward"); death.motion = all["BowDeathBackward"]; death.tag = ShieldGuard.LooseTag;
+            float speed = Mathf.Max(1f, (all["BowDraw"].length + all["BowRelease"].length * 0.7f + 0.15f) / (interval * 0.92f)); draw.speed = release.speed = speed;
+            var t = idle.AddTransition(draw); t.hasExitTime = false; t.hasFixedDuration = true; t.duration = 0.12f; t.AddCondition(UnityEditor.Animations.AnimatorConditionMode.If, 0f, "Shoot");
+            t = draw.AddTransition(release); t.hasExitTime = true; t.exitTime = 1f; t.hasFixedDuration = true; t.duration = 0.03f;
+            t = release.AddTransition(draw); t.hasExitTime = true; t.exitTime = 0.7f; t.hasFixedDuration = true; t.duration = 0.12f; t.AddCondition(UnityEditor.Animations.AnimatorConditionMode.If, 0f, "Shoot");
+            t = release.AddTransition(idle); t.hasExitTime = true; t.exitTime = 0.9f; t.hasFixedDuration = true; t.duration = 0.2f;
+            t = sm.AddAnyStateTransition(death); t.hasExitTime = false; t.hasFixedDuration = true; t.duration = 0.15f; t.canTransitionToSelf = false; t.AddCondition(UnityEditor.Animations.AnimatorConditionMode.If, 0f, "Dead");
+            t = death.AddTransition(idle); t.hasExitTime = false; t.hasFixedDuration = true; t.duration = 0.1f; t.AddCondition(UnityEditor.Animations.AnimatorConditionMode.IfNot, 0f, "Dead");
+            sm.defaultState = idle; EditorUtility.SetDirty(ctrl);
+            log2 = $"archer clips: draw {all["BowDraw"].length:F2} s, release {all["BowRelease"].length:F2} s, speed {speed:F2}";
+            return ctrl;
+        }
+        static string log2;
 
         static void Totem(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
         {
