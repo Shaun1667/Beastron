@@ -40,6 +40,7 @@ namespace Beastron.EditorTools
             if (bones.ContainsKey("Yaw") && bones.ContainsKey("Barrel") && !bones.Keys.Any(k => k.Contains("Thigh"))) { Tower(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("Skull") && bones.ContainsKey("BannerFront1")) { Watch(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("Reactor") && bones.ContainsKey("PylonFrontLeft")) { Core(go, bones, log); return Save(go, prefabPath, scenePath, log); }
+            if (bones.ContainsKey("Eagle") && bones.ContainsKey("Tusk1")) { Altar(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("LeftRotorFront")) { Drone(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             var walker = go.AddComponent<LegWalker>(); var legs = new List<LegWalker.Leg>();
             // neighbouring legs step in turn, the ones opposite each other in different groups: diagonal pairs with four legs, tripods with six
@@ -120,6 +121,21 @@ namespace Beastron.EditorTools
             var pylons = new[] { "PylonFrontLeft", "PylonFrontRight", "PylonBackRight", "PylonBackLeft" }.Select(n => bones[n]).ToArray();   // round the reactor, the order they pump in
             go.AddComponent<ReactorCore>().CaptureRest(bones["Body"], bones["Reactor"], bones["Antenna"], pylons, tip);
             log.AppendLine($"core, {pylons.Length} pylons, antenna tip {tip:F2}");
+        }
+
+        static void Altar(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
+        {
+            var chains = bones.Values.Where(b => b.name.StartsWith("Banner") && b.name.EndsWith("1")).OrderBy(b => b.name).Select(b =>
+            {
+                var c = b.gameObject.AddComponent<SpringChain>();      // cloth on a rail: soft, heavy, well damped
+                c.stiffness = 30f; c.damping = 2.5f; c.settle = 6f; c.gravity = 6f; c.falloff = 0.8f; c.maxAngle = 32f; return c;
+            }).ToArray();
+            var head = Vertices(go, bones["Eagle"]).Where(v => Mathf.Abs(v.x - go.transform.position.x) < 0.2f).ToArray(); float front = head.Max(v => v.z);
+            Vector3 beak = Vector3.zero; int n = 0; foreach (var v in head) if (v.z > front - 0.03f) { beak += v; n++; }
+            beak /= n;
+            var tusks = bones.Values.Where(b => b.name.StartsWith("Tusk")).OrderBy(b => b.name).ToArray();
+            go.AddComponent<SpiritAltar>().CaptureRest(bones["Body"], bones["Pole"], bones["Eagle"], tusks, chains, beak);
+            log.AppendLine($"altar, {tusks.Length} tusks, {chains.Length} banners, beak {beak:F2}");
         }
 
         static void Watch(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
@@ -304,7 +320,7 @@ namespace Beastron.EditorTools
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
-            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null || inst.GetComponent<TowerGun>() != null || inst.GetComponent<WatchTower>() != null || inst.GetComponent<ReactorCore>() != null)
+            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null || inst.GetComponent<TowerGun>() != null || inst.GetComponent<WatchTower>() != null || inst.GetComponent<ReactorCore>() != null || inst.GetComponent<SpiritAltar>() != null)
             {
                 GameObject Target(string name, Vector3 at)
                 {

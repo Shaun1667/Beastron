@@ -105,6 +105,12 @@ namespace Beastron.EditorTools
             }
             if (m.TryGetComponent<Beastron.Units.ReactorCore>(out var core))
                 return $" low {low:F3} {lowest} swell {core.Swell:F3} charge {core.Charge:F2} fold {core.Fold:F2} shots {core.Shots} muzzle {m.transform.InverseTransformPoint(core.Muzzle):F2}";
+            if (m.TryGetComponent<Beastron.Units.SpiritAltar>(out var altar))
+            {
+                string t = $" low {low:F3} {lowest} yaw {altar.Yaw:F0} tusk {altar.Lean:F1} charge {altar.Charge:F2} fold {altar.Fold:F2} shots {altar.Shots} muzzle {m.transform.InverseTransformPoint(altar.Muzzle):F2}";
+                if (altar.target != null) t += $" off {Vector3.Angle(Vector3.ProjectOnPlane(altar.Direction, Vector3.up), Vector3.ProjectOnPlane(altar.target.position - m.transform.position, Vector3.up)):F1}";
+                return t;
+            }
             if (m.TryGetComponent<Beastron.Units.WatchTower>(out var watch))
                 return $" low {low:F3} {lowest} lean {watch.Lean:F1} fold {watch.Fold:F2} shots {watch.Shots} muzzle {m.transform.InverseTransformPoint(watch.Muzzle):F2} aim {watch.AimError:F1}";
             if (m.TryGetComponent<Beastron.Units.TowerGun>(out var tower))

@@ -1,0 +1,264 @@
+{
+ "unit": "BeastCore",
+ "stem": "BST_BS_BLDG_BeastCore",
+ "fit": {
+  "BeastCore_Totem": [
+   {
+    "type": "split",
+    "part": "BeastCore_Pedestal",
+    "half": [
+     [
+      [
+       0,
+       0,
+       2.45
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "BeastCore_Eagle",
+    "half": [
+     [
+      [
+       0,
+       0,
+       4.0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  "Pole": {
+   "parent": "Body",
+   "head": [
+    0,
+    0.1,
+    2.45
+   ],
+   "tail": [
+    0,
+    0.1,
+    3.1
+   ]
+  },
+  "Eagle": {
+   "parent": "Pole",
+   "head": [
+    0,
+    0.15,
+    4.0
+   ],
+   "tail": [
+    0,
+    0.15,
+    4.4
+   ]
+  },
+  "Tusk1": {
+   "parent": "Body",
+   "head": [
+    -1.83,
+    0,
+    1.15
+   ],
+   "tail": [
+    -1.83,
+    0,
+    1.8
+   ]
+  },
+  "Tusk2": {
+   "parent": "Body",
+   "head": [
+    -1.29,
+    -1.29,
+    1.15
+   ],
+   "tail": [
+    -1.29,
+    -1.29,
+    1.8
+   ]
+  },
+  "Tusk3": {
+   "parent": "Body",
+   "head": [
+    1.29,
+    -1.29,
+    1.15
+   ],
+   "tail": [
+    1.29,
+    -1.29,
+    1.8
+   ]
+  },
+  "Tusk4": {
+   "parent": "Body",
+   "head": [
+    1.83,
+    0,
+    1.15
+   ],
+   "tail": [
+    1.83,
+    0,
+    1.8
+   ]
+  },
+  "Tusk5": {
+   "parent": "Body",
+   "head": [
+    1.29,
+    1.29,
+    1.15
+   ],
+   "tail": [
+    1.29,
+    1.29,
+    1.8
+   ]
+  },
+  "Tusk6": {
+   "parent": "Body",
+   "head": [
+    -1.29,
+    1.29,
+    1.15
+   ],
+   "tail": [
+    -1.29,
+    1.29,
+    1.8
+   ]
+  },
+  "BannerLeft1": {
+   "parent": "Eagle",
+   "head": [
+    0.8,
+    -0.12,
+    4.28
+   ],
+   "tail": [
+    0.8,
+    -0.12,
+    4.0
+   ]
+  },
+  "BannerLeft2": {
+   "parent": "BannerLeft1",
+   "head": [
+    0.8,
+    -0.12,
+    4.0
+   ],
+   "tail": [
+    0.8,
+    -0.12,
+    3.72
+   ]
+  },
+  "BannerLeft3": {
+   "parent": "BannerLeft2",
+   "head": [
+    0.8,
+    -0.12,
+    3.72
+   ],
+   "tail": [
+    0.8,
+    -0.12,
+    3.44
+   ]
+  },
+  "BannerRight1": {
+   "parent": "Eagle",
+   "head": [
+    -0.8,
+    -0.12,
+    4.28
+   ],
+   "tail": [
+    -0.8,
+    -0.12,
+    4.0
+   ]
+  },
+  "BannerRight2": {
+   "parent": "BannerRight1",
+   "head": [
+    -0.8,
+    -0.12,
+    4.0
+   ],
+   "tail": [
+    -0.8,
+    -0.12,
+    3.72
+   ]
+  },
+  "BannerRight3": {
+   "parent": "BannerRight2",
+   "head": [
+    -0.8,
+    -0.12,
+    3.72
+   ],
+   "tail": [
+    -0.8,
+    -0.12,
+    3.44
+   ]
+  }
+ },
+ "parts": {
+  "BeastCore_Altar": "Body",
+  "BeastCore_Pedestal": "Body",
+  "BeastCore_Banner.02": "Body",
+  "BeastCore_Totem": "Pole",
+  "BeastCore_Eagle": "Eagle",
+  "BeastCore_Tusk": "Tusk1",
+  "BeastCore_Tusk.02": "Tusk2",
+  "BeastCore_Tusk.04": "Tusk3",
+  "BeastCore_Tusk.05": "Tusk4",
+  "BeastCore_Tusk.06": "Tusk5",
+  "BeastCore_Tusk.03": "Tusk6",
+  "BeastCore_Banner.L": [
+   "BannerLeft1",
+   "BannerLeft2",
+   "BannerLeft3"
+  ],
+  "BeastCore_Banner.R": [
+   "BannerRight1",
+   "BannerRight2",
+   "BannerRight3"
+  ]
+ }
+}
