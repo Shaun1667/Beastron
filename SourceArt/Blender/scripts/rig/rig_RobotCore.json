@@ -1,0 +1,107 @@
+{
+ "unit": "RobotCore",
+ "stem": "BST_RB_BLDG_RobotCore",
+ "fit": {},
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  "Reactor": {
+   "parent": "Body",
+   "head": [
+    0,
+    0,
+    1.2
+   ],
+   "tail": [
+    0,
+    0,
+    1.8
+   ]
+  },
+  "Antenna": {
+   "parent": "Reactor",
+   "head": [
+    0,
+    0,
+    3.2
+   ],
+   "tail": [
+    0,
+    0,
+    3.7
+   ]
+  },
+  "PylonFrontLeft": {
+   "parent": "Body",
+   "head": [
+    1.75,
+    -1.75,
+    0.74
+   ],
+   "tail": [
+    1.75,
+    -1.75,
+    1.3
+   ]
+  },
+  "PylonFrontRight": {
+   "parent": "Body",
+   "head": [
+    -1.75,
+    -1.75,
+    0.74
+   ],
+   "tail": [
+    -1.75,
+    -1.75,
+    1.3
+   ]
+  },
+  "PylonBackLeft": {
+   "parent": "Body",
+   "head": [
+    1.75,
+    1.75,
+    0.74
+   ],
+   "tail": [
+    1.75,
+    1.75,
+    1.3
+   ]
+  },
+  "PylonBackRight": {
+   "parent": "Body",
+   "head": [
+    -1.75,
+    1.75,
+    0.74
+   ],
+   "tail": [
+    -1.75,
+    1.75,
+    1.3
+   ]
+  }
+ },
+ "parts": {
+  "RobotCore_Base": "Body",
+  "RobotCore_Reactor": "Reactor",
+  "RobotCore_Antenna": "Antenna",
+  "RobotCore_PylonF.L": "PylonFrontLeft",
+  "RobotCore_PylonF.R": "PylonFrontRight",
+  "RobotCore_PylonB.L": "PylonBackLeft",
+  "RobotCore_PylonB.R": "PylonBackRight"
+ }
+}

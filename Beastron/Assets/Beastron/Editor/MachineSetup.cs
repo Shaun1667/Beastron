@@ -39,6 +39,7 @@ namespace Beastron.EditorTools
             if (bones.ContainsKey("Ram") && bones.ContainsKey("BandLow")) { Totem(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("Yaw") && bones.ContainsKey("Barrel") && !bones.Keys.Any(k => k.Contains("Thigh"))) { Tower(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("Skull") && bones.ContainsKey("BannerFront1")) { Watch(go, bones, log); return Save(go, prefabPath, scenePath, log); }
+            if (bones.ContainsKey("Reactor") && bones.ContainsKey("PylonFrontLeft")) { Core(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("LeftRotorFront")) { Drone(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             var walker = go.AddComponent<LegWalker>(); var legs = new List<LegWalker.Leg>();
             // neighbouring legs step in turn, the ones opposite each other in different groups: diagonal pairs with four legs, tripods with six
@@ -111,6 +112,14 @@ namespace Beastron.EditorTools
             muzzle /= n; muzzle.x = go.transform.position.x;
             go.AddComponent<TowerGun>().CaptureRest(bones["Body"], bones["Yaw"], bones["Head"], bones["Barrel"], muzzle);
             log.AppendLine($"tower, muzzle {muzzle:F2}");
+        }
+
+        static void Core(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
+        {
+            Vector3 tip = Vertices(go, bones["Antenna"]).OrderByDescending(v => v.y).First();
+            var pylons = new[] { "PylonFrontLeft", "PylonFrontRight", "PylonBackRight", "PylonBackLeft" }.Select(n => bones[n]).ToArray();   // round the reactor, the order they pump in
+            go.AddComponent<ReactorCore>().CaptureRest(bones["Body"], bones["Reactor"], bones["Antenna"], pylons, tip);
+            log.AppendLine($"core, {pylons.Length} pylons, antenna tip {tip:F2}");
         }
 
         static void Watch(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
@@ -295,7 +304,7 @@ namespace Beastron.EditorTools
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
-            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null || inst.GetComponent<TowerGun>() != null || inst.GetComponent<WatchTower>() != null)
+            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null || inst.GetComponent<TowerGun>() != null || inst.GetComponent<WatchTower>() != null || inst.GetComponent<ReactorCore>() != null)
             {
                 GameObject Target(string name, Vector3 at)
                 {

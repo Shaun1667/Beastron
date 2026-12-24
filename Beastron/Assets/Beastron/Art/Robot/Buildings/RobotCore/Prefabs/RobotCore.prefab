@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &894000974896173885
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1432630606064895606, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -687678484035361834, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -294550351666593734, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_Name
+      value: RobotCore
+      objectReference: {fileID: 0}
+    - target: {fileID: 5556758109709667536, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7527841949501614782, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8260720200356445689, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8573480969081405184, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8362375203992448339}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4753952300068608885}
+  m_SourcePrefab: {fileID: 100100000, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+--- !u!1 &47649499132669548 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8362375203992448339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47649499132669548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad400bb04e65d944c962bbea5ba0871a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Units.ReactorCore
+  target: {fileID: 0}
+  folded: 0
+  interval: 1.6
+  chargeTime: 0.6
+  pumpRate: 0.45
+  pumpDepth: 0.07
+  pulse: 0.012
+  chargeSwell: 0.03
+  antennaLean: 7
+  antennaKick: 0.12
+  buildTime: 1.6
+  deadDrop: 0.3
+  deadLean: 11
+  deadPylon: 20
+  deadAntenna: 62
+  body: {fileID: 6696182361465171704}
+  reactor: {fileID: 7099854501462349086}
+  antenna: {fileID: 8680433627342135437}
+  pylons:
+  - {fileID: 1076237345208985008}
+  - {fileID: 1858454933613948007}
+  - {fileID: 6881299987829883829}
+  - {fileID: 6065916069485848660}
+  bodyTurn: {x: 0, y: 0, z: 0, w: 1}
+  reactorTurn: {x: 0, y: 0, z: 0, w: 1}
+  antennaTurn: {x: 0, y: 0, z: 0, w: 1}
+  pylonTurn:
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  reactorPlace: {x: 0, y: 1.1999998, z: 0}
+  antennaPlace: {x: 0, y: 1.999999, z: 0}
+  tip: {x: -0.003853088, y: 1.4365389, z: 0.0012378693}
+  pylonPlace:
+  - {x: -1.75, y: 0.74, z: 1.7499998}
+  - {x: 1.75, y: 0.74, z: 1.7499998}
+  - {x: 1.75, y: 0.74, z: -1.7499998}
+  - {x: -1.75, y: 0.74, z: -1.7499998}
+  reactorSize: {x: 1, y: 1, z: 1}
+  pylonSize: {x: 1, y: 1, z: 1}
+--- !u!114 &4753952300068608885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47649499132669548}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70e14fdf7ad9f8c489fb32e9ac1341f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Dev.MachineDemo
+  speed: 1
+  turnSpeed: 60
+  block: {fileID: 0}
+  airBlock: {fileID: 0}
+  wingmen: []
+  places: []
+--- !u!4 &1076237345208985008 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 182308990711690893, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1858454933613948007 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1559001711944384346, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6065916069485848660 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6360867871207439209, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6696182361465171704 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3421118028780913211, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6881299987829883829 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3236002602293784440, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7099854501462349086 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7993855438491026979, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8680433627342135437 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -855902445063146576, guid: 6e3f3d9553be6cd48a65cfd3c1aeb5be, type: 3}
+  m_PrefabInstance: {fileID: 894000974896173885}
+  m_PrefabAsset: {fileID: 0}
