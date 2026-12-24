@@ -317,6 +317,11 @@ namespace Beastron.EditorTools
                 }
                 log.AppendLine("self-destruct, body " + animator.GetBoneTransform(HumanBodyBones.UpperChest).name);
             }
+            // a skirt of hard plates in two halves with a bone each
+            {
+                var all = go.GetComponentsInChildren<Transform>(); var left = all.FirstOrDefault(t => t.name == "SkirtLeft"); var right = all.FirstOrDefault(t => t.name == "SkirtRight");
+                if (left != null && right != null) { animator.gameObject.AddComponent<Beastron.Units.PlateSkirt>().CaptureRest(animator, left, right); log.AppendLine("plate skirt"); }
+            }
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);

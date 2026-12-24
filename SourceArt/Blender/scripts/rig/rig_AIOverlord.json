@@ -1,0 +1,363 @@
+{
+ "unit": "AIOverlord",
+ "stem": "BST_RB_UNIT_AIOverlord",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   2.3
+  ],
+  "Spine": [
+   0,
+   0,
+   2.5
+  ],
+  "Chest": [
+   0,
+   0,
+   2.8
+  ],
+  "UpperChest": [
+   0,
+   0,
+   3.1
+  ],
+  "Neck": [
+   0,
+   -0.02,
+   3.66
+  ],
+  "Head": [
+   0,
+   -0.03,
+   3.76
+  ],
+  "HeadTop": [
+   0,
+   -0.05,
+   4.5
+  ],
+  "Shoulder": [
+   0.45,
+   0,
+   3.45
+  ],
+  "UpperArm": [
+   0.84,
+   0,
+   3.36
+  ],
+  "LowerArm": [
+   1.42,
+   -0.02,
+   3.4
+  ],
+  "Hand": [
+   2.14,
+   -0.02,
+   3.4
+  ],
+  "HandTip": [
+   2.57,
+   -0.04,
+   3.4
+  ],
+  "UpperLeg": [
+   0.42,
+   0,
+   2.3
+  ],
+  "LowerLeg": [
+   0.45,
+   0,
+   1.52
+  ],
+  "Foot": [
+   0.47,
+   0,
+   0.7
+  ],
+  "Toes": [
+   0.47,
+   -0.25,
+   0.08
+  ],
+  "ToesTip": [
+   0.47,
+   -0.49,
+   0.03
+  ]
+ },
+ "fit": {
+  "AIOverlord_UpperArm.L": [
+   {
+    "type": "move",
+    "axis": "y",
+    "turn": -90,
+    "center": [
+     0.84,
+     0,
+     3.36
+    ]
+   }
+  ],
+  "AIOverlord_ForearmL": [
+   {
+    "type": "move",
+    "axis": "y",
+    "turn": -90,
+    "center": [
+     0.84,
+     0,
+     3.36
+    ]
+   }
+  ],
+  "AIOverlord_HandL": [
+   {
+    "type": "move",
+    "axis": "y",
+    "turn": -90,
+    "center": [
+     0.84,
+     0,
+     3.36
+    ]
+   }
+  ],
+  "AIOverlord_UpperArm.R": [
+   {
+    "type": "move",
+    "axis": "y",
+    "turn": 90,
+    "center": [
+     -0.84,
+     0,
+     3.36
+    ]
+   }
+  ],
+  "AIOverlord_ForearmR": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 69.4,
+    "center": [
+     -0.88,
+     -0.04,
+     2.78
+    ]
+   },
+   {
+    "type": "move",
+    "axis": "y",
+    "turn": 90,
+    "center": [
+     -0.84,
+     0,
+     3.36
+    ]
+   }
+  ],
+  "AIOverlord_HandR": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 69.4,
+    "center": [
+     -0.88,
+     -0.04,
+     2.78
+    ]
+   },
+   {
+    "type": "move",
+    "axis": "y",
+    "turn": 90,
+    "center": [
+     -0.84,
+     0,
+     3.36
+    ]
+   }
+  ],
+  "AIOverlord_Scepter": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 69.4,
+    "center": [
+     -0.88,
+     -0.04,
+     2.78
+    ]
+   },
+   {
+    "type": "move",
+    "axis": "y",
+    "turn": 90,
+    "center": [
+     -0.84,
+     0,
+     3.36
+    ]
+   }
+  ],
+  "AIOverlord_Skirt": [
+   {
+    "type": "split",
+    "part": "AIOverlord_SkirtLeft",
+    "half": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "extra_bones": {
+  "Staff": {
+   "bone": "Hand.R",
+   "head": [
+    -2.41,
+    -0.049,
+    3.32
+   ],
+   "tail": [
+    -2.234,
+    -0.517,
+    3.32
+   ]
+  },
+  "SkirtLeft": {
+   "bone": "Hips",
+   "head": [
+    0.42,
+    0,
+    2.3
+   ],
+   "tail": [
+    0.42,
+    0,
+    1.6
+   ]
+  },
+  "SkirtRight": {
+   "bone": "Hips",
+   "head": [
+    -0.42,
+    0,
+    2.3
+   ],
+   "tail": [
+    -0.42,
+    0,
+    1.6
+   ]
+  }
+ },
+ "parts": {
+  "AIOverlord_Torso": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    2.55
+   ],
+   "width": 0.15
+  },
+  "AIOverlord_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "AIOverlord_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "AIOverlord_Halo": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "AIOverlord_Skirt": {
+   "mode": "rigid",
+   "bone": "SkirtRight"
+  },
+  "AIOverlord_SkirtLeft": {
+   "mode": "rigid",
+   "bone": "SkirtLeft"
+  },
+  "AIOverlord_Scepter": {
+   "mode": "rigid",
+   "bone": "Staff"
+  },
+  "AIOverlord_ForearmL": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "AIOverlord_HandL": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "AIOverlord_ForearmR": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "AIOverlord_HandR": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "AIOverlord_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "AIOverlord_Pauldron.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "AIOverlord_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "AIOverlord_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "AIOverlord_Foot.L": {
+   "mode": "rigid",
+   "bone": "Foot.L"
+  },
+  "AIOverlord_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "AIOverlord_Pauldron.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "AIOverlord_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "AIOverlord_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "AIOverlord_Foot.R": {
+   "mode": "rigid",
+   "bone": "Foot.R"
+  }
+ }
+}
