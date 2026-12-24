@@ -107,10 +107,13 @@ namespace Beastron.Units
             return best;
         }
 
+        // Carried upright: also by a winged unit that has landed.
+        static bool Stands(AnimatorStateInfo state) => state.IsTag(StateTag) || state.IsTag(DragonFlight.GroundTag);
+
         // Which way the spear should point, relative to the unit.
         Vector3 Goal(AnimatorStateInfo state, Transform unit, Vector3 held)
         {
-            if (state.IsTag(StateTag)) return Quaternion.Euler(lean, 0f, 0f) * Vector3.up;
+            if (Stands(state)) return Quaternion.Euler(lean, 0f, 0f) * Vector3.up;
             Transform hand = transform.parent;
             if (state.IsTag(ThrustTag))
             {
@@ -129,7 +132,7 @@ namespace Beastron.Units
         {
             if (animator == null) return;
             var state = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
-            weight = Mathf.MoveTowards(weight, state.IsTag(StateTag) ? 1f : 0f, Time.deltaTime / Mathf.Max(0.01f, blendTime));
+            weight = Mathf.MoveTowards(weight, Stands(state) ? 1f : 0f, Time.deltaTime / Mathf.Max(0.01f, blendTime));
 
             transform.localPosition = restPosition;
             transform.localRotation = restRotation;
@@ -142,7 +145,7 @@ namespace Beastron.Units
             {
                 Vector3 held = transform.rotation * toUp;
                 pointing = Vector3.RotateTowards(pointing, Goal(state, unit, held), 7f * Time.deltaTime, 0f);
-                swing = Mathf.MoveTowards(swing, state.IsTag(StateTag) ? 0f : Swing(unit, unit.TransformDirection(pointing)), 500f * Time.deltaTime);
+                swing = Mathf.MoveTowards(swing, Stands(state) ? 0f : Swing(unit, unit.TransformDirection(pointing)), 500f * Time.deltaTime);
                 Vector3 want = Quaternion.AngleAxis(swing, unit.up) * unit.TransformDirection(pointing);
                 hand.rotation = Quaternion.RotateTowards(Quaternion.identity, Quaternion.FromToRotation(held, want), maxWrist) * hand.rotation;
                 transform.rotation = Quaternion.FromToRotation(transform.rotation * toUp, want) * transform.rotation;

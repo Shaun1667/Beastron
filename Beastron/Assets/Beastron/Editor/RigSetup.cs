@@ -225,8 +225,10 @@ namespace Beastron.EditorTools
             var wing = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "LeftWing" && t.GetComponent<SkinnedMeshRenderer>() == null);
             if (wing != null)
             {
-                animator.gameObject.AddComponent<Beastron.Units.DragonFlight>().CaptureRest(animator);
-                weapons.Add(wing); weapons.Add(wing.parent.Find("RightWing"));
+                var flight = animator.gameObject.AddComponent<Beastron.Units.DragonFlight>(); flight.CaptureRest(animator);
+                if (!flight.HasJaw) { flight.feathered = true; flight.height = 1.2f; flight.bob = 0.09f; flight.beat = 1.6f; flight.fastBeat = 2.1f; flight.lean = 16f; flight.fastLean = 42f; }     // a winged warrior: smaller, quicker, more upright
+                // a warrior falls on the thick shoulders of the wings; a dragon's thin ones are left out
+                foreach (var root in new[] { wing, wing.parent.Find("RightWing") }) weapons.Add(flight.HasJaw ? root : root.GetChild(0));
                 foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>()) { tail.ground = go.transform; // stiff enough not to swing in time with the wing beats
                     tail.radius = 0.24f; tail.stiffness = 420f; tail.falloff = 0.92f; tail.damping = 12f; tail.maxAngle = 9f; }
                 // the thick root of the tail is part of the body that has to lie on the ground; only its thin end is left out

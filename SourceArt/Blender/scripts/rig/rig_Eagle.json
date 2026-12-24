@@ -1,0 +1,775 @@
+{
+ "unit": "Eagle",
+ "stem": "BST_BS_UNIT_Eagle",
+ "body": "Eagle_Body",
+ "joints": {
+  "Hips": [
+   0,
+   0.08,
+   1.05
+  ],
+  "Spine": [
+   0,
+   0.08,
+   1.18
+  ],
+  "Chest": [
+   0,
+   0.07,
+   1.32
+  ],
+  "UpperChest": [
+   0,
+   0.07,
+   1.5
+  ],
+  "Neck": [
+   0,
+   0.1,
+   1.82
+  ],
+  "Head": [
+   0,
+   0.07,
+   1.93
+  ],
+  "HeadTop": [
+   0,
+   0.05,
+   2.16
+  ],
+  "Shoulder": [
+   0.08,
+   0.12,
+   1.77
+  ],
+  "UpperArm": [
+   0.3,
+   0.14,
+   1.785
+  ],
+  "LowerArm": [
+   0.66,
+   0.15,
+   1.765
+  ],
+  "Hand": [
+   1.02,
+   0.12,
+   1.755
+  ],
+  "HandTip": [
+   1.22,
+   0.1,
+   1.73
+  ],
+  "UpperLeg": [
+   0.17,
+   0.08,
+   1.02
+  ],
+  "LowerLeg": [
+   0.21,
+   0.075,
+   0.66
+  ],
+  "Foot": [
+   0.255,
+   0.115,
+   0.2
+  ],
+  "Toes": [
+   0.29,
+   -0.08,
+   0.05
+  ],
+  "ToesTip": [
+   0.3,
+   -0.3,
+   0.04
+  ]
+ },
+ "wings": {
+  "parts": "Eagle_Wing",
+  "bone": "UpperChest",
+  "arm": [
+   [
+    0.2,
+    1.78
+   ],
+   [
+    0.36,
+    1.9
+   ],
+   [
+    0.7,
+    2.26
+   ]
+  ],
+  "fingers": [
+   [
+    [
+     1.23,
+     2.42
+    ],
+    [
+     1.56,
+     2.6
+    ]
+   ],
+   [
+    [
+     1.45,
+     2.35
+    ],
+    [
+     1.88,
+     2.42
+    ]
+   ],
+   [
+    [
+     1.32,
+     2.19
+    ],
+    [
+     1.78,
+     2.1
+    ]
+   ],
+   [
+    [
+     0.89,
+     1.97
+    ],
+    [
+     1.23,
+     1.78
+    ]
+   ],
+   [
+    [
+     0.7,
+     1.78
+    ],
+    [
+     0.95,
+     1.53
+    ]
+   ]
+  ],
+  "edge": [
+   [
+    0.2,
+    1.75
+   ],
+   [
+    0.42,
+    1.32
+   ]
+  ]
+ },
+ "extra_bones": {
+  "Staff": {
+   "bone": "Hand.R",
+   "head": [
+    -1.17,
+    0.09,
+    1.7
+   ],
+   "tail": [
+    -1.1199999999999999,
+    -0.31000000000000005,
+    1.7
+   ]
+  },
+  "Shield": {
+   "bone": "Hand.L",
+   "head": [
+    1.17,
+    0.09,
+    1.7
+   ],
+   "tail": [
+    1.13,
+    -0.31000000000000005,
+    1.7
+   ]
+  }
+ },
+ "fit": {
+  "Eagle_Body": [
+   {
+    "type": "curl",
+    "x": 1.16,
+    "z": 1.755,
+    "r": 0.055,
+    "h": 0.13,
+    "max": 140
+   }
+  ],
+  "Eagle_SpearShaft": [
+   {
+    "type": "hold",
+    "grip": [
+     -1.22,
+     -0.02,
+     1.3
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     1,
+     0,
+     0
+    ],
+    "to": [
+     -1.17,
+     0.09,
+     1.7
+    ],
+    "dir": [
+     0.12,
+     -1,
+     0
+    ],
+    "edge_to": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Eagle_SpearHead": [
+   {
+    "type": "hold",
+    "grip": [
+     -1.22,
+     -0.02,
+     1.3
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     1,
+     0,
+     0
+    ],
+    "to": [
+     -1.17,
+     0.09,
+     1.7
+    ],
+    "dir": [
+     0.12,
+     -1,
+     0
+    ],
+    "edge_to": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Eagle_Shield": [
+   {
+    "type": "hold",
+    "grip": [
+     1.0,
+     -0.11,
+     1.705
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     0,
+     -1,
+     0
+    ],
+    "to": [
+     1.27,
+     0.08,
+     1.71
+    ],
+    "dir": [
+     -0.1,
+     -1,
+     0
+    ],
+    "edge_to": [
+     1,
+     -0.1,
+     0
+    ]
+   }
+  ],
+  "Eagle_Belt": [
+   {
+    "type": "over",
+    "body": "Eagle_Body",
+    "axis": "z",
+    "center": [
+     [
+      1.2,
+      0,
+      0.08
+     ],
+     [
+      1.45,
+      0,
+      0.07
+     ]
+    ],
+    "range": [
+     1.28,
+     1.37
+    ],
+    "gap": 0.006,
+    "cap": 0.4,
+    "snug": true,
+    "grid": [
+     6,
+     72
+    ]
+   }
+  ],
+  "Eagle_Harness": [
+   {
+    "type": "over",
+    "body": "Eagle_Body",
+    "axis": "z",
+    "center": [
+     [
+      1.3,
+      0,
+      0.07
+     ],
+     [
+      1.9,
+      0,
+      0.08
+     ]
+    ],
+    "range": [
+     1.4,
+     1.8
+    ],
+    "gap": 0.006,
+    "cap": 0.4,
+    "snug": true,
+    "grid": [
+     10,
+     72
+    ]
+   }
+  ],
+  "Eagle_Kilt": [
+   {
+    "type": "over",
+    "body": "Eagle_Body",
+    "axis": "z",
+    "center": [
+     [
+      0.9,
+      0,
+      0.07
+     ],
+     [
+      1.3,
+      0,
+      0.08
+     ]
+    ],
+    "range": [
+     0.8,
+     1.25
+    ],
+    "gap": 0.028,
+    "cap": 0.4,
+    "grid": [
+     6,
+     72
+    ]
+   }
+  ],
+  "Eagle_Necklace": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0.0,
+     -0.12
+    ]
+   }
+  ],
+  "Eagle_Pauldron": [
+   {
+    "type": "move",
+    "d": [
+     -0.02,
+     0.1,
+     -0.05
+    ]
+   }
+  ],
+  "Eagle_Wing.L": [
+   {
+    "type": "pinch",
+    "center": [
+     0,
+     0.3,
+     0
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ],
+    "half": [
+     [
+      [
+       0.2,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      0.35
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     -0.05,
+     0.15,
+     -0.3
+    ]
+   }
+  ],
+  "Eagle_Bracer.L": [
+   {
+    "type": "move",
+    "d": [
+     -0.07,
+     0.08,
+     0
+    ]
+   },
+   {
+    "type": "over",
+    "body": "Eagle_Body",
+    "axis": "x",
+    "center": [
+     [
+      0.66,
+      0.15,
+      1.765
+     ],
+     [
+      0.8,
+      0.14,
+      1.768
+     ],
+     [
+      0.95,
+      0.13,
+      1.772
+     ],
+     [
+      1.1,
+      0.115,
+      1.75
+     ]
+    ],
+    "range": [
+     0.74,
+     1.0
+    ],
+    "gap": 0.006,
+    "cap": 0.17,
+    "snug": true,
+    "grid": [
+     8,
+     72
+    ]
+   }
+  ],
+  "Eagle_ShinGuard.L": [
+   {
+    "type": "move",
+    "axis": "z",
+    "turn": 180,
+    "center": [
+     0.235,
+     0.105,
+     0.5
+    ]
+   },
+   {
+    "type": "over",
+    "body": "Eagle_Body",
+    "axis": "z",
+    "center": [
+     [
+      0.2,
+      0.255,
+      0.115
+     ],
+     [
+      0.3,
+      0.235,
+      0.14
+     ],
+     [
+      0.5,
+      0.22,
+      0.14
+     ],
+     [
+      0.75,
+      0.19,
+      0.09
+     ]
+    ],
+    "range": [
+     0.26,
+     0.62
+    ],
+    "gap": 0.006,
+    "cap": 0.2,
+    "snug": true,
+    "grid": [
+     10,
+     72
+    ]
+   }
+  ],
+  "Eagle_Wing.R": [
+   {
+    "type": "pinch",
+    "center": [
+     0,
+     0.3,
+     0
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ],
+    "half": [
+     [
+      [
+       -0.2,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      0.35
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     0.05,
+     0.15,
+     -0.3
+    ]
+   }
+  ],
+  "Eagle_Bracer.R": [
+   {
+    "type": "move",
+    "d": [
+     0.07,
+     0.08,
+     0
+    ]
+   },
+   {
+    "type": "over",
+    "body": "Eagle_Body",
+    "axis": "x",
+    "center": [
+     [
+      -1.1,
+      0.115,
+      1.75
+     ],
+     [
+      -0.95,
+      0.13,
+      1.772
+     ],
+     [
+      -0.8,
+      0.14,
+      1.768
+     ],
+     [
+      -0.66,
+      0.15,
+      1.765
+     ]
+    ],
+    "range": [
+     -1.0,
+     -0.74
+    ],
+    "gap": 0.006,
+    "cap": 0.17,
+    "snug": true,
+    "grid": [
+     8,
+     72
+    ]
+   }
+  ],
+  "Eagle_ShinGuard.R": [
+   {
+    "type": "move",
+    "axis": "z",
+    "turn": 180,
+    "center": [
+     -0.235,
+     0.105,
+     0.5
+    ]
+   },
+   {
+    "type": "over",
+    "body": "Eagle_Body",
+    "axis": "z",
+    "center": [
+     [
+      0.2,
+      -0.255,
+      0.115
+     ],
+     [
+      0.3,
+      -0.235,
+      0.14
+     ],
+     [
+      0.5,
+      -0.22,
+      0.14
+     ],
+     [
+      0.75,
+      -0.19,
+      0.09
+     ]
+    ],
+    "range": [
+     0.26,
+     0.62
+    ],
+    "gap": 0.006,
+    "cap": 0.2,
+    "snug": true,
+    "grid": [
+     10,
+     72
+    ]
+   }
+  ]
+ },
+ "parts": {
+  "Eagle_Belt": {
+   "mode": "skin",
+   "smooth": 20
+  },
+  "Eagle_Harness": {
+   "mode": "skin",
+   "smooth": 10
+  },
+  "Eagle_Necklace": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "Eagle_Pauldron": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "Eagle_Crest": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "Eagle_SpearShaft": {
+   "mode": "rigid",
+   "bone": "Staff"
+  },
+  "Eagle_SpearHead": {
+   "mode": "rigid",
+   "bone": "Staff"
+  },
+  "Eagle_Shield": {
+   "mode": "rigid",
+   "bone": "Shield"
+  },
+  "Eagle_Kilt": {
+   "mode": "cloth",
+   "bone": "Hips",
+   "cloth": [
+    {
+     "z": [
+      1.22,
+      0.65
+     ],
+     "max": 0.4
+    }
+   ],
+   "legs": {
+    "share": 0.8,
+    "z": [
+     1.15,
+     0.9
+    ],
+    "x": 0.1
+   }
+  },
+  "Eagle_Wing.L": {
+   "mode": "wing"
+  },
+  "Eagle_Bracer.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "Eagle_ShinGuard.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "Eagle_Wing.R": {
+   "mode": "wing"
+  },
+  "Eagle_Bracer.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "Eagle_ShinGuard.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  }
+ }
+}

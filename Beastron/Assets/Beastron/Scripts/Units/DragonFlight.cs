@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Beastron.Units
 {
     /// <summary>
-    /// Makes an upright dragon with a person's skeleton fly: on top of whatever clip plays it is lifted off the ground, leans forward, lets its legs hang and beats its wings
+    /// Makes an upright dragon (or a winged warrior: no jaw bone, no fire) with a person's skeleton fly: on top of whatever clip plays it is lifted off the ground, leans forward, lets its legs hang and beats its wings
     /// (bones "LeftWing" > "LeftWingFore" > "LeftWingF1a" > "LeftWingF1b" ...). In animator states with the tag <see cref="GroundTag"/> or with <see cref="airborne"/> off it stands on the ground
     /// with folded wings; with the tag <see cref="BreathTag"/> or <see cref="breathing"/> it stretches its neck towards <see cref="target"/> and opens its jaw ("Jaw1");
     /// in death states it drops out of the sky with limp wings. Game code moves the root along the ground; the speed leans the body further.
@@ -39,6 +39,8 @@ namespace Beastron.Units
         public float lean = 32f, fastLean = 52f;
         [Tooltip("Degrees the wings are laid back, and beat to either side of that.")]
         public float sweep = 28f, stroke = 34f;
+        [Tooltip("Feathered wings: folded with the tips down along the back, and spread flat in death.")]
+        public bool feathered;
         [Tooltip("Seconds to take off or land, and to fall when dead.")]
         public float liftTime = 1.1f, fallTime = 0.75f;
         [Tooltip("Degrees the jaw opens, and the fire sweeps to either side when there is no target.")]
@@ -50,7 +52,7 @@ namespace Beastron.Units
         [SerializeField, HideInInspector] Quaternion jawRest; [SerializeField, HideInInspector] Vector3 jawAxis;
 
         // degrees each finger closes towards the innermost one when folded
-        static readonly float[] Close = { 62f, 38f, 20f, 8f, 0f };
+        static readonly float[] Close = { 62f, 38f, 20f, 8f, 0f }, CloseFeathers = { 98f, 86f, 72f, 44f, 26f };
 
         float lift, fall, phase, speed, breath, limp; Vector3 last; bool started;
 
@@ -62,6 +64,7 @@ namespace Beastron.Units
         /// <summary>Where the fire leaves the mouth, and the way it goes.</summary>
         public Vector3 Mouth => jaw.position; public Vector3 Aim => animator.GetBoneTransform(HumanBodyBones.Head).rotation * headAhead;
         [SerializeField, HideInInspector] Vector3 headAhead;
+        public bool HasJaw => jaw != null;
         /// <summary>Lowest wing point above the ground.</summary>
         public float WingLow => wings.Min(w => Points(w).Min(p => Height(p)));
 
@@ -82,7 +85,8 @@ namespace Beastron.Units
                 list.Add(w);
             }
             wings = list.ToArray();
-            jaw = all.First(t => t.name == "Jaw1"); jawRest = jaw.localRotation; jawAxis = Quaternion.Inverse(jaw.rotation) * transform.right;
+            jaw = all.FirstOrDefault(t => t.name == "Jaw1");
+            if (jaw != null) { jawRest = jaw.localRotation; jawAxis = Quaternion.Inverse(jaw.rotation) * transform.right; }
             headAhead = Quaternion.Inverse(owner.GetBoneTransform(HumanBodyBones.Head).rotation) * transform.forward;
         }
 
@@ -154,10 +158,16 @@ namespace Beastron.Units
                 neck.rotation = Quaternion.Slerp(Quaternion.identity, off, 0.5f) * neck.rotation;
                 head.rotation = Quaternion.FromToRotation(head.rotation * headAhead, Vector3.Slerp(now, want, b)) * head.rotation;
             }
-            jaw.localRotation = jawRest * Quaternion.AngleAxis(jawOpen * Mathf.SmoothStep(0f, 1f, breath) * (0.9f + 0.1f * Mathf.Sin(Time.time * 23f)), jawAxis);
+            if (jaw != null) jaw.localRotation = jawRest * Quaternion.AngleAxis(jawOpen * Mathf.SmoothStep(0f, 1f, breath) * (0.9f + 0.1f * Mathf.Sin(Time.time * 23f)), jawAxis);
 
             foreach (var w in wings) Pose(w, flap, fast);
-            if (limp > 0f || lift < 1f) foreach (var w in wings) KeepUp(w);
+            if ((limp > 0f || lift < 1f) && !(feathered && dead)) foreach (var w in wings) KeepUp(w);
+        }
+
+        /// <summary>Lays the feathered wings of a fallen body on the ground; called once the body itself lies on it.</summary>
+        public void SettleWings()
+        {
+            if (feathered && limp > 0f && wings != null) foreach (var w in wings) KeepUp(w);
         }
 
         void Turn(HumanBodyBones bone, Vector3 axis, float degrees)
@@ -169,17 +179,17 @@ namespace Beastron.Units
         // Angles are given in the unit as it stands in the bind pose: wings spread in the plane of the back, spine up.
         void Pose(Wing w, float flap, float fast)
         {
-            float s = w.side, folded = (1f - flap) * (1f - 0.45f * limp);
+            float s = w.side, folded = (1f - flap) * (1f - (feathered ? 0.8f : 0.45f) * limp), droop = feathered ? 0f : limp;
             // the downstroke (towards the belly) is quicker than the way back; elbow and fingers follow later, and the fingers close a little on the way back
             float a = Beat(phase), a2 = Beat(phase - 0.7f), a3 = Beat(phase - 1.3f), back = Mathf.Max(0f, -Mathf.Cos(phase - 0.5f));
             float amount = stroke * (1f + 0.15f * fast) * flap * (1f - 0.3f * breath);     // shorter beats while breathing fire: the body is held steady
-            Quaternion root = Quaternion.AngleAxis(-(sweep + 14f * fast) * flap - 55f * limp * (1f - folded), Vector3.right) * Quaternion.AngleAxis(-s * (a * amount - 6f * flap) + s * (52f * folded + 25f * limp), Vector3.up);
+            Quaternion root = Quaternion.AngleAxis(-(sweep + 14f * fast) * flap - 55f * droop * (1f - folded), Vector3.right) * Quaternion.AngleAxis(-s * (a * amount - 6f * flap) + s * ((feathered ? 30f : 52f) * folded + 25f * droop), Vector3.up);
             Set(w, 0, root);
             Set(w, 1, Quaternion.AngleAxis(-s * a2 * amount * 0.45f, Vector3.up) * Quaternion.AngleAxis(-s * 10f * back * flap, Vector3.forward));
             for (int i = 0; i < w.fingers.Length; i++)
             {
-                float close = Close[Mathf.Min(i, Close.Length - 1)];
-                Set(w, 2 + i, Quaternion.AngleAxis(-s * a3 * amount * 0.3f, Vector3.up) * Quaternion.AngleAxis(-s * close * (folded + 0.22f * back * flap + 0.3f * limp * (1f - folded)), Vector3.forward));
+                float close = (feathered ? CloseFeathers : Close)[Mathf.Min(i, Close.Length - 1)];
+                Set(w, 2 + i, Quaternion.AngleAxis(-s * a3 * amount * 0.3f, Vector3.up) * Quaternion.AngleAxis(-s * close * (folded + 0.22f * back * flap + 0.3f * droop * (1f - folded)), Vector3.forward));
                 Set(w, 2 + w.fingers.Length + i, Quaternion.AngleAxis(-s * Beat(phase - 1.9f) * amount * 0.35f, Vector3.up));
             }
         }

@@ -29,7 +29,7 @@
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
   {"type":"fan","center":[[x,y,z],...],"r":[none,full],"back":[none,full],"x":[none,full],"zmin":z,"turn":degrees}   swing the flight feathers that hang below both arms backward about the arm's centre line, so that they
         trail behind an arm that is let down; r = distance from the line, back = how far behind it, over which the turn sets in
-  {"type":"pinch","center":[x,y,z],"scale":f,"half":[[point,normal,width],...]}   draw what lies in front of all these planes together towards the centre, fading in over `width` (a tail too long for the robe over it)
+  {"type":"pinch","center":[x,y,z],"scale":f or [fx,fy,fz],"half":[[point,normal,width],...]}   draw what lies in front of all these planes together towards the centre, fading in over `width` (a tail too long for the robe over it)
   {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R; "both":true = both hands of a body)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
   {"type":"tube","part":name,"start":..,"start_dir":..,"end":..,"end_dir":..,"length":m,"r":r,"rib":m,"pitch":m,"dark":[part,[x,y,z]],"glow":[part,[x,y,z]],"glowing":[[0..1,0..1],..]}   new part: a ribbed hose between two points,
@@ -204,7 +204,7 @@ def fan(o,c):
 def pinch(o,c):
     P=world(o); f=np.ones(len(P)); q=np.array(c['center'],float)
     for p,n,w in c['half']: n=np.array(n,float); t=np.clip((P-np.array(p,float))@(n/np.linalg.norm(n))/w,0,1); f*=t*t*(3-2*t)
-    write(o,q+(P-q)*(1-f*(1-c['scale']))[:,None]); print('FIT pinch',o.name,'verts',int((f>.5).sum()),flush=True)
+    write(o,q+(P-q)*(1-f[:,None]*(1-np.asarray(c['scale'])))); print('FIT pinch',o.name,'verts',int((f>.5).sum()),flush=True)
 def hold(o,c):
     k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
     def frame(a,e): a=np.array(a,float); a/=np.linalg.norm(a); e=np.array(e,float); e-=a*(e@a); e/=np.linalg.norm(e); return np.stack([a,e,np.cross(a,e)],1)

@@ -48,6 +48,9 @@ namespace Beastron.Units
                 {
                     if (weapons.Exists(w => r.bones[pair.Key].IsChildOf(w))) continue;
                     Transform bone = r.bones[pair.Key];
+                    // of a feathered wing only the thick shoulder carries the body, not the feathers hanging from it
+                    if (bone.name == "LeftWing" || bone.name == "RightWing") pair.Value.RemoveAll(q => Vector3.Distance(bone.TransformPoint(q), bone.position) > 0.28f * owner.transform.lossyScale.y);
+                    if (pair.Value.Count == 0) continue;
                     int part = bone.IsChildOf(left) ? 1 : bone.IsChildOf(right) ? 2 : bone.IsChildOf(leftFoot) ? 3 : bone.IsChildOf(rightFoot) ? 4 : 0;
                     foreach (var q in Outermost(pair.Value)) { b.Add(bone); p.Add(q); l.Add(part); }
                 }
@@ -85,6 +88,7 @@ namespace Beastron.Units
             if (weight <= 0f) return;
             float lift = floor - Height(Lowest(0));
             if (lift > 0f) animator.GetBoneTransform(HumanBodyBones.Hips).position += transform.up * lift;      // in full also while fading: the feet have had only their share so far
+            if (TryGetComponent<DragonFlight>(out var flight)) flight.SettleWings();
             Lay(1, animator.GetBoneTransform(HumanBodyBones.LeftUpperArm), floor, weight);
             Lay(2, animator.GetBoneTransform(HumanBodyBones.RightUpperArm), floor, weight);
         }
