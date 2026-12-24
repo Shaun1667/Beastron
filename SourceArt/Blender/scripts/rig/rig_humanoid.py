@@ -4,6 +4,7 @@
   chain     tails and the like: `count` extra bones laid along the part's long axis, starting at the end nearest `bone`,
             weights blended along the chain -> driven in Unity by SpringChain
             optional "points": [...] a rough centre line for a part that curves back (hose); the bones then start at its first point
+            "joints" (written by the fit "links"): a chain of separate links, each rigid on its own bone
   skin      garments that bend with the body (sleeves): weights copied from the nearest body surface; below `hips_below` only Hips.
             optional "cloth": [zones] frees parts of it: {"z":[pinned,free],"xmin":,"xmax":,"ymin":,"max":0..1}; "calm": {"r":m,"k":f} damps it near the body chain
   body_chain (top level) a tail that is part of the body mesh: {"prefix","bone","points":[...],"y":[none,full],"z":[none,full]}
@@ -43,7 +44,8 @@ for name,p in C['parts'].items():       # chain bones follow the part's centre l
     if p['mode']!='chain': continue
     o=bpy.data.objects[name]; P=np.array([o.matrix_world@v.co for v in o.data.vertices]); c=P.mean(0); ax=np.linalg.svd(P-c,full_matrices=False)[2][0]; t=(P-c)@ax
     par=np.array(ad.edit_bones[p['bone']].head); n=p.get('count',3); pre=p.get('prefix',name.split('_')[-1])
-    if 'points' in p:
+    if 'joints' in p: js=p['joints']; n=len(js)-1; t=(np.arange(len(P))//(len(P)//n)+.5)/n
+    elif 'points' in p:
         L=np.array(p['points'],float)
         for _ in range(4):      # settle the line into the middle of the part, evenly divided
             cum=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(L,axis=0),axis=1))]); L=np.stack([np.interp(np.linspace(0,cum[-1],2*n+1),cum,L[:,i]) for i in range(3)],1)

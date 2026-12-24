@@ -34,6 +34,8 @@
   {"type":"lay","center":[x,y,z],"start":[x,y,z],"start_dir":..,"start_wide":..,"end":..,"end_dir":..,"end_wide":..,"scale":f,"end_scale":f,"taper":m}   lay an arched belt (centre of its arch given) along a new curve
         of the same length between two points; dir = the way it leaves each end, wide = where the inner side of the arch goes there; thinner at the ends. Also gives the chain its "points"
   {"type":"array","at":[x,y,z],"dir":[x,y,z],"copies":{name:degrees,..}}   copies of this part turned about an axis (the fingers of a claw), each a part of its own
+  {"type":"links","part":name,"start":[x,y,z],"dir":..,"side":..,"n":count,"pitch":m,"wide":m,"r":m,"like":[[x,y,z],..]}   new part: a chain of n interlocked links, coloured like this part at the
+        given places in turn. Also gives the chain its "joints" (where the links touch), each link then follows a bone of its own
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
@@ -294,6 +296,23 @@ def tube(o,c):
         for j in range(seg): face((R[k][j],R[k][(j+1)%seg],R[k+1][(j+1)%seg],R[k+1][j]),G if lit(k) and lit(k+1) else D,k)
     face(R[0][::-1],D,0); face(R[-1],D,n); bmesh.ops.triangulate(bm,faces=bm.faces[:]); q=o.copy(); q.data=o.data.copy(); q.name=c['part']; o.users_collection[0].objects.link(q); q.matrix_world.identity(); q.data.clear_geometry(); bm.to_mesh(q.data); m=len(bm.faces); bm.free(); q.data.update()
     CFG['parts'][q.name]['points']=it(np.linspace(0,s[-1],11),X).round(3).tolist(); print('FIT tube',q.name,'faces',m,'length %.2f'%s[-1],flush=True)
+def links(o,c):
+    a=np.array(c['start'],float); d=np.array(c['dir'],float); d/=np.linalg.norm(d); s=np.array(c['side'],float); s-=d*(s@d); s/=np.linalg.norm(s); e=np.cross(d,s); p,r,n=c['pitch'],c['r'],c['n']; w=c['wide']/2-r; h=p/2+r-w; V,F,U=[],[],[]; m,k=16,6
+    uvs=[texel([o.name,q]) for q in c['like']]
+    for i in range(n):
+        q,z=(s,e) if i%2 else (e,s); mid=a+d*p*(i+.5); b=len(V)
+        for j in range(m):      # a stadium: two half circles, h apart from the middle
+            t=2*math.pi*(j+.5)/m; out=d*math.cos(t)+q*math.sin(t); C=mid+out*w+d*h*(1 if math.cos(t)>0 else -1)
+            V+=[tuple(C+r*(math.cos(f)*out+math.sin(f)*z)) for f in np.linspace(0,2*math.pi,k,endpoint=False)]
+        for j in range(m):
+            for f in range(k): F.append((b+j*k+f,b+j*k+(f+1)%k,b+(j+1)%m*k+(f+1)%k,b+(j+1)%m*k+f)); U.append(uvs[i%len(uvs)])
+    me=bpy.data.meshes.new(c['part']); me.from_pydata(V,[],F); l=me.uv_layers.new(name=o.data.uv_layers.active.name)
+    for f,u in zip(me.polygons,U):
+        f.use_smooth=True
+        for g,i in enumerate(f.loop_indices): l.data[i].uv=(u[0]+.0006*(g in(1,2)),u[1]+.0006*(g>1))
+    import bmesh
+    bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]); bmesh.ops.triangulate(bm,faces=bm.faces[:]); bm.to_mesh(me); bm.free()
+    me.materials.append(o.data.materials[0]); x=bpy.data.objects.new(c['part'],me); o.users_collection[0].objects.link(x); bpy.context.view_layer.update(); CFG['parts'][x.name]['joints']=[(a+d*p*i).round(4).tolist() for i in range(n+1)]; print('FIT links',x.name,n,'faces',len(me.polygons),flush=True)
 def array(o,c):
     a=np.array(c['at'],float); P=world(o)-a
     for name,deg in c['copies'].items():
@@ -305,6 +324,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array}
+    F={'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

@@ -40,6 +40,7 @@ namespace Beastron.EditorTools
                     Vector3 p = m.MultiplyPoint3x4(v); low = Mathf.Min(low, p.y - an.transform.position.y);
                     if (pose != null) { pose.Write(p.x); pose.Write(p.y); pose.Write(p.z); }
                 }
+                if (r.GetComponent<Cloth>() != null) continue;      // baked without its simulation: not where it is seen
                 if (low < body) lowest = r.name;
                 if (rifle != null && System.Array.IndexOf(r.bones, rifle.transform) >= 0 && r.name.Contains(rifle.name)) weapon = Mathf.Min(weapon, low); else body = Mathf.Min(body, low);
             }
@@ -47,6 +48,9 @@ namespace Beastron.EditorTools
             string s = $" body {body:F3} {lowest}";
             if (an.TryGetComponent<Beastron.Units.PodLauncher>(out var pods)) s += $" launching {pods.Launching} off {pods.Off:F1} shots {pods.Shots}";
             if (an.TryGetComponent<Beastron.Units.FistGrip>(out var fist)) s += $" fist {fist.Angle:F0}";
+            if (an.TryGetComponent<Beastron.Units.ShoulderCharge>(out var charge)) s += $" charge {charge.Weight:F1} off {charge.Off:F0}";
+            var flail = an.GetComponentInChildren<Beastron.Units.FlailSwing>();
+            if (flail != null) s += $" taut {flail.Taut:F2} ball {flail.Ball.y - an.transform.position.y:F2}";
             if (rifle == null) return s;
             Vector3 b = an.transform.InverseTransformDirection(rifle.Barrel);
             return s + $" weapon {weapon:F2} yaw {Mathf.Atan2(b.x, b.z) * Mathf.Rad2Deg:F0} pitch {Mathf.Asin(Mathf.Clamp(b.y, -1f, 1f)) * Mathf.Rad2Deg:F0} palm {rifle.PalmGap:F3} grip {rifle.GripSlip:F3}";

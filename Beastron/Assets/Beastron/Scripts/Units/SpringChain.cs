@@ -20,6 +20,11 @@ namespace Beastron.Units
         [Tooltip("Largest bend of one bone away from its rest direction, in degrees.")]
         [Range(0f, 90f)] public float maxAngle = 28f;
 
+        [Tooltip("Optional: the unit; the chain is then kept above the ground it stands on, so that a tail does not sink in when the unit falls.")]
+        public Transform ground;
+        [Tooltip("Thickness (radius) of the chain above that ground, in metres.")]
+        public float radius = 0.04f;
+
         struct Link { public Transform bone; public Quaternion restLocal; public Vector3 tipLocal; public float length; public Vector3 tip, vel; public float stiff; }
         readonly List<Link> links = new List<Link>();
 
@@ -51,6 +56,11 @@ namespace Beastron.Units
                 Vector3 d = next - l.bone.position;
                 Vector3 restDir = (rest - l.bone.position).normalized;
                 next = l.bone.position + Vector3.RotateTowards(restDir, d.normalized, maxAngle * Mathf.Deg2Rad, 0f) * l.length;
+                if (ground != null)
+                {
+                    float low = Vector3.Dot(next - ground.position, ground.up) - radius;
+                    if (low < 0f) next = l.bone.position + (next - ground.up * low - l.bone.position).normalized * l.length;
+                }
                 l.vel = (next - l.tip) / dt; l.tip = next; links[i] = l;
                 l.bone.rotation = Quaternion.FromToRotation(rest - l.bone.position, next - l.bone.position) * l.bone.rotation;
             }

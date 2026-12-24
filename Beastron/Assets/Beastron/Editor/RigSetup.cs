@@ -131,6 +131,7 @@ namespace Beastron.EditorTools
                 string prefix = t.name.Substring(0, t.name.Length - 1);
                 if (t.childCount == 0 || t.GetChild(0).name != prefix + "2") continue;
                 if (char.IsDigit(prefix[prefix.Length - 1])) continue;   // the 11th bone of a long chain, not the start of one
+                if (prefix == "Flail") continue;     // see below
                 if (prefix == "Hose")   // fixed at both ends: from the tanks to the weapon arm
                 {
                     t.gameObject.AddComponent<Beastron.Units.HoseBetween>().CaptureRest(animator.GetBoneTransform(HumanBodyBones.RightLowerArm));
@@ -176,6 +177,18 @@ namespace Beastron.EditorTools
                 weapons.Add(t);
                 log.AppendLine($"held rifle {t.name} under {t.parent.name}");
             }
+            // the chain of a flail hangs from its handle, the ball on the last link
+            var flail = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Flail1" && t.GetComponent<SkinnedMeshRenderer>() == null);
+            if (flail != null)
+            {
+                flail.gameObject.AddComponent<Beastron.Units.FlailSwing>().CaptureRest(animator);
+                weapons.Add(flail);
+                // a long tail would hold the fallen body up: it is left out there and lies on the ground by itself
+                foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>()) { tail.ground = go.transform; weapons.Add(tail.transform); }
+                log.AppendLine($"flail {flail.name} under {flail.parent.name}");
+            }
+            // an armoured shoulder is there to ram with
+            if (go.GetComponentsInChildren<SkinnedMeshRenderer>().Any(r => r.name.EndsWith("RamShield"))) { animator.gameObject.AddComponent<Beastron.Units.ShoulderCharge>(); log.AppendLine("shoulder charge"); }
             // rocket pods have bones of their own on the shoulders
             var pods = go.GetComponentsInChildren<Transform>().Where(t => (t.name == "PodLeft" || t.name == "PodRight") && t.GetComponent<SkinnedMeshRenderer>() == null).ToArray();
             if (pods.Length > 0)

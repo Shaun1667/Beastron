@@ -67,6 +67,7 @@ namespace Beastron.EditorTools
             bool claws = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ClawDischarge>() != null;
             bool dish = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.DishScan>() != null;
             bool fists = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.FistGrip>() != null;
+            bool charge = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ShoulderCharge>() != null;
             foreach (var n in order)
             {
                 var s = sm.AddState(n); s.motion = all[n]; states.Add(s);
@@ -83,6 +84,7 @@ namespace Beastron.EditorTools
                 if (dish && (n.Contains("Magic") || n.Contains("Cast"))) s.tag = Beastron.Units.DishScan.HackTag;
                 if (fists && (n.Contains("Punch") || n.Contains("MeleeAttack"))) s.tag = Beastron.Units.FistGrip.FistTag;
                 if (fists && n.Contains("Roaring")) s.tag = Beastron.Units.FistGrip.OpenTag;
+                if (charge && n.Contains("Run")) s.tag = Beastron.Units.ShoulderCharge.StateTag;
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
