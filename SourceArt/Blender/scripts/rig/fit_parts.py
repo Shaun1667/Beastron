@@ -27,6 +27,9 @@
         measured around the limb's centre line (t along the axis; u,v = x,y or y,z); snug = also pull it in; cap = largest body radius to believe
         "axis":"loop" + "at":[x,y,z] instead of center: a strap lying in a tilted plane of its own (bandolier) moves in that plane, away from the point `at`
   {"type":"curl","x":knuckle,"z":finger mid-height,"r":bend radius,"max":degrees}   close the open fingers of both arms (T-pose, palm down) around a grip
+  {"type":"fan","center":[[x,y,z],...],"r":[none,full],"back":[none,full],"x":[none,full],"zmin":z,"turn":degrees}   swing the flight feathers that hang below both arms backward about the arm's centre line, so that they
+        trail behind an arm that is let down; r = distance from the line, back = how far behind it, over which the turn sets in
+  {"type":"pinch","center":[x,y,z],"scale":f,"half":[[point,normal,width],...]}   draw what lies in front of all these planes together towards the centre, fading in over `width` (a tail too long for the robe over it)
   {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R; "both":true = both hands of a body)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
   {"type":"tube","part":name,"start":..,"start_dir":..,"end":..,"end_dir":..,"length":m,"r":r,"rib":m,"pitch":m,"dark":[part,[x,y,z]],"glow":[part,[x,y,z]],"glowing":[[0..1,0..1],..]}   new part: a ribbed hose between two points,
@@ -195,6 +198,13 @@ def plug(o,c):
 def curl(o,c):
     P=world(o); x0,z0,R=c['x'],c['z'],c['r']; mx=math.radians(c.get('max',170)); s=np.abs(P[:,0])-x0; m=(s>0)&(np.abs(P[:,2]-z0)<c.get('h',.12)); s=s[m]; h=P[m,2]-z0; t=np.minimum(s/R,mx); rest=s-t*R; h=np.maximum(h,-R*.6)
     P[m,0]=np.sign(P[m,0])*(x0+(R+h)*np.sin(t)+rest*np.cos(t)); P[m,2]=z0-R+(R+h)*np.cos(t)-rest*np.sin(t); write(o,P); print('FIT curl',o.name,'verts',int(m.sum()),'most %.0f deg'%math.degrees(t.max()),flush=True)
+def fan(o,c):
+    P=world(o); L=np.array(c['center'],float); x=np.abs(P[:,0]); u=P[:,1]-np.interp(x,L[:,0],L[:,1]); v=P[:,2]-np.interp(x,L[:,0],L[:,2]); s=lambda t,r:(lambda q:q*q*(3-2*q))(np.clip((t-r[0])/(r[1]-r[0]),0,1))
+    f=s(np.hypot(u,v),c['r'])*s(u,c['back'])*s(x,c['x'])*(v<0)*(P[:,2]>c.get('zmin',-9)); a=f*math.radians(c['turn']); P[:,1]+=u*np.cos(a)-v*np.sin(a)-u; P[:,2]+=u*np.sin(a)+v*np.cos(a)-v; write(o,P); print('FIT fan',o.name,'verts',int((f>.5).sum()),flush=True)
+def pinch(o,c):
+    P=world(o); f=np.ones(len(P)); q=np.array(c['center'],float)
+    for p,n,w in c['half']: n=np.array(n,float); t=np.clip((P-np.array(p,float))@(n/np.linalg.norm(n))/w,0,1); f*=t*t*(3-2*t)
+    write(o,q+(P-q)*(1-f*(1-c['scale']))[:,None]); print('FIT pinch',o.name,'verts',int((f>.5).sum()),flush=True)
 def hold(o,c):
     k=np.array([-1,1,1]) if o.name.endswith('.R') else np.ones(3)
     def frame(a,e): a=np.array(a,float); a/=np.linalg.norm(a); e=np.array(e,float); e-=a*(e@a); e/=np.linalg.norm(e); return np.stack([a,e,np.cross(a,e)],1)
@@ -382,6 +392,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
+    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'fan':fan,'pinch':pinch,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

@@ -25,7 +25,7 @@ namespace Beastron.Units
 
         float weight;
 
-        /// <summary>Call in the bind pose. Parts that hang on one of the given bones are left out.</summary>
+        /// <summary>Call in the bind pose. Parts that hang on one of the given bones are left out, and so is cloth that hangs freely.</summary>
         public void CaptureRest(Animator owner, List<Transform> weapons)
         {
             animator = owner;
@@ -36,8 +36,10 @@ namespace Beastron.Units
             {
                 var perBone = new Dictionary<int, List<Vector3>>();
                 var weights = r.sharedMesh.boneWeights; var verts = r.sharedMesh.vertices;
+                var free = r.GetComponent<Cloth>() != null ? r.sharedMesh.colors : new Color[0];      // red = how free the cloth is
                 for (int i = 0; i < verts.Length; i++)
                 {
+                    if (i < free.Length && free[i].r > 0.1f) continue;
                     int k = weights[i].boneIndex0;
                     if (!perBone.TryGetValue(k, out var list)) perBone[k] = list = new List<Vector3>();
                     list.Add(r.bones[k].InverseTransformPoint(r.transform.TransformPoint(verts[i])));

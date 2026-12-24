@@ -80,7 +80,7 @@ namespace Beastron.EditorTools
                 if (Upright.Any(n.Contains)) s.tag = Beastron.Units.UprightWeapon.StateTag;
                 if (n.Contains("Death") || n.Contains("Dying")) s.tag = Beastron.Units.ShieldGuard.LooseTag;
                 if (spear && (n.Contains("MeleeAttack") || n.Contains("MagicAttack"))) s.tag = Beastron.Units.UprightWeapon.ThrustTag;
-                if (spear && n.Contains("CastSpell")) s.tag = Beastron.Units.UprightWeapon.StateTag;     // raised with both hands
+                if (spear && (n.Contains("CastSpell") || n.Contains("MagicArea"))) s.tag = Beastron.Units.UprightWeapon.StateTag;     // raised with both hands
                 if (n == "BowDraw" || n == "BowOverdraw") s.tag = Beastron.Units.HeldBow.DrawTag;
                 if (n == "BowRelease") s.tag = Beastron.Units.HeldBow.ReleaseTag;
                 // feet go where the clip puts them, also on legs of other proportions

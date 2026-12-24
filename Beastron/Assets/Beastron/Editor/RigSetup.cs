@@ -25,6 +25,9 @@ namespace Beastron.EditorTools
         /// <summary>For a shield on the arm of a unit with a thick torso: centre (unit space) and radius (w) of a ball for the torso, which shield and forearms stay out of (the shield also out of pelvis, head and legs, sized after it); the shield also follows the arm more. w = 0: not used.</summary>
         public static Vector4 Torso = Vector4.zero;
 
+        /// <summary>For a fan-shaped tail (bones Tail1, Tail2) worn under a robe: half its width at the tip. Bars across the tail then hold the cloth off it, and it swings less.</summary>
+        public static float CoveredTail = 0f;
+
         /// <summary>Creates M_&lt;unit&gt; in &lt;unitFolder&gt;/Materials from a template material and the unit's three textures, copying the template textures' import settings.</summary>
         public static string SetupMaterial(string unit, string unitFolder, string templateMatPath)
         {
@@ -144,6 +147,7 @@ namespace Beastron.EditorTools
                 }
                 var chain = t.gameObject.AddComponent<Beastron.Units.SpringChain>();
                 if (prefix.StartsWith("Ear")) { chain.stiffness = 500f; chain.damping = 14f; chain.gravity = 0f; chain.maxAngle = 12f; } // stand by themselves, only twitch
+                if (prefix == "Tail" && CoveredTail > 0f) { chain.stiffness = 400f; chain.damping = 14f; chain.gravity = 0f; chain.maxAngle = 6f; }
                 if (prefix == "Trunk") { chain.stiffness = 160f; chain.damping = 6f; chain.gravity = 0f; chain.falloff = 0.8f; chain.maxAngle = 14f; chain.ground = go.transform; chain.radius = 0.08f; } // heavy, hangs close in front of the chest
                 log.AppendLine($"spring chain {t.name} under {t.parent.name}");
             }
@@ -355,6 +359,16 @@ namespace Beastron.EditorTools
             Add(HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, 0.17f);
             Add(HumanBodyBones.Hips, HumanBodyBones.Chest, 0.30f);
             Add(HumanBodyBones.Chest, HumanBodyBones.Neck, 0.30f);
+            if (CoveredTail > 0f)
+            {
+                Transform t1 = a.GetComponentsInChildren<Transform>().First(t => t.name == "Tail1"), t2 = t1.Find("Tail2");
+                for (int k = 0; k <= 2; k++)      // at the start, the middle and the tip of the second bone
+                {
+                    var g = new GameObject("ClothCollider_Tail" + k); g.transform.SetParent(t2, false);
+                    g.transform.position = t2.position + (t2.position - t1.position) * (k * 0.5f); g.transform.rotation = a.transform.rotation;
+                    var c = g.AddComponent<CapsuleCollider>(); c.direction = 0; c.radius = 0.05f; c.height = 2f * CoveredTail * (0.7f + 0.15f * k); c.isTrigger = true; list.Add(c);
+                }
+            }
             return list.ToArray();
         }
     }

@@ -12,6 +12,8 @@
             and "island":{"seed":[x,y,z],"box":[[lo],[hi]]} = only the part of the surface that hangs together with the point nearest `seed` inside this box (a trunk close in front of the chest)
   hard_body (top level) {"bone","y":[none,full],"z":[none,full],"x":[none,full] (leaves the elbows out),"color":{"min":f,"x":m,"z":[lo,hi]}}: a shell that is part of the body mesh and must not bend follows one bone: everything behind
             the y ramp and above the z ramp, and the breast plate, told from the green skin by its texture colour (red over green, share of the brightness, above `min`)
+  feathers (top level) {"y":[none,full],"x":[none,full],"z":[none,full],"elbow":[upper,lower]}: flight feathers behind the arms (see the fit "fan") follow only upper arm and forearm, changing over wide around the elbow so
+            that they spread when it bends; clothes do not copy their weights
   wing      a bat-like wing, left and right part, see "wings"
   wings (top level) {"parts":"<Name>_Wing","bone","arm":[shoulder,elbow,wrist],"fingers":[[knuckle,tip],..],"edge":[[..],..]}: left-hand points as [x,z], the depth is taken from the mesh. Bones Wing, WingFore and
             WingF<k>a, WingF<k>b per finger; the skin between them follows the nearest ones, the inner edge follows Wing
@@ -103,6 +105,14 @@ if 'body' in C:
     for v in body.data.vertices:
         for g in v.groups: BW[v.index,g.group]=g.weight
     BW/=BW.sum(1,keepdims=True)
+    plume=np.zeros(len(BP))
+    if 'feathers' in C:
+        c=C['feathers']; x=np.abs(BP[:,0]); plume=smooth(BP[:,1],*c['y'])*smooth(x,*c['x'])*smooth(BP[:,2],*c['z']); e=smooth(x,*c['elbow']); t=np.zeros_like(BW); ix=np.arange(len(BP)); L=BP[:,0]>0
+        for sd,m in (('.L',L),('.R',~L)): t[m,names.index('UpperArm'+sd)]=1-e[m]; t[m,names.index('LowerArm'+sd)]=e[m]
+        BW=BW*(1-plume[:,None])+t*plume[:,None]; print('RIG feathers verts',int((plume>.5).sum()),flush=True)
+        for g in body.vertex_groups:
+            g.remove(list(range(len(BP))))
+            for i in np.nonzero(BW[:,g.index]>1e-3)[0]: g.add([int(i)],float(BW[i,g.index]),'REPLACE')
     if 'hard_body' in C:
         c=C['hard_body']; f=smooth(BP[:,1],*c['y'])*smooth(BP[:,2],*c['z'])*smooth(np.abs(BP[:,0]),*c.get('x',[1e9,1e8])); E=np.array([e.vertices for e in body.data.edges]); deg=np.bincount(E.ravel(),minlength=len(BP)).clip(1)
         def blur(q,n):
@@ -122,7 +132,7 @@ if 'body' in C:
         for k in range(len(pts)-1):
             a,b=np.array(pts[k]),np.array(pts[k+1]); u=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); d=np.linalg.norm(P-a-u[:,None]*(b-a),axis=1); m=d<best; best[m]=d[m]; pos[m]=k+u[m]
         return best,pos
-    keep=np.ones(len(BP),bool); full,allg=BW,names      # garments keep copying BW, the weights without the chains
+    keep=plume<.05; full,allg=BW,names      # garments keep copying BW, the weights without the chains
     for c in chains_b:
         n=len(c['points'])-1; f=np.ones(len(BP))
         for i,ax in enumerate('xyz'):
