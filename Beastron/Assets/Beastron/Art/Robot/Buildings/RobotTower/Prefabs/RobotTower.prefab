@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2428413296261792112
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -9008477731560611573, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7787281782696826767, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1272173674063401086, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_Name
+      value: RobotTower
+      objectReference: {fileID: 0}
+    - target: {fileID: 6877440927762873081, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7984932535965682506}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6521324202037102261}
+  m_SourcePrefab: {fileID: 100100000, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+--- !u!4 &859731082744073224 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3052620155165576568, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+  m_PrefabInstance: {fileID: 2428413296261792112}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3274711589726993441 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+  m_PrefabInstance: {fileID: 2428413296261792112}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7984932535965682506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3274711589726993441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6375e80209440e499d892b009ff80f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Units.TowerGun
+  target: {fileID: 0}
+  folded: 0
+  yawSpeed: 160
+  pitchSpeed: 80
+  maxPitch: 24
+  minPitch: -26
+  interval: 1.2
+  chargeTime: 0.35
+  recoil: 0.16
+  unfoldTime: 1.4
+  deadDrop: 0.18
+  deadLean: 3.5
+  body: {fileID: 5928372167022612511}
+  turret: {fileID: 5721918500206562293}
+  head: {fileID: 7002383495246932579}
+  barrel: {fileID: 859731082744073224}
+  bodyTurn: {x: 0, y: 0, z: 0, w: 1}
+  turretTurn: {x: 0, y: 0, z: 0, w: 1}
+  headTurn: {x: 0, y: 0, z: 0, w: 1}
+  bodyPlace: {x: 0, y: 0, z: 0}
+  neck: {x: 0, y: 3.6199994, z: 0}
+  barrelPlace: {x: 0, y: 0.28999925, z: 0.72}
+  muzzle: {x: 5.013417e-10, y: 0.40411302, z: -0.0033202767}
+  headForward: {x: 0, y: -0.000000059604645, z: 0.9999999}
+  boreHeight: 0.28668094
+--- !u!114 &6521324202037102261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3274711589726993441}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70e14fdf7ad9f8c489fb32e9ac1341f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Dev.MachineDemo
+  speed: 1
+  turnSpeed: 60
+  block: {fileID: 0}
+  airBlock: {fileID: 0}
+  wingmen: []
+  places: []
+--- !u!4 &5721918500206562293 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1235354599233598843, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+  m_PrefabInstance: {fileID: 2428413296261792112}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5928372167022612511 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8356070760744685935, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+  m_PrefabInstance: {fileID: 2428413296261792112}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7002383495246932579 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4656163147596786451, guid: f5d3985cfb8966449ba14cd95aa72617, type: 3}
+  m_PrefabInstance: {fileID: 2428413296261792112}
+  m_PrefabAsset: {fileID: 0}

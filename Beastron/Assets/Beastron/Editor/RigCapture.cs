@@ -103,6 +103,12 @@ namespace Beastron.EditorTools
                 if (totem.target != null) t += $" off {Vector3.Angle(Vector3.ProjectOnPlane(totem.Direction, Vector3.up), Vector3.ProjectOnPlane(totem.target.position - m.transform.position, Vector3.up)):F1}";
                 return t;
             }
+            if (m.TryGetComponent<Beastron.Units.TowerGun>(out var tower))
+            {
+                string t = $" low {low:F3} {lowest} yaw {tower.Yaw:F0} pitch {tower.Pitch:F1} slide {tower.Slide:F2} charge {tower.Charge:F2} fold {tower.Fold:F2} shots {tower.Shots}";
+                if (tower.target != null) t += $" off {Vector3.Cross(tower.Direction, tower.target.position - tower.Muzzle).magnitude:F3}";
+                return t;
+            }
             foreach (var l in m.GetComponent<Beastron.Units.LegWalker>().Legs) { miss = Mathf.Max(miss, (l.foot.position - l.at).magnitude); feet += l.swing < 1f ? "^" : "_"; }
             var arms = m.GetComponent<Beastron.Units.RepairArms>(); string s = $" low {low:F3} {lowest} belly {belly:F3} miss {miss:F3} feet {feet}";
             if (m.TryGetComponent<Beastron.Units.WalkerGuns>(out var wg)) s += $" yaw {wg.Yaw:F0} spin {wg.Spin:F2} shots {wg.Shots} missiles {wg.Missiles} off {wg.Off:F1}";

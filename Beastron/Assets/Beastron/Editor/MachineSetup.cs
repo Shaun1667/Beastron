@@ -37,6 +37,7 @@ namespace Beastron.EditorTools
 
             if (bones.ContainsKey("LeftBelt00")) { Tank(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("Ram") && bones.ContainsKey("BandLow")) { Totem(go, bones, log); return Save(go, prefabPath, scenePath, log); }
+            if (bones.ContainsKey("Yaw") && bones.ContainsKey("Barrel") && !bones.Keys.Any(k => k.Contains("Thigh"))) { Tower(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("LeftRotorFront")) { Drone(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             var walker = go.AddComponent<LegWalker>(); var legs = new List<LegWalker.Leg>();
             // neighbouring legs step in turn, the ones opposite each other in different groups: diagonal pairs with four legs, tripods with six
@@ -100,6 +101,15 @@ namespace Beastron.EditorTools
             var tip = Vertices(go, bones["Drill"]).OrderByDescending(v => v.z).First();
             go.AddComponent<DrillRam>().CaptureRest(drive, bones["Boom"], bones["Drill"], bones["Cupola"], bones.Values.Where(b => b.name.Contains("Exhaust")).ToArray(), tip);
             log.AppendLine($"drill, point at {tip}");
+        }
+
+        static void Tower(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
+        {
+            var tips = Vertices(go, bones["Barrel"]).ToArray(); float front = tips.Max(v => v.z);
+            Vector3 muzzle = Vector3.zero; int n = 0; foreach (var v in tips) if (v.z > front - 0.03f) { muzzle += v; n++; }
+            muzzle /= n; muzzle.x = go.transform.position.x;
+            go.AddComponent<TowerGun>().CaptureRest(bones["Body"], bones["Yaw"], bones["Head"], bones["Barrel"], muzzle);
+            log.AppendLine($"tower, muzzle {muzzle:F2}");
         }
 
         static void Totem(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
@@ -229,7 +239,7 @@ namespace Beastron.EditorTools
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
-            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null)
+            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null || inst.GetComponent<TowerGun>() != null)
             {
                 GameObject Target(string name, Vector3 at)
                 {
@@ -257,6 +267,7 @@ namespace Beastron.EditorTools
             {
                 cam.transform.position = new Vector3(2.6f, 1.9f, -4.2f); cam.transform.LookAt(new Vector3(0f, 0.8f, 0f));
                 if (inst.GetComponent<TotemPole>() != null) { cam.transform.position = new Vector3(3.4f, 3.2f, -6f); cam.transform.LookAt(new Vector3(0f, 1.8f, 0f)); }
+                if (inst.GetComponent<TowerGun>() != null) { cam.transform.position = new Vector3(4.6f, 4.4f, -8.5f); cam.transform.LookAt(new Vector3(0f, 2.3f, 0f)); }
                 if (inst.GetComponent<DroneFlight>() != null) { cam.transform.position = new Vector3(4.2f, 4.4f, -6.2f); cam.transform.LookAt(new Vector3(0f, 1.8f, 0f)); }
             }
             EditorSceneManager.SaveScene(scene, scenePath); EditorSceneManager.CloseScene(scene, true);

@@ -1,0 +1,106 @@
+{
+ "unit": "RobotTower",
+ "stem": "BST_RB_BLDG_RobotTower",
+ "fit": {
+  "RobotTower_Turret": [
+   {
+    "type": "split",
+    "part": "RobotTower_Head",
+    "half": [
+     [
+      [
+       0,
+       0,
+       3.63
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   }
+  ],
+  "RobotTower_Head": [
+   {
+    "type": "split",
+    "part": "RobotTower_Barrel",
+    "half": [
+     [
+      [
+       0,
+       -0.72,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  "Yaw": {
+   "parent": "Body",
+   "head": [
+    0,
+    0,
+    3.06
+   ],
+   "tail": [
+    0,
+    0,
+    3.4
+   ]
+  },
+  "Head": {
+   "parent": "Yaw",
+   "head": [
+    0,
+    0,
+    3.62
+   ],
+   "tail": [
+    0,
+    0,
+    4.0
+   ]
+  },
+  "Barrel": {
+   "parent": "Head",
+   "head": [
+    0,
+    -0.72,
+    3.91
+   ],
+   "tail": [
+    0,
+    -1.1,
+    3.91
+   ]
+  }
+ },
+ "parts": {
+  "RobotTower_Body": "Body",
+  "RobotTower_Turret": "Yaw",
+  "RobotTower_Head": "Head",
+  "RobotTower_Barrel": "Barrel"
+ }
+}

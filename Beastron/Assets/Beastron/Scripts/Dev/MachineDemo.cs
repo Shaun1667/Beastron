@@ -22,7 +22,7 @@ namespace Beastron.Dev
 
         void Start() { startPosition = transform.position; startRotation = transform.rotation; Enter(); }
 
-        bool Can(string state) => GetComponent<DroneFlight>() != null ? state != "Repair" && state != "Dig" && state != "Emerge" : GetComponent<RailTurret>() != null || GetComponent<TotemPole>() != null ? state != "Walk" && state != "Turn" && state != "Stop" && state != "Repair" && state != "Dig" && state != "Emerge"
+        bool Can(string state) => GetComponent<DroneFlight>() != null ? state != "Repair" && state != "Dig" && state != "Emerge" : GetComponent<RailTurret>() != null || GetComponent<TotemPole>() != null || GetComponent<TowerGun>() != null ? state != "Walk" && state != "Turn" && state != "Stop" && state != "Repair" && state != "Dig" && state != "Emerge"
             : state == "AttackAir" ? GetComponent<WalkerGuns>() != null : state == "Unfold" ? false : state == "Repair" ? GetComponent<RepairArms>() != null : state == "Attack" ? GetComponent<WalkerGuns>() != null || GetComponent<LegStab>() != null || GetComponent<DrillRam>() != null
             : state != "Dig" && state != "Emerge" || GetComponent<DrillRam>() != null;
 
@@ -47,6 +47,12 @@ namespace Beastron.Dev
             {
                 totem.folded = false; totem.target = State == "Attack" && block != null ? block.transform.GetChild(0) : State == "AttackAir" && airBlock != null ? airBlock.transform.GetChild(0) : null;
                 if (State == "Unfold") { totem.folded = true; totem.Plant(); }
+                if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
+            }
+            if (TryGetComponent<TowerGun>(out var tower))
+            {
+                tower.folded = false; tower.target = State == "Attack" && block != null ? block.transform.GetChild(0) : State == "AttackAir" && airBlock != null ? airBlock.transform.GetChild(0) : null;
+                if (State == "Unfold") { tower.folded = true; tower.Plant(); }
                 if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
             }
             if (TryGetComponent<WalkerGuns>(out var guns))
@@ -77,7 +83,7 @@ namespace Beastron.Dev
         {
             time += Time.deltaTime;
             if (time > Script[index].time) { time = 0f; do index = (index + 1) % Script.Length; while (!Can(State)); Enter(); }
-            if (State == "Unfold" && time > 0.4f) { if (TryGetComponent<TotemPole>(out var totem)) totem.folded = false; if (TryGetComponent<RailTurret>(out var turret)) turret.folded = false; if (TryGetComponent<DroneFlight>(out var drone)) drone.landed = false; foreach (var w in wingmen) w.landed = false; }
+            if (State == "Unfold" && time > 0.4f) { if (TryGetComponent<TotemPole>(out var totem)) totem.folded = false; if (TryGetComponent<TowerGun>(out var tower)) tower.folded = false; if (TryGetComponent<RailTurret>(out var turret)) turret.folded = false; if (TryGetComponent<DroneFlight>(out var drone)) drone.landed = false; foreach (var w in wingmen) w.landed = false; }
             moving = Mathf.MoveTowards(moving, State == "Walk" || State == "Turn" || State == "Dig" && time > 1.9f ? 1f : 0f, Time.deltaTime * 2.5f);
             if (State == "Turn") transform.Rotate(0f, turnSpeed * Time.deltaTime, 0f);
             transform.position += transform.forward * (speed * moving * Time.deltaTime);
