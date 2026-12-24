@@ -1,0 +1,698 @@
+{
+ "unit": "Titan",
+ "stem": "BST_RB_UNIT_Titan",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   1.98
+  ],
+  "Spine": [
+   0,
+   0,
+   2.2
+  ],
+  "Chest": [
+   0,
+   0,
+   2.32
+  ],
+  "UpperChest": [
+   0,
+   0,
+   2.46
+  ],
+  "Neck": [
+   0,
+   -0.1,
+   2.94
+  ],
+  "Head": [
+   0,
+   -0.1,
+   3.0
+  ],
+  "HeadTop": [
+   0,
+   -0.12,
+   3.28
+  ],
+  "Shoulder": [
+   0.35,
+   0,
+   2.92
+  ],
+  "UpperArm": [
+   0.82,
+   0,
+   2.81
+  ],
+  "LowerArm": [
+   1.1900000000000002,
+   0,
+   2.8
+  ],
+  "Hand": [
+   1.81,
+   0,
+   2.79
+  ],
+  "HandTip": [
+   2.1,
+   0,
+   2.75
+  ],
+  "UpperLeg": [
+   0.42,
+   0,
+   2.0
+  ],
+  "LowerLeg": [
+   0.44,
+   0,
+   1.305
+  ],
+  "Foot": [
+   0.47,
+   0.05,
+   0.5
+  ],
+  "Toes": [
+   0.47,
+   -0.4,
+   0.12
+  ],
+  "ToesTip": [
+   0.47,
+   -0.73,
+   0.04
+  ]
+ },
+ "extra_bones": {
+  "Cannon": {
+   "bone": "Shoulder.R",
+   "head": [
+    -0.73,
+    0.2,
+    3.664
+   ],
+   "tail": [
+    -0.73,
+    -0.1,
+    3.664
+   ]
+  },
+  "CannonBarrel": {
+   "bone": "Cannon",
+   "head": [
+    -0.73,
+    -0.1,
+    3.664
+   ],
+   "tail": [
+    -0.73,
+    -0.4,
+    3.664
+   ]
+  },
+  "Fingers.L": {
+   "bone": "Hand.L",
+   "head": [
+    2.006,
+    0,
+    2.776
+   ],
+   "tail": [
+    2.05,
+    0,
+    2.66
+   ]
+  },
+  "FingerTips.L": {
+   "bone": "Fingers.L",
+   "head": [
+    2.05,
+    0,
+    2.65
+   ],
+   "tail": [
+    2.06,
+    0,
+    2.45
+   ]
+  },
+  "Fingers.R": {
+   "bone": "Hand.R",
+   "head": [
+    -2.006,
+    0,
+    2.776
+   ],
+   "tail": [
+    -2.05,
+    0,
+    2.66
+   ]
+  },
+  "FingerTips.R": {
+   "bone": "Fingers.R",
+   "head": [
+    -2.05,
+    0,
+    2.65
+   ],
+   "tail": [
+    -2.06,
+    0,
+    2.45
+   ]
+  }
+ },
+ "fit": {
+  "Titan_UpperArm.L": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     0.92,
+     0,
+     2.805
+    ],
+    "d": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Forearm.L": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": 90,
+    "center": [
+     1.35,
+     0,
+     2.785
+    ],
+    "d": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Fist.L": [
+   {
+    "type": "split",
+    "part": "Titan_Cuff.L",
+    "half": [
+     [
+      [
+       1.712,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Titan_Fingers.L",
+    "local": true,
+    "half": [
+     [
+      [
+       1.925,
+       0,
+       2.7925
+      ],
+      [
+       0.45,
+       0,
+       -0.89
+      ]
+     ],
+     [
+      [
+       1.881,
+       0,
+       2.7575
+      ],
+      [
+       0.99,
+       0,
+       0.128
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Fingers.L": [
+   {
+    "type": "split",
+    "part": "Titan_FingerTips.L",
+    "local": true,
+    "half": [
+     [
+      [
+       1.956,
+       0,
+       2.651
+      ],
+      [
+       0.24,
+       0,
+       -0.97
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_FingerTips.L": [
+   {
+    "type": "move",
+    "d": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Cuff.L": [
+   {
+    "type": "move",
+    "d": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Foot.L": [
+   {
+    "type": "move",
+    "center": [
+     0.5,
+     -0.3,
+     0
+    ],
+    "turn": 180,
+    "d": [
+     -0.03,
+     0.315,
+     0
+    ]
+   }
+  ],
+  "Titan_UpperArm.R": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": -90,
+    "center": [
+     -0.92,
+     0,
+     2.805
+    ],
+    "d": [
+     -0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Forearm.R": [
+   {
+    "type": "move",
+    "axis": "x",
+    "turn": -90,
+    "center": [
+     -1.35,
+     0,
+     2.785
+    ],
+    "d": [
+     -0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Fist.R": [
+   {
+    "type": "split",
+    "part": "Titan_Cuff.R",
+    "half": [
+     [
+      [
+       -1.712,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Titan_Fingers.R",
+    "local": true,
+    "half": [
+     [
+      [
+       -1.925,
+       0,
+       2.7925
+      ],
+      [
+       -0.45,
+       0,
+       -0.89
+      ]
+     ],
+     [
+      [
+       -1.881,
+       0,
+       2.7575
+      ],
+      [
+       -0.99,
+       0,
+       0.128
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     -0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Fingers.R": [
+   {
+    "type": "split",
+    "part": "Titan_FingerTips.R",
+    "local": true,
+    "half": [
+     [
+      [
+       -1.956,
+       0,
+       2.651
+      ],
+      [
+       -0.24,
+       0,
+       -0.97
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     -0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_FingerTips.R": [
+   {
+    "type": "move",
+    "d": [
+     -0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Cuff.R": [
+   {
+    "type": "move",
+    "d": [
+     -0.1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Titan_Foot.R": [
+   {
+    "type": "move",
+    "center": [
+     -0.5,
+     -0.3,
+     0
+    ],
+    "turn": 180,
+    "d": [
+     0.03,
+     0.315,
+     0
+    ]
+   }
+  ],
+  "Titan_Cannon": [
+   {
+    "type": "split",
+    "part": "Titan_CannonMount",
+    "half": [
+     [
+      [
+       0,
+       0,
+       3.42
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "split",
+    "part": "Titan_CannonBarrel",
+    "half": [
+     [
+      [
+       0,
+       -0.075,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     0.07
+    ]
+   }
+  ],
+  "Titan_CannonMount": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     0.07
+    ]
+   }
+  ],
+  "Titan_CannonBarrel": [
+   {
+    "type": "move",
+    "d": [
+     0,
+     0,
+     0.07
+    ]
+   }
+  ]
+ },
+ "cull": [
+  [
+   "Titan_Chest",
+   "Titan_Reactor",
+   "Titan_Exhaust.L",
+   "Titan_Exhaust.R"
+  ],
+  [
+   "Titan_Forearm.L",
+   "Titan_Cuff.L"
+  ],
+  [
+   "Titan_Forearm.R",
+   "Titan_Cuff.R"
+  ]
+ ],
+ "parts": {
+  "Titan_Shoulder.L": {
+   "mode": "rigid",
+   "bone": "Shoulder.L"
+  },
+  "Titan_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "Titan_Forearm.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "Titan_Cuff.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "Titan_Fist.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "Titan_Fingers.L": {
+   "mode": "rigid",
+   "bone": "Fingers.L"
+  },
+  "Titan_FingerTips.L": {
+   "mode": "rigid",
+   "bone": "FingerTips.L"
+  },
+  "Titan_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "Titan_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "Titan_Foot.L": {
+   "mode": "rigid",
+   "bone": "Foot.L"
+  },
+  "Titan_Exhaust.L": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "Titan_Shoulder.R": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "Titan_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "Titan_Forearm.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "Titan_Cuff.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "Titan_Fist.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "Titan_Fingers.R": {
+   "mode": "rigid",
+   "bone": "Fingers.R"
+  },
+  "Titan_FingerTips.R": {
+   "mode": "rigid",
+   "bone": "FingerTips.R"
+  },
+  "Titan_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "Titan_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "Titan_Foot.R": {
+   "mode": "rigid",
+   "bone": "Foot.R"
+  },
+  "Titan_Exhaust.R": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "Titan_Cannon": {
+   "mode": "rigid",
+   "bone": "Cannon"
+  },
+  "Titan_CannonBarrel": {
+   "mode": "rigid",
+   "bone": "CannonBarrel"
+  },
+  "Titan_CannonMount": {
+   "mode": "rigid",
+   "bone": "Shoulder.R"
+  },
+  "Titan_Pelvis": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "Titan_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "Titan_Reactor": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "Titan_Chest": {
+   "mode": "bend",
+   "axis": "z",
+   "sign": 1,
+   "bones": [
+    "Hips",
+    "UpperChest"
+   ],
+   "at": [
+    2.36
+   ],
+   "width": 0.16
+  }
+ }
+}

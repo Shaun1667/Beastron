@@ -183,6 +183,24 @@ namespace Beastron.EditorTools
                 animator.gameObject.AddComponent<Beastron.Units.PodLauncher>().CaptureRest(animator, pods);
                 log.AppendLine($"rocket pods {string.Join(", ", pods.Select(t => t.name))} under {pods[0].parent.name}");
             }
+            // a cannon on the shoulder works like a single pod, slower and with a barrel that slides back
+            var cannon = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Cannon" && t.GetComponent<SkinnedMeshRenderer>() == null);
+            if (cannon != null)
+            {
+                var c = animator.gameObject.AddComponent<Beastron.Units.PodLauncher>();
+                c.CaptureRest(animator, new[] { cannon });
+                c.elevation = -4f; c.limits = new Vector2(-30f, 35f); c.sideLimit = 30f; c.tolerance = 3f; c.raiseTime = 0.5f; c.interval = 1.3f; c.settle = 0.7f; c.kickBack = 0.03f; c.kickUp = 4f;
+                log.AppendLine($"cannon under {cannon.parent.name}");
+            }
+            var fingers = go.GetComponentsInChildren<Transform>().Where(t => (t.name.StartsWith("LeftFinger") || t.name.StartsWith("RightFinger")) && t.GetComponent<SkinnedMeshRenderer>() == null).ToArray();
+            if (fingers.Length > 0)
+            {
+                animator.gameObject.AddComponent<Beastron.Units.FistGrip>().CaptureRest(animator, fingers);
+                var clear = animator.gameObject.AddComponent<Beastron.Units.ArmClear>();
+                var chestBone = animator.GetBoneTransform(HumanBodyBones.UpperChest);
+                clear.legSpread = 4f; clear.chestRadius = 0.62f; clear.chestCenter = chestBone.InverseTransformPoint(chestBone.position + go.transform.up * 0.22f);
+                log.AppendLine($"fingers {string.Join(", ", fingers.Select(t => t.name + " under " + t.parent.name))}");
+            }
             // fingers of a claw have bones of their own on the hands
             var claws = go.GetComponentsInChildren<Transform>().Where(t => (t.name.StartsWith("ClawLeft") || t.name.StartsWith("ClawRight")) && t.GetComponent<SkinnedMeshRenderer>() == null).ToArray();
             if (claws.Length > 0)
@@ -198,7 +216,8 @@ namespace Beastron.EditorTools
                 log.AppendLine($"radar dish {dish.name} under {dish.parent.name}");
             }
             // so far only for units with a shield, a rifle, a weapon arm, rocket pods, claws or a dish; the others get it when their weapons are left out in the same way
-            if (weapons.Count > 0 || pods.Length > 0 || claws.Length > 0 || dish != null || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
+            if (weapons.Count > 0 || pods.Length > 0 || cannon != null || claws.Length > 0 || dish != null || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
+            if (cannon != null && go.TryGetComponent<Beastron.Units.GroundFit>(out var fit)) fit.allowed = 0f;   // a big, heavy unit: its soles stay on top
 
             if (go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.ArmAim>();   // weapon worn as the right forearm
             // the barrels of a rotary gun have a bone of their own

@@ -82,7 +82,7 @@ namespace Beastron.Units
             }
             if (weight <= 0f) return;
             float lift = floor - Height(Lowest(0));
-            if (lift > 0f) animator.GetBoneTransform(HumanBodyBones.Hips).position += transform.up * (lift * weight);
+            if (lift > 0f) animator.GetBoneTransform(HumanBodyBones.Hips).position += transform.up * lift;      // in full also while fading: the feet have had only their share so far
             Lay(1, animator.GetBoneTransform(HumanBodyBones.LeftUpperArm), floor, weight);
             Lay(2, animator.GetBoneTransform(HumanBodyBones.RightUpperArm), floor, weight);
         }

@@ -14,13 +14,16 @@
             -> read in Unity to fill Cloth.coefficients
             optional with "cloth" zones: "legs": {"share":f,"z":[none,full],"x":m} lets a loincloth's rest pose follow both thighs (changing over from right to left across -x..x)
   bend      a hard part that flexes in places (robot waist, toes): {"axis":"z","bones":[a,b,c],"at":[ab,bc],"width":m}, smooth change-over around each `at`
+  cull (top level) [[parts],..]: groups of parts that never move against each other; their faces that can never be seen are deleted (track_belt.cull)
   no "body": a robot made of separate parts only; "tpose": see tpose_parts.py
 args: <unit>_GR.blend(open) -- rig_<Unit>.json out.blend [out.fbx]"""
 import bpy,sys,os,json,math,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import fit_parts,tpose_parts
 from mathutils import Vector
 a=sys.argv[sys.argv.index('--')+1:]; C=json.load(open(a[0],encoding='utf8')); outb=a[1]; fbx=a[2] if len(a)>2 else None; 
-fit_parts.apply(C); tpose_parts.apply(C); J={k:Vector(v) for k,v in C['joints'].items()}
+fit_parts.apply(C); tpose_parts.apply(C);
+for g in C.get('cull',[]): __import__('track_belt').cull(g,[o.name for o in bpy.data.objects if o.type=='MESH' and o.name not in g],[])
+J={k:Vector(v) for k,v in C['joints'].items()}
 mir=lambda v: Vector((-v.x,v.y,v.z))
 ad=bpy.data.armatures.new('Armature'); ar=bpy.data.objects.new(C['unit']+'_Rig',ad); bpy.context.scene.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT')
 def bone(n,par,h,t,con=False):
