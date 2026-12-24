@@ -26,6 +26,8 @@ namespace Beastron.EditorTools
         public static bool CalmCloth = false;
         /// <summary>Long animal feet under a high ankle: keeps the soles (and a fallen body and its tail) on the ground for units whose weapon has no bone of its own.</summary>
         public static bool LongFeet = false;
+        /// <summary>Test switch: a walking bomb gets ArmClear.</summary>
+        public static bool ClearArms = true;
         /// <summary>For a shield on the arm of a unit with a thick torso: centre (unit space) and radius (w) of a ball for the torso, which shield and forearms stay out of (the shield also out of pelvis, head and legs, sized after it); the shield also follows the arm more. w = 0: not used.</summary>
         public static Vector4 Torso = Vector4.zero;
 
@@ -300,6 +302,20 @@ namespace Beastron.EditorTools
                 if (t.name != "Barrels" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
                 t.gameObject.AddComponent<Beastron.Units.SpinBarrel>().CaptureRest(animator);
                 log.AppendLine($"spinning {t.name} under {t.parent.name}");
+            }
+            // a walking bomb: the fuse on its head stands by itself and only whips about
+            foreach (var fuse in go.GetComponentsInChildren<Beastron.Units.SpringChain>().Where(c => c.name == "Fuse1"))
+            {
+                fuse.stiffness = 260f; fuse.damping = 5f; fuse.gravity = 0f; fuse.maxAngle = 28f;
+                animator.gameObject.AddComponent<Beastron.Units.SelfDestruct>().CaptureRest(animator);
+                if (animator.GetComponent<Beastron.Units.GroundFit>() == null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);     // short legs: the clips put the hips too low
+                if (ClearArms)      // arms as thin as sticks on a ball of a body: clips made for a person put them through it
+                {
+                    var chest = animator.GetBoneTransform(HumanBodyBones.UpperChest); var shell = go.GetComponentsInChildren<SkinnedMeshRenderer>().First(r => r.name.EndsWith("_Body")).bounds;
+                    var clear = animator.gameObject.AddComponent<Beastron.Units.ArmClear>();
+                    clear.armRadius = 0.05f; clear.legRadius = 0.1f; clear.chestCenter = chest.InverseTransformPoint(shell.center); clear.chestRadius = Mathf.Max(0.01f, shell.extents.x + 0.06f - 0.25f);   // it adds 0.25
+                }
+                log.AppendLine("self-destruct, body " + animator.GetBoneTransform(HumanBodyBones.UpperChest).name);
             }
             go.AddComponent<Beastron.Dev.RigTestMotion>().enabled = false;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(prefabPath));

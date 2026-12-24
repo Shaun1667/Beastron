@@ -100,6 +100,7 @@ namespace Beastron.EditorTools
                 if (hammer && (n == "RifleIdle" || n == "RifleWalk" || n == "RifleRun")) s.tag = Beastron.Units.HeldHammer.CarryTag;     // both hands in front of the body
                 if (hammer && n == "StandingMeleeAttackDownward") s.tag = Beastron.Units.HeldHammer.SlamTag;
                 if (hammer && n == "StandingMeleeAttackHorizontal") s.tag = Beastron.Units.HeldHammer.SweepTag;
+                if (stateName == "Explode") s.tag = Beastron.Units.SelfDestruct.StateTag;     // only a walking bomb reacts
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }

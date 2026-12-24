@@ -47,6 +47,7 @@ namespace Beastron.EditorTools
             }
             Object.Destroy(mesh); pose?.Dispose(); tris?.Dispose();
             string s = $" body {body:F3} {lowest}";
+            if (an.TryGetComponent<Beastron.Units.SelfDestruct>(out var bomb)) s += $" fuse {bomb.Fuse:F2} blasts {bomb.Blasts} gone {bomb.Gone}";
             if (an.TryGetComponent<Beastron.Units.PodLauncher>(out var pods)) s += $" launching {pods.Launching} off {pods.Off:F1} shots {pods.Shots}";
             if (an.TryGetComponent<Beastron.Units.FistGrip>(out var fist)) s += $" fist {fist.Angle:F0}";
             if (an.TryGetComponent<Beastron.Units.ShoulderCharge>(out var charge)) s += $" charge {charge.Weight:F1} off {charge.Off:F0}";

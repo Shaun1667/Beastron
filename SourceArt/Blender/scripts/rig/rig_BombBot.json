@@ -1,0 +1,154 @@
+{
+ "unit": "BombBot",
+ "stem": "BST_RB_UNIT_BombBot",
+ "joints": {
+  "Hips": [
+   0,
+   0,
+   0.6
+  ],
+  "Spine": [
+   0,
+   0,
+   0.64
+  ],
+  "Chest": [
+   0,
+   0,
+   0.68
+  ],
+  "UpperChest": [
+   0,
+   0,
+   0.72
+  ],
+  "Neck": [
+   0,
+   0,
+   1.02
+  ],
+  "Head": [
+   0,
+   0,
+   1.06
+  ],
+  "HeadTop": [
+   0,
+   0,
+   1.24
+  ],
+  "Shoulder": [
+   0.18,
+   0,
+   0.8
+  ],
+  "UpperArm": [
+   0.27,
+   0,
+   0.8
+  ],
+  "LowerArm": [
+   0.495,
+   0,
+   0.8
+  ],
+  "Hand": [
+   0.715,
+   0,
+   0.8
+  ],
+  "HandTip": [
+   0.9,
+   0,
+   0.8
+  ],
+  "UpperLeg": [
+   0.16,
+   0,
+   0.6
+  ],
+  "LowerLeg": [
+   0.16,
+   0,
+   0.405
+  ],
+  "Foot": [
+   0.16,
+   0,
+   0.15
+  ],
+  "Toes": [
+   0.16,
+   -0.1,
+   0.03
+  ],
+  "ToesTip": [
+   0.16,
+   -0.19,
+   0.02
+  ]
+ },
+ "parts": {
+  "BombBot_Body": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "BombBot_Head": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "BombBot_Fuse": {
+   "mode": "chain",
+   "bone": "Head",
+   "count": 3
+  },
+  "BombBot_UpperArm.L": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "BombBot_Forearm.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "BombBot_Claw.L": {
+   "mode": "rigid",
+   "bone": "Hand.L"
+  },
+  "BombBot_Thigh.L": {
+   "mode": "rigid",
+   "bone": "UpperLeg.L"
+  },
+  "BombBot_Shin.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "BombBot_Foot.L": {
+   "mode": "rigid",
+   "bone": "Foot.L"
+  },
+  "BombBot_UpperArm.R": {
+   "mode": "rigid",
+   "bone": "UpperArm.R"
+  },
+  "BombBot_Forearm.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "BombBot_Claw.R": {
+   "mode": "rigid",
+   "bone": "Hand.R"
+  },
+  "BombBot_Thigh.R": {
+   "mode": "rigid",
+   "bone": "UpperLeg.R"
+  },
+  "BombBot_Shin.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  },
+  "BombBot_Foot.R": {
+   "mode": "rigid",
+   "bone": "Foot.R"
+  }
+ }
+}
