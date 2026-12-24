@@ -31,6 +31,9 @@ namespace Beastron.Units
         [Tooltip("The weapon is kept this far above the unit's feet.")]
         public float groundGap = 0.02f;
 
+        [Tooltip("When the dead unit's hand is lower than this, in metres, the weapon tips over onto the ground.")]
+        public float fallHeight = 0.45f;
+
         [Header("Blows")]
         [Tooltip("Seconds into the slam clip: the hammer starts to come down, hits the ground, is lifted again.")]
         public Vector3 slamTimes = new Vector3(0.66f, 0.82f, 1.3f);
@@ -51,7 +54,7 @@ namespace Beastron.Units
         [SerializeField, HideInInspector] Vector3[] outline;          // outermost points, in the weapon
         [SerializeField, HideInInspector] Vector3 hole, thumb;        // in the left hand: middle of the closed fist, and where the shaft comes out at the thumb
 
-        float carry = 1f, joined = 1f, slam;
+        float carry = 1f, joined = 1f, slam, fall;
         bool behind;        // the left hand holds below the right one
 
         /// <summary>1 = the head is on the ground.</summary>
@@ -117,6 +120,9 @@ namespace Beastron.Units
             if (slam > 0f) BringDown(slam * slam * (3f - 2f * slam), lifting ? 2f * liftHeight * carry : 0f);
             if (carry > 0f) HoldForward(Mathf.SmoothStep(0f, 1f, carry));
             if (carry > 0f) PointThroughLeftHand(Mathf.SmoothStep(0f, 1f, carry));
+            // once the dead unit's hand is down on the ground the weapon tips over instead of standing on its end
+            fall = loose && Height(transform.position) < fallHeight * animator.transform.lossyScale.y ? Mathf.MoveTowards(fall, 1f, Time.deltaTime / 0.45f) : loose ? fall : 0f;
+            if (fall > 0f) TipOver(fall * fall);
             KeepOutOfGround();
 
             float near = 1f - Mathf.InverseLerp(joinDistance.x, joinDistance.y, OffShaft());
@@ -133,6 +139,14 @@ namespace Beastron.Units
             Vector3 fist = animator.GetBoneTransform(HumanBodyBones.LeftHand).TransformPoint(hole), axis = transform.TransformDirection(shaft);
             float d = Mathf.Clamp(Vector3.Dot(fist - transform.position, axis), foreHand.x, foreHand.y);
             return Vector3.Distance(fist, transform.position + axis * d);
+        }
+
+        void TipOver(float w)
+        {
+            Vector3 up = animator.transform.up, axis = transform.TransformDirection(shaft), flat = Vector3.ProjectOnPlane(axis, up);
+            Vector3 away = Vector3.ProjectOnPlane(transform.position - animator.GetBoneTransform(HumanBodyBones.Chest).position, up).normalized;     // away from the body when it stands nearly upright
+            flat = (flat + away * 0.35f).normalized;
+            transform.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(axis, flat), w) * transform.rotation;
         }
 
         // shaft towards the point on the ground (KeepOutOfGround then lets the head lie on it), a striking face down

@@ -37,6 +37,8 @@
   {"type":"links","part":name,"start":[x,y,z],"dir":..,"side":..,"n":count,"pitch":m,"wide":m,"r":m,"like":[[x,y,z],..]}   new part: a chain of n interlocked links, coloured like this part at the
         given places in turn. Also gives the chain its "joints" (where the links touch), each link then follows a bone of its own
   {"type":"plug","at":[x,y,z],"n":out,"r":radius,"from":[x,y,z],"from_n":out,"sink":m}   close a hole in a flat side with a disc lying just below the surface around it, coloured like the sound spot at `from`
+  {"type":"peel","part":new name,"sat":f,"z":[lo,hi],"near":[x,y,z],"edge":m}   take cloth that was modelled as one piece with a grey body off it: the faces between these heights whose colour is
+        stronger than `sat` and that hang together with the one nearest `near`; both holes are closed, long edges of the new part are divided down to `edge` so that it can drape
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
@@ -137,6 +139,33 @@ def over(o,c):
 def mirror(o,c):
     import bmesh
     P=world(o); i='xyz'.index(c['axis']); P[:,i]=2*c.get('at',0)-P[:,i]; write(o,P); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.reverse_faces(bm,faces=bm.faces); bm.to_mesh(o.data); bm.free(); o.data.update(); print('FIT mirror',o.name,flush=True)
+def peel(o,c):
+    import bmesh
+    lo,hi=c['z']; tex=[n.image for m in o.data.materials for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and 'color' in n.image.name.lower()][0]; w,h=tex.size; px=np.empty(w*h*4,np.float32); tex.pixels.foreach_get(px); px=px.reshape(h,w,4)
+    bm=bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],dist=1e-5,plane_co=(0,0,hi),plane_no=(0,0,1)); bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3])
+    bm.faces.ensure_lookup_table(); bm.faces.index_update(); uv=bm.loops.layers.uv.active; n=len(bm.faces); ce=np.array([f.calc_center_median() for f in bm.faces]); U=np.array([[l[uv].uv for l in f.loops] for f in bm.faces]); col=np.zeros((n,3))
+    for a in ((1/3,1/3,1/3),(.6,.2,.2),(.2,.6,.2),(.2,.2,.6)): q=np.tensordot(U,np.array(a),([1],[0])); col+=px[(q[:,1]%1*h).astype(int)%h,(q[:,0]%1*w).astype(int)%w,:3]/4
+    inz=(ce[:,2]>lo)&(ce[:,2]<hi); on=((col[:,0]-col[:,2])/(col.max(1)+1e-6)>c['sat'])&inz; nb=[[g.index for e in f.edges for g in e.link_faces if g is not f] for f in bm.faces]
+    for _ in range(3): on=np.array([sum(on[j] for j in nb[i])+1.5*on[i]>=2 for i in range(n)])&inz
+    k=np.nonzero(on)[0]; s=int(k[np.linalg.norm(ce[k]-np.array(c['near'],float),axis=1).argmin()]); got={s}; q=[s]
+    while q:
+        for j in nb[q.pop()]:
+            if on[j] and j not in got: got.add(j); q.append(j)
+    base=bm.copy(); base.faces.ensure_lookup_table(); new=o.copy(); new.data=o.data.copy(); new.name=c['part']; o.users_collection[0].objects.link(new); iv=o.matrix_world.inverted()
+    for ob,m,keep in ((o,bm,False),(new,base,True)):
+        uv=m.loops.layers.uv.active; had={e for e in m.edges if e.is_boundary}; bmesh.ops.delete(m,geom=[f for f in m.faces if (f.index in got)!=keep],context='FACES'); bmesh.ops.delete(m,geom=[v for v in m.verts if not v.link_faces],context='VERTS')
+        cap=bmesh.ops.holes_fill(m,edges=[e for e in m.edges if e.is_boundary and e not in had],sides=0)['faces']; cs=set(cap)
+        for f in cap:
+            u=next((x[uv].uv.copy() for l in f.loops for x in l.vert.link_loops if x.face not in cs),None)
+            for l in f.loops: l[uv].uv=u or l[uv].uv
+        if cap: bmesh.ops.triangulate(m,faces=cap,ngon_method='EAR_CLIP')
+        if keep:
+            for _ in range(5):
+                E=[e for e in m.edges if e.calc_length()>c.get('edge',.05)]
+                if not E: break
+                bmesh.ops.subdivide_edges(m,edges=E,cuts=1); bmesh.ops.triangulate(m,faces=[f for f in m.faces if len(f.verts)>3],quad_method='SHORT_EDGE')
+        bmesh.ops.remove_doubles(m,verts=m.verts[:],dist=5e-4); bmesh.ops.dissolve_degenerate(m,edges=m.edges[:],dist=2e-4); bmesh.ops.triangulate(m,faces=[f for f in m.faces if len(f.verts)>3])      # slivers along the cut upset the automatic weights
+        m.transform(iv); m.to_mesh(ob.data); print('FIT peel',ob.name,'faces',len(m.faces),'caps',len(cs),'open edges',sum(e.is_boundary for e in m.edges),'not manifold',sum(not e.is_manifold for e in m.edges),flush=True); m.free(); ob.data.update()
 def plug(o,c):
     import bmesh
     T=tree(o); n=Vector(c['n']).normalized(); at=Vector(c['at']); m=Vector(c['from_n']).normalized(); fr=Vector(c['from']); r=c['r']; rot=m.rotation_difference(n)
@@ -345,6 +374,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
+    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

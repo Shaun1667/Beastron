@@ -140,6 +140,7 @@ namespace Beastron.EditorTools
                 }
                 var chain = t.gameObject.AddComponent<Beastron.Units.SpringChain>();
                 if (prefix.StartsWith("Ear")) { chain.stiffness = 500f; chain.damping = 14f; chain.gravity = 0f; chain.maxAngle = 12f; } // stand by themselves, only twitch
+                if (prefix == "Trunk") { chain.stiffness = 160f; chain.damping = 6f; chain.gravity = 0f; chain.falloff = 0.8f; chain.maxAngle = 14f; chain.ground = go.transform; chain.radius = 0.08f; } // heavy, hangs close in front of the chest
                 log.AppendLine($"spring chain {t.name} under {t.parent.name}");
             }
 

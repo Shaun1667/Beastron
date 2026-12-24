@@ -552,6 +552,7 @@ MonoBehaviour:
   carryForward: 0.1
   blendTime: 0.2
   groundGap: 0.02
+  fallHeight: 0.45
   slamTimes: {x: 0.66, y: 0.82, z: 1.3}
   slamPoint: {x: 0, y: 0, z: 1.7}
   liftHeight: 1

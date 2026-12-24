@@ -8,7 +8,8 @@
   skin      garments that bend with the body (sleeves): weights copied from the nearest body surface; below `hips_below` only Hips.
             optional "cloth": [zones] frees parts of it: {"z":[pinned,free],"xmin":,"xmax":,"ymin":,"max":0..1}; "calm": {"r":m,"k":f} damps it near the body chain
   body_chain (top level) a tail that is part of the body mesh: {"prefix","bone","points":[...],"y":[none,full],"z":[none,full]}
-  body_chains (top level) several such chains (ears, a jaw of one bone): a list; each also takes "x":[none,full] and "half":[[point,normal,width],..] = only in front of these planes, fading in over `width`
+  body_chains (top level) several such chains (ears, a jaw of one bone): a list; each also takes "x":[none,full] and "half":[[point,normal,width],..] = only in front of these planes, fading in over `width`,
+            and "island":{"seed":[x,y,z],"box":[[lo],[hi]]} = only the part of the surface that hangs together with the point nearest `seed` inside this box (a trunk close in front of the chest)
   wing      a bat-like wing, left and right part, see "wings"
   wings (top level) {"parts":"<Name>_Wing","bone","arm":[shoulder,elbow,wrist],"fingers":[[knuckle,tip],..],"edge":[[..],..]}: left-hand points as [x,z], the depth is taken from the mesh. Bones Wing, WingFore and
             WingF<k>a, WingF<k>b per finger; the skin between them follows the nearest ones, the inner edge follows Wing
@@ -111,6 +112,16 @@ if 'body' in C:
         for i,ax in enumerate('xyz'):
             if ax in c: f*=smooth(BP[:,i],*c[ax])
         for q,m,wd in c.get('half',[]): m=np.array(m,float); f*=smooth((BP-np.array(q,float))@(m/np.linalg.norm(m)),-wd/2,wd/2)
+        if 'island' in c:
+            lo,hi=np.array(c['island']['box'],float); inb=((BP>=lo)&(BP<=hi)).all(1); link=[[] for _ in BP]
+            for e in body.data.edges:
+                a,b=e.vertices
+                if inb[a] and inb[b]: link[a].append(b); link[b].append(a)
+            s=np.nonzero(inb)[0]; s=int(s[np.linalg.norm(BP[s]-np.array(c['island']['seed'],float),axis=1).argmin()]); got={s}; q=[s]
+            while q:
+                for b in link[q.pop()]:
+                    if b not in got: got.add(b); q.append(b)
+            g=np.array(sorted(got)); f*=np.isin(np.arange(len(BP)),g); print('RIG island',c['prefix'],len(g),'verts',BP[g].min(0).round(2).tolist(),BP[g].max(0).round(2).tolist(),flush=True)
         d,t=polyline(BP,c['points']); t=t-.5; tw=np.zeros((len(BP),n)); i0=np.clip(np.floor(t),0,n-1).astype(int); i1=np.clip(np.floor(t)+1,0,n-1).astype(int); w=np.clip(t-np.floor(t),0,1); ix=np.arange(len(BP))
         np.add.at(tw,(ix,i0),1-w); np.add.at(tw,(ix,i1),w); new=[f"{c['prefix']}{k+1}" for k in range(n)]
         for nm in new: ad.bones[nm].use_deform=True; body.vertex_groups.new(name=nm)
