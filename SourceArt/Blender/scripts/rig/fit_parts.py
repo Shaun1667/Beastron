@@ -36,6 +36,7 @@
   {"type":"array","at":[x,y,z],"dir":[x,y,z],"copies":{name:degrees,..}}   copies of this part turned about an axis (the fingers of a claw), each a part of its own
   {"type":"links","part":name,"start":[x,y,z],"dir":..,"side":..,"n":count,"pitch":m,"wide":m,"r":m,"like":[[x,y,z],..]}   new part: a chain of n interlocked links, coloured like this part at the
         given places in turn. Also gives the chain its "joints" (where the links touch), each link then follows a bone of its own
+  {"type":"plug","at":[x,y,z],"n":out,"r":radius,"from":[x,y,z],"from_n":out,"sink":m}   close a hole in a flat side with a disc lying just below the surface around it, coloured like the sound spot at `from`
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
@@ -136,6 +137,26 @@ def over(o,c):
 def mirror(o,c):
     import bmesh
     P=world(o); i='xyz'.index(c['axis']); P[:,i]=2*c.get('at',0)-P[:,i]; write(o,P); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.reverse_faces(bm,faces=bm.faces); bm.to_mesh(o.data); bm.free(); o.data.update(); print('FIT mirror',o.name,flush=True)
+def plug(o,c):
+    import bmesh
+    T=tree(o); n=Vector(c['n']).normalized(); at=Vector(c['at']); m=Vector(c['from_n']).normalized(); fr=Vector(c['from']); r=c['r']; rot=m.rotation_difference(n)
+    u=(m.orthogonal() if abs(m.z)>.9 else Vector((0,0,1)).cross(m)).normalized(); v=m.cross(u); hit=lambda q,d:T.ray_cast(q+d*.3,-d,.6)
+    top=[h[0].dot(n) for h in (hit(at+rot@(u*math.cos(a)+v*math.sin(a))*r*1.3,n) for a in np.linspace(0,2*math.pi,24,endpoint=False)) if h[0] is not None]; z=float(np.median(top))-c.get('sink',.004)
+    me=o.data; me.calc_loop_triangles(); uv=me.uv_layers.active.data; W=world(o)
+    def uv_of(q):
+        _,_,f,_=hit(q,m); L=list(me.polygons[f].loop_indices)[:3]; A,B,C=[Vector(W[me.loops[i].vertex_index]) for i in L]; p=hit(q,m)[0]
+        from mathutils.geometry import barycentric_transform
+        return barycentric_transform(p,A,B,C,*[Vector((*uv[i].uv,0)) for i in L]).to_2d(),me.polygons[f].material_index
+    pts=[Vector((0,0,0))]+[(u*math.cos(a)+v*math.sin(a))*r*k for k in (.5,1) for a in np.linspace(0,2*math.pi,16,endpoint=False)]; info=[uv_of(fr+p) for p in pts]
+    F=[(0,1+i,1+(i+1)%16) for i in range(16)]+[f for i in range(16) for f in ((1+i,17+i,17+(i+1)%16),(1+i,17+(i+1)%16,1+(i+1)%16))]
+    bm=bmesh.new(); bm.from_mesh(me); lay=bm.loops.layers.uv.active; iv=o.matrix_world.inverted(); V=[]
+    for p in pts: q=at+rot@p; V.append(bm.verts.new(iv@(q+n*(z-q.dot(n)))))
+    for f in F:
+        g=bm.faces.new([V[i] for i in f]); g.normal_update()
+        if (o.matrix_world.to_3x3()@g.normal).dot(n)<0: g.normal_flip()
+        g.smooth=True; g.material_index=info[0][1]
+        for l in g.loops: l[lay].uv=info[V.index(l.vert)][0]
+    bm.to_mesh(me); bm.free(); me.update(); U=np.array([i[0] for i in info]); print('FIT plug',o.name,'level %.3f (%.3f..%.3f) uv size %s'%(z,min(top),max(top),np.ptp(U,axis=0).round(3)),flush=True)
 def curl(o,c):
     P=world(o); x0,z0,R=c['x'],c['z'],c['r']; mx=math.radians(c.get('max',170)); s=np.abs(P[:,0])-x0; m=(s>0)&(np.abs(P[:,2]-z0)<.12); s=s[m]; h=P[m,2]-z0; t=np.minimum(s/R,mx); rest=s-t*R; h=np.maximum(h,-R*.6)
     P[m,0]=np.sign(P[m,0])*(x0+(R+h)*np.sin(t)+rest*np.cos(t)); P[m,2]=z0-R+(R+h)*np.cos(t)-rest*np.sin(t); write(o,P); print('FIT curl',o.name,'verts',int(m.sum()),'most %.0f deg'%math.degrees(t.max()),flush=True)
@@ -324,6 +345,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
+    F={'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

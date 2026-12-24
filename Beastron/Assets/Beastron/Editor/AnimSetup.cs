@@ -70,6 +70,7 @@ namespace Beastron.EditorTools
             bool charge = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ShoulderCharge>() != null;
             bool dragon = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.DragonFlight>() != null;
             var clipNames = order.Select(e => e.Contains("=") ? e.Substring(e.IndexOf('=') + 1) : e).ToArray();
+            bool hammer = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponentInChildren<Beastron.Units.HeldHammer>() != null;
             foreach (var entry in order)
             {
                 // "State=Clip" plays a clip a second time under another state name
@@ -91,6 +92,9 @@ namespace Beastron.EditorTools
                 if (charge && n.Contains("Run")) s.tag = Beastron.Units.ShoulderCharge.StateTag;
                 if (dragon && stateName == "Breath") s.tag = Beastron.Units.DragonFlight.BreathTag;     // the hover clip again: the script does the breathing; a roar clip throws the body about in the air
                 if (dragon && (n.Contains("Walk") || n == "OrcIdle")) s.tag = Beastron.Units.DragonFlight.GroundTag;     // shown once on its feet, wings folded
+                if (hammer && (n == "RifleIdle" || n == "RifleWalk" || n == "RifleRun")) s.tag = Beastron.Units.HeldHammer.CarryTag;     // both hands in front of the body
+                if (hammer && n == "StandingMeleeAttackDownward") s.tag = Beastron.Units.HeldHammer.SlamTag;
+                if (hammer && n == "StandingMeleeAttackHorizontal") s.tag = Beastron.Units.HeldHammer.SweepTag;
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }

@@ -177,6 +177,14 @@ namespace Beastron.EditorTools
                 weapons.Add(t);
                 log.AppendLine($"held rifle {t.name} under {t.parent.name}");
             }
+            // a two-handed hammer with its own bone under the right hand
+            foreach (var t in go.GetComponentsInChildren<Transform>())
+            {
+                if (t.name != "Hammer" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
+                t.gameObject.AddComponent<Beastron.Units.HeldHammer>().CaptureRest(animator);
+                weapons.Add(t);
+                log.AppendLine($"held hammer {t.name} under {t.parent.name}");
+            }
             // the chain of a flail hangs from its handle, the ball on the last link
             var flail = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Flail1" && t.GetComponent<SkinnedMeshRenderer>() == null);
             if (flail != null)

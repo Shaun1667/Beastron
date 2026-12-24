@@ -1,0 +1,637 @@
+{
+ "unit": "Rhino",
+ "stem": "BST_BS_UNIT_Rhino",
+ "body": "Rhino_Body",
+ "joints": {
+  "Hips": [
+   0,
+   0.1,
+   1.1
+  ],
+  "Spine": [
+   0,
+   0.07,
+   1.25
+  ],
+  "Chest": [
+   0,
+   0.07,
+   1.42
+  ],
+  "UpperChest": [
+   0,
+   0.09,
+   1.6
+  ],
+  "Neck": [
+   0,
+   0.08,
+   1.88
+  ],
+  "Head": [
+   0,
+   0,
+   1.99
+  ],
+  "HeadTop": [
+   0,
+   -0.06,
+   2.25
+  ],
+  "Shoulder": [
+   0.12,
+   0.1,
+   1.79
+  ],
+  "UpperArm": [
+   0.42,
+   0.12,
+   1.765
+  ],
+  "LowerArm": [
+   0.74,
+   0.14,
+   1.755
+  ],
+  "Hand": [
+   1.045,
+   0.11,
+   1.76
+  ],
+  "HandTip": [
+   1.26,
+   0.1,
+   1.75
+  ],
+  "UpperLeg": [
+   0.2,
+   0.07,
+   1.03
+  ],
+  "LowerLeg": [
+   0.225,
+   0.06,
+   0.66
+  ],
+  "Foot": [
+   0.275,
+   0.08,
+   0.2
+  ],
+  "Toes": [
+   0.3,
+   -0.12,
+   0.06
+  ],
+  "ToesTip": [
+   0.31,
+   -0.25,
+   0.03
+  ]
+ },
+ "extra_bones": {
+  "Hammer": {
+   "bone": "Hand.R",
+   "head": [
+    -1.165,
+    0.1,
+    1.69
+   ],
+   "tail": [
+    -1.165,
+    -0.19999999999999998,
+    1.69
+   ]
+  }
+ },
+ "fit": {
+  "Rhino_Body": [
+   {
+    "type": "curl",
+    "x": 1.175,
+    "z": 1.755,
+    "r": 0.045,
+    "max": 135
+   }
+  ],
+  "Rhino_WristWrap.L": [
+   {
+    "type": "move",
+    "center": [
+     1.0,
+     0.04,
+     1.742
+    ],
+    "scale": [
+     0.78,
+     1.12,
+     1.12
+    ],
+    "d": [
+     -0.115,
+     0.092,
+     0.02
+    ]
+   },
+   {
+    "type": "over",
+    "body": "Rhino_Body",
+    "axis": "x",
+    "center": [
+     [
+      0.7,
+      0.139,
+      1.753
+     ],
+     [
+      0.76,
+      0.154,
+      1.753
+     ],
+     [
+      0.82,
+      0.144,
+      1.752
+     ],
+     [
+      0.88,
+      0.136,
+      1.76
+     ],
+     [
+      0.94,
+      0.131,
+      1.766
+     ],
+     [
+      1.0,
+      0.115,
+      1.763
+     ],
+     [
+      1.1,
+      0.1,
+      1.755
+     ]
+    ],
+    "range": [
+     0.7,
+     1.06
+    ],
+    "gap": 0.006,
+    "cap": 0.2,
+    "snug": true
+   }
+  ],
+  "Rhino_KneePlate.L": [
+   {
+    "type": "move",
+    "center": [
+     0.2,
+     -0.15,
+     0.66
+    ],
+    "scale": [
+     1.2,
+     1.0,
+     1.05
+    ],
+    "d": [
+     0.025,
+     0.09,
+     0
+    ]
+   }
+  ],
+  "Rhino_WristWrap.R": [
+   {
+    "type": "move",
+    "center": [
+     -1.0,
+     0.04,
+     1.742
+    ],
+    "scale": [
+     0.78,
+     1.12,
+     1.12
+    ],
+    "d": [
+     0.115,
+     0.092,
+     0.02
+    ]
+   },
+   {
+    "type": "over",
+    "body": "Rhino_Body",
+    "axis": "x",
+    "center": [
+     [
+      -1.1,
+      0.1,
+      1.755
+     ],
+     [
+      -1.0,
+      0.115,
+      1.763
+     ],
+     [
+      -0.94,
+      0.131,
+      1.766
+     ],
+     [
+      -0.88,
+      0.136,
+      1.76
+     ],
+     [
+      -0.82,
+      0.144,
+      1.752
+     ],
+     [
+      -0.76,
+      0.154,
+      1.753
+     ],
+     [
+      -0.7,
+      0.139,
+      1.753
+     ]
+    ],
+    "range": [
+     -1.06,
+     -0.7
+    ],
+    "gap": 0.006,
+    "cap": 0.2,
+    "snug": true
+   }
+  ],
+  "Rhino_KneePlate.R": [
+   {
+    "type": "move",
+    "center": [
+     -0.2,
+     -0.15,
+     0.66
+    ],
+    "scale": [
+     1.2,
+     1.0,
+     1.05
+    ],
+    "d": [
+     -0.025,
+     0.09,
+     0
+    ]
+   }
+  ],
+  "Rhino_HornCap": [
+   {
+    "type": "move",
+    "center": [
+     0,
+     -0.34,
+     2.02
+    ],
+    "scale": 1.08,
+    "turn": 24,
+    "axis": "x",
+    "d": [
+     0,
+     0.028,
+     0.015
+    ]
+   }
+  ],
+  "Rhino_ShoulderPlate": [
+   {
+    "type": "move",
+    "center": [
+     0.45,
+     0.03,
+     1.76
+    ],
+    "scale": 1.08,
+    "d": [
+     0.02,
+     0.095,
+     0.01
+    ]
+   }
+  ],
+  "Rhino_Loincloth": [
+   {
+    "type": "over",
+    "body": "Rhino_Body",
+    "axis": "z",
+    "center": [
+     [
+      0.5,
+      0,
+      0.1
+     ],
+     [
+      1.4,
+      0,
+      0.1
+     ]
+    ],
+    "range": [
+     0.62,
+     1.31
+    ],
+    "gap": 0.01,
+    "cap": 0.46
+   }
+  ],
+  "Rhino_Belt": [
+   {
+    "type": "over",
+    "body": "Rhino_Body",
+    "axis": "z",
+    "center": [
+     [
+      1.1,
+      0,
+      0.08
+     ],
+     [
+      1.5,
+      0,
+      0.08
+     ]
+    ],
+    "range": [
+     1.2,
+     1.4
+    ],
+    "gap": 0.02,
+    "cap": 0.42,
+    "snug": true
+   }
+  ],
+  "Rhino_Loincloth#2": [
+   {
+    "type": "tuck",
+    "under": "Rhino_Belt",
+    "margin": 0.004,
+    "zones": [
+     {
+      "axis": "z",
+      "at": [
+       0,
+       0.08
+      ],
+      "z": [
+       1.18,
+       1.4
+      ],
+      "max": 0.05
+     }
+    ]
+   }
+  ],
+  "Rhino_ChestStrap": [
+   {
+    "type": "over",
+    "body": "Rhino_Body",
+    "axis": "z",
+    "center": [
+     [
+      1.2,
+      0,
+      0.1
+     ],
+     [
+      2.0,
+      0,
+      0.1
+     ]
+    ],
+    "range": [
+     1.33,
+     1.97
+    ],
+    "gap": 0.008,
+    "cap": 0.37,
+    "snug": true,
+    "grid": [
+     14,
+     64
+    ]
+   }
+  ],
+  "Rhino_HammerShaft": [
+   {
+    "type": "hold",
+    "grip": [
+     -1.29,
+     0,
+     0.95
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     1,
+     0,
+     0
+    ],
+    "to": [
+     -1.165,
+     0.1,
+     1.69
+    ],
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "edge_to": [
+     -1,
+     0,
+     0
+    ]
+   }
+  ],
+  "Rhino_HammerHead": [
+   {
+    "type": "plug",
+    "at": [
+     -1.61,
+     0,
+     2.2
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ],
+    "r": 0.066,
+    "from": [
+     -1.29,
+     -0.15,
+     2.2
+    ],
+    "from_n": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "type": "plug",
+    "at": [
+     -0.97,
+     0,
+     2.2
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ],
+    "r": 0.066,
+    "from": [
+     -1.29,
+     -0.15,
+     2.2
+    ],
+    "from_n": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "type": "plug",
+    "at": [
+     -1.29,
+     0,
+     2.38
+    ],
+    "n": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.066,
+    "from": [
+     -1.29,
+     -0.15,
+     2.2
+    ],
+    "from_n": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "type": "hold",
+    "grip": [
+     -1.29,
+     0,
+     0.95
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "edge": [
+     1,
+     0,
+     0
+    ],
+    "to": [
+     -1.165,
+     0.1,
+     1.69
+    ],
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "edge_to": [
+     -1,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "parts": {
+  "Rhino_ChestStrap": {
+   "mode": "rigid",
+   "bone": "UpperChest"
+  },
+  "Rhino_Belt": {
+   "mode": "rigid",
+   "bone": "Hips"
+  },
+  "Rhino_ShoulderPlate": {
+   "mode": "rigid",
+   "bone": "UpperArm.L"
+  },
+  "Rhino_HornCap": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "Rhino_HammerShaft": {
+   "mode": "rigid",
+   "bone": "Hammer"
+  },
+  "Rhino_HammerHead": {
+   "mode": "rigid",
+   "bone": "Hammer"
+  },
+  "Rhino_Loincloth": {
+   "mode": "cloth",
+   "bone": "Hips",
+   "cloth": [
+    {
+     "z": [
+      1.17,
+      0.65
+     ],
+     "max": 0.25
+    }
+   ],
+   "legs": {
+    "share": 0.9,
+    "z": [
+     1.15,
+     0.92
+    ],
+    "x": 0.08
+   }
+  },
+  "Rhino_WristWrap.L": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "Rhino_KneePlate.L": {
+   "mode": "rigid",
+   "bone": "LowerLeg.L"
+  },
+  "Rhino_WristWrap.R": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "Rhino_KneePlate.R": {
+   "mode": "rigid",
+   "bone": "LowerLeg.R"
+  }
+ }
+}

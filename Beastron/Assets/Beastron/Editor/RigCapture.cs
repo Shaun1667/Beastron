@@ -43,7 +43,7 @@ namespace Beastron.EditorTools
                 }
                 if (r.GetComponent<Cloth>() != null) continue;      // baked without its simulation: not where it is seen
                 if (low < body) lowest = r.name + "/" + r.bones[r.sharedMesh.boneWeights[at].boneIndex0].name;
-                if (rifle != null && System.Array.IndexOf(r.bones, rifle.transform) >= 0 && r.name.Contains(rifle.name)) weapon = Mathf.Min(weapon, low); else body = Mathf.Min(body, low);
+                if (rifle != null && System.Array.IndexOf(r.bones, rifle.transform) >= 0 && r.name.Contains(rifle.name) || r.name.Contains("_Hammer") && an.GetComponentInChildren<Beastron.Units.HeldHammer>() != null) weapon = Mathf.Min(weapon, low); else body = Mathf.Min(body, low);
             }
             Object.Destroy(mesh); pose?.Dispose(); tris?.Dispose();
             string s = $" body {body:F3} {lowest}";
@@ -53,6 +53,8 @@ namespace Beastron.EditorTools
             var flail = an.GetComponentInChildren<Beastron.Units.FlailSwing>();
             if (flail != null) s += $" taut {flail.Taut:F2} ball {flail.Ball.y - an.transform.position.y:F2}";
             if (an.TryGetComponent<Beastron.Units.DragonFlight>(out var dragon)) s += $" lift {dragon.Lift:F2} breath {dragon.Breath:F1} aim {Mathf.Asin(Mathf.Clamp(dragon.Aim.y, -1f, 1f)) * Mathf.Rad2Deg:F0} wing {dragon.WingLow:F2}";
+            var hammer = an.GetComponentInChildren<Beastron.Units.HeldHammer>();
+            if (hammer != null) s += $" slam {hammer.Slam:F1} joined {hammer.Joined:F1} fist {hammer.FistGap:F3} low {hammer.Lowest:F2}";
             if (rifle == null) return s;
             Vector3 b = an.transform.InverseTransformDirection(rifle.Barrel);
             return s + $" weapon {weapon:F2} yaw {Mathf.Atan2(b.x, b.z) * Mathf.Rad2Deg:F0} pitch {Mathf.Asin(Mathf.Clamp(b.y, -1f, 1f)) * Mathf.Rad2Deg:F0} palm {rifle.PalmGap:F3} grip {rifle.GripSlip:F3}";
