@@ -26,6 +26,8 @@ namespace Beastron.Units
         public Transform ground;
         [Tooltip("Thickness (radius) of the chain above that ground, in metres.")]
         public float radius = 0.04f;
+        [Tooltip("Radius at the root of a chain that tapers to the radius above at its end. 0 = the same thickness all along.")]
+        public float rootRadius = 0f;
 
         /// <summary>1 = no strength left (a dead body): the chain only hangs and falls. Set by the script that knows the state.</summary>
         [System.NonSerialized] public float limp;
@@ -70,7 +72,7 @@ namespace Beastron.Units
                 next = l.bone.position + Vector3.RotateTowards(restDir, d.normalized, Mathf.Lerp(maxAngle, 50f, limp) * Mathf.Deg2Rad, 0f) * l.length;
                 if (ground != null)
                 {
-                    float low = Vector3.Dot(next - ground.position, ground.up) - radius;
+                    float low = Vector3.Dot(next - ground.position, ground.up) - (rootRadius > 0f ? Mathf.Lerp(rootRadius, radius, (i + 1f) / links.Count) : radius);
                     if (low < 0f) next = l.bone.position + (next - ground.up * low - l.bone.position).normalized * l.length;
                 }
                 l.vel = (next - l.tip) / dt; l.tip = next; links[i] = l;

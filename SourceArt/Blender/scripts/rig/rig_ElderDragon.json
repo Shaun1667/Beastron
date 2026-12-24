@@ -1,0 +1,328 @@
+{
+ "unit": "ElderDragon",
+ "stem": "BST_BS_UNIT_ElderDragon",
+ "body": "ElderDragon_Body",
+ "joints": {
+  "Hips": [
+   0,
+   0.4,
+   1.35
+  ],
+  "Spine": [
+   0,
+   -0.2,
+   1.45
+  ],
+  "Chest": [
+   0,
+   -0.7,
+   1.55
+  ],
+  "UpperChest": [
+   0,
+   -1.15,
+   1.7
+  ],
+  "Neck": [
+   0,
+   -1.5,
+   2.1
+  ],
+  "Head": [
+   0,
+   -1.75,
+   2.5
+  ],
+  "HeadTop": [
+   0,
+   -2.25,
+   2.6
+  ],
+  "Shoulder": [
+   0.35,
+   -1.4,
+   1.6
+  ],
+  "UpperArm": [
+   0.5,
+   -1.5,
+   1.35
+  ],
+  "LowerArm": [
+   0.57,
+   -1.6,
+   0.85
+  ],
+  "Hand": [
+   0.57,
+   -1.7,
+   0.4
+  ],
+  "HandTip": [
+   0.57,
+   -2.15,
+   0.1
+  ],
+  "UpperLeg": [
+   0.5,
+   0.35,
+   1.25
+  ],
+  "LowerLeg": [
+   0.6,
+   -0.05,
+   0.95
+  ],
+  "Foot": [
+   0.6,
+   0.45,
+   0.55
+  ],
+  "Toes": [
+   0.6,
+   0.05,
+   0.2
+  ],
+  "ToesTip": [
+   0.6,
+   -0.3,
+   0.1
+  ]
+ },
+ "body_chains": [
+  {
+   "prefix": "Tail",
+   "bone": "Hips",
+   "points": [
+    [
+     -0.12,
+     0.9,
+     1.15
+    ],
+    [
+     -0.2,
+     1.5,
+     1.0
+    ],
+    [
+     -0.25,
+     2.1,
+     0.92
+    ],
+    [
+     -0.2,
+     2.7,
+     0.78
+    ],
+    [
+     0,
+     3.25,
+     0.65
+    ],
+    [
+     0.4,
+     3.65,
+     0.55
+    ],
+    [
+     0.8,
+     3.7,
+     0.5
+    ],
+    [
+     1.1,
+     3.35,
+     0.38
+    ],
+    [
+     1.05,
+     2.9,
+     0.2
+    ],
+    [
+     0.6,
+     2.25,
+     0.12
+    ]
+   ],
+   "y": [
+    0.7,
+    1.1
+   ],
+   "x": [
+    -0.5,
+    -0.36
+   ],
+   "r": [
+    0.8,
+    0.62
+   ]
+  },
+  {
+   "prefix": "Jaw",
+   "bone": "Head",
+   "points": [
+    [
+     0,
+     -1.9,
+     2.4
+    ],
+    [
+     0,
+     -2.25,
+     2.3
+    ]
+   ],
+   "z": [
+    1.9,
+    1.95
+   ],
+   "half": [
+    [
+     [
+      0,
+      -2.0,
+      2.44
+     ],
+     [
+      0,
+      0,
+      -1
+     ],
+     0.03
+    ],
+    [
+     [
+      0,
+      -1.9,
+      2.3
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     0.08
+    ]
+   ]
+  }
+ ],
+ "wings": {
+  "parts": "ElderDragon_Wing",
+  "bone": "Chest",
+  "arm": [
+   [
+    0.6,
+    2.15
+   ],
+   [
+    1.5,
+    2.2
+   ],
+   [
+    2.3,
+    2.5
+   ]
+  ],
+  "fingers": [
+   [
+    [
+     2.3,
+     3.3
+    ],
+    [
+     2.2,
+     4.2
+    ]
+   ],
+   [
+    [
+     2.8,
+     3.3
+    ],
+    [
+     3.4,
+     3.95
+    ]
+   ],
+   [
+    [
+     3.1,
+     2.8
+    ],
+    [
+     3.9,
+     3.1
+    ]
+   ],
+   [
+    [
+     3.2,
+     2.2
+    ],
+    [
+     4.15,
+     1.6
+    ]
+   ],
+   [
+    [
+     2.6,
+     1.7
+    ],
+    [
+     2.6,
+     1.0
+    ]
+   ]
+  ],
+  "edge": [
+   [
+    0.9,
+    1.7
+   ],
+   [
+    1.2,
+    1.2
+   ]
+  ]
+ },
+ "parts": {
+  "ElderDragon_Wing.L": {
+   "mode": "wing"
+  },
+  "ElderDragon_Wing.R": {
+   "mode": "wing"
+  },
+  "ElderDragon_Collar": {
+   "mode": "rigid",
+   "bone": "Neck"
+  },
+  "ElderDragon_HornRing.L": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "ElderDragon_HornRing.R": {
+   "mode": "rigid",
+   "bone": "Head"
+  },
+  "ElderDragon_LegRingL": {
+   "mode": "rigid",
+   "bone": "LowerArm.L"
+  },
+  "ElderDragon_LegRingR": {
+   "mode": "rigid",
+   "bone": "LowerArm.R"
+  },
+  "ElderDragon_Banner.L": {
+   "mode": "cloth",
+   "bone": "Neck",
+   "pin": 0.06
+  },
+  "ElderDragon_Banner.R": {
+   "mode": "cloth",
+   "bone": "Neck",
+   "pin": 0.06
+  }
+ }
+}
