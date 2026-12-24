@@ -17,6 +17,7 @@
   wing      a bat-like wing, left and right part, see "wings"
   wings (top level) {"parts":"<Name>_Wing","bone","arm":[shoulder,elbow,wrist],"fingers":[[knuckle,tip],..],"edge":[[..],..]}: left-hand points as [x,z], the depth is taken from the mesh. Bones Wing, WingFore and
             WingF<k>a, WingF<k>b per finger; the skin between them follows the nearest ones, the inner edge follows Wing
+  wing_arms (top level) true: the wings are the arms (wyvern): the arm bones are only there for the clips, the skin of the shoulder stumps follows the wing bones, the collarbones follow the chest
   string    a bowstring: its ends follow `bone`, its middle follows `mid` (see extra_bones), straight in between
   extra_bones (top level) {name: {"bone","head","tail"}}: a bone of its own for a held weapon, so Unity can turn it apart from the hand (UprightWeapon)
   cloth     follows one bone; vertex colour 'Cloth' red channel = how free the vertex is (0 pinned at the top edge, 1 fully free)
@@ -132,6 +133,16 @@ if 'body' in C:
         for k in range(len(pts)-1):
             a,b=np.array(pts[k]),np.array(pts[k+1]); u=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); d=np.linalg.norm(P-a-u[:,None]*(b-a),axis=1); m=d<best; best[m]=d[m]; pos[m]=k+u[m]
         return best,pos
+    if C.get('wing_arms'):
+        for s in ('.L','.R'):
+            for n,t in ((x+s,'Wing'+s) for x in ('UpperArm','LowerArm','Hand')):
+                if t not in names: names.append(t); BW=np.concatenate([BW,np.zeros((len(BP),1))],1); body.vertex_groups.new(name=t)
+                BW[:,names.index(t)]+=BW[:,names.index(n)]; BW[:,names.index(n)]=0
+            BW[:,names.index('UpperChest')]+=BW[:,names.index('Shoulder'+s)]; BW[:,names.index('Shoulder'+s)]=0
+        for g in body.vertex_groups:
+            g.remove(list(range(len(BP))))
+            for i in np.nonzero(BW[:,names.index(g.name)]>1e-3)[0]: g.add([int(i)],float(BW[i,names.index(g.name)]),'REPLACE')
+        print('RIG wing arms, stump verts',int((BW[:,names.index('Wing.L')]>.5).sum()),flush=True)
     keep=plume<.05; full,allg=BW,names      # garments keep copying BW, the weights without the chains
     for c in chains_b:
         n=len(c['points'])-1; f=np.ones(len(BP))

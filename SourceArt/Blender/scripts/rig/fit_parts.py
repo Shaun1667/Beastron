@@ -30,6 +30,8 @@
   {"type":"fan","center":[[x,y,z],...],"r":[none,full],"back":[none,full],"x":[none,full],"zmin":z,"turn":degrees}   swing the flight feathers that hang below both arms backward about the arm's centre line, so that they
         trail behind an arm that is let down; r = distance from the line, back = how far behind it, over which the turn sets in
   {"type":"pinch","center":[x,y,z],"scale":f or [fx,fy,fz],"half":[[point,normal,width],...]}   draw what lies in front of all these planes together towards the centre, fading in over `width` (a tail too long for the robe over it)
+  {"type":"rebend","from":[[x,y,z],...],"to":[[x,y,z],...],"r":m,"skip":[[lo],[hi]],"chain":prefix,"bones":n,"first":m}   lay a long tail along a new curve of the same length; both centre lines are smoothed and must start alike;
+        only what lies within r of the old line and outside the box `skip` moves. Also gives the body chain `prefix` its points, n bones from `first` metres down the line
   {"type":"thumb","at":base,"dir":way it points,"to":new way,"r":m,"blend":m}   turn an open hand's thumb about its base (left-hand values, mirrored for .R; "both":true = both hands of a body)
   {"type":"hold","grip":point on part,"axis":long axis,"edge":cutting side,"to":point,"dir":..,"edge_to":..}   place a weapon in the hand; written for the left, mirrored for names ending in .R
   {"type":"tube","part":name,"start":..,"start_dir":..,"end":..,"end_dir":..,"length":m,"r":r,"rib":m,"pitch":m,"dark":[part,[x,y,z]],"glow":[part,[x,y,z]],"glowing":[[0..1,0..1],..]}   new part: a ribbed hose between two points,
@@ -201,6 +203,23 @@ def curl(o,c):
 def fan(o,c):
     P=world(o); L=np.array(c['center'],float); x=np.abs(P[:,0]); u=P[:,1]-np.interp(x,L[:,0],L[:,1]); v=P[:,2]-np.interp(x,L[:,0],L[:,2]); s=lambda t,r:(lambda q:q*q*(3-2*q))(np.clip((t-r[0])/(r[1]-r[0]),0,1))
     f=s(np.hypot(u,v),c['r'])*s(u,c['back'])*s(x,c['x'])*(v<0)*(P[:,2]>c.get('zmin',-9)); a=f*math.radians(c['turn']); P[:,1]+=u*np.cos(a)-v*np.sin(a)-u; P[:,2]+=u*np.sin(a)+v*np.cos(a)-v; write(o,P); print('FIT fan',o.name,'verts',int((f>.5).sum()),flush=True)
+def rebend(o,c):
+    P=world(o); N=400
+    def curve(p,L=None):
+        p=np.array(p,float)
+        for _ in range(4): p=np.concatenate([p[:1],np.stack([.75*p[:-1]+.25*p[1:],.25*p[:-1]+.75*p[1:]],1).reshape(-1,3),p[-1:]])      # corners cut off
+        cum=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]); L=L or cum[-1]
+        q=np.linspace(0,L,N); X=np.stack([np.interp(q,cum,p[:,i]) for i in range(3)],1); d=(p[-1]-p[-2])/np.linalg.norm(p[-1]-p[-2]); X+=np.clip(q-cum[-1],0,None)[:,None]*d      # too short: goes straight on
+        T=np.gradient(X,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); U=np.zeros_like(T); u=np.cross(T[0],[1.,0,0])
+        for k in range(N): u=u-T[k]*(u@T[k]); u/=np.linalg.norm(u); U[k]=u
+        return X,T,U,np.cross(T,U),L
+    A=curve(c['from']); B=curve(c['to'],A[4]); print('FIT rebend',o.name,'length %.2f'%A[4],'new line %.2f'%curve(c['to'])[4],flush=True)
+    d=((P[:,None]-A[0][None])**2).sum(2); k=d.argmin(1); lo,hi=np.array(c['skip'],float); m=(d.min(1)<c['r']**2)&(k>0)&~((P>lo)&(P<hi)).all(1); v=P-A[0][k]
+    Q=B[0][k]+sum((v*A[i][k]).sum(1)[:,None]*B[i][k] for i in (1,2,3)); P[m]=Q[m]; write(o,P)
+    s=np.linspace(c.get('first',0)/A[4],1,c['bones']+1)*(N-1); pts=[B[0][int(round(x))].round(4).tolist() for x in s]
+    for b in CFG['body_chains']:
+        if b['prefix']==c['chain']: b['points']=pts
+    print('FIT rebend verts',int(m.sum()),'points',pts,flush=True)
 def pinch(o,c):
     P=world(o); f=np.ones(len(P)); q=np.array(c['center'],float)
     for p,n,w in c['half']: n=np.array(n,float); t=np.clip((P-np.array(p,float))@(n/np.linalg.norm(n))/w,0,1); f*=t*t*(3-2*t)
@@ -392,6 +411,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'fan':fan,'pinch':pinch,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
+    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'fan':fan,'pinch':pinch,'rebend':rebend,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

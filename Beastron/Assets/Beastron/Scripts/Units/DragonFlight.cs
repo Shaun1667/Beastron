@@ -8,13 +8,14 @@ namespace Beastron.Units
     /// Makes an upright dragon (or a winged warrior: no jaw bone, no fire) with a person's skeleton fly: on top of whatever clip plays it is lifted off the ground, leans forward, lets its legs hang and beats its wings
     /// (bones "LeftWing" > "LeftWingFore" > "LeftWingF1a" > "LeftWingF1b" ...). In animator states with the tag <see cref="GroundTag"/> or with <see cref="airborne"/> off it stands on the ground
     /// with folded wings; with the tag <see cref="BreathTag"/> or <see cref="breathing"/> it stretches its neck towards <see cref="target"/> and opens its jaw ("Jaw1");
+    /// with the tag <see cref="StrikeTag"/> or <see cref="striking"/> it rears up and comes down with its talons, over and over;
     /// in death states it drops out of the sky with limp wings. Game code moves the root along the ground; the speed leans the body further.
     /// Runs before the body is fitted to the ground. Sits next to the Animator.
     /// </summary>
     [DefaultExecutionOrder(-60)]
     public class DragonFlight : MonoBehaviour
     {
-        public const string GroundTag = "Ground", BreathTag = "Breath";
+        public const string GroundTag = "Ground", BreathTag = "Breath", StrikeTag = "Strike";
 
         [System.Serializable]
         public class Wing
@@ -29,6 +30,8 @@ namespace Beastron.Units
         public bool airborne = true;
         [Tooltip("Set by game code to breathe fire whatever the animation.")]
         public bool breathing;
+        [Tooltip("Set by game code to strike with the talons whatever the animation; and the seconds one strike takes, how far it reaches forward and down.")]
+        public bool striking; public float strikeTime = 1.5f, strikeReach = 0.8f, strikeDrop = 0.55f;
         [Tooltip("What the head points at while breathing fire; none = the ground ahead.")]
         public Transform target;
         [Tooltip("How high the hips are carried above where they are on the ground, and how far the body rises and sinks with each beat.")]
@@ -41,6 +44,9 @@ namespace Beastron.Units
         public float sweep = 28f, stroke = 34f;
         [Tooltip("Feathered wings: folded with the tips down along the back, and spread flat in death.")]
         public bool feathered;
+        [Tooltip("The wings are the arms (wyvern): they too are spread flat in death.")]
+        public bool armWings;
+        bool Spreads => feathered || armWings;
         [Tooltip("Seconds to take off or land, and to fall when dead.")]
         public float liftTime = 1.1f, fallTime = 0.75f;
         [Tooltip("Degrees the jaw opens, and the fire sweeps to either side when there is no target.")]
@@ -54,13 +60,15 @@ namespace Beastron.Units
         // degrees each finger closes towards the innermost one when folded
         static readonly float[] Close = { 62f, 38f, 20f, 8f, 0f }, CloseFeathers = { 98f, 86f, 72f, 44f, 26f };
 
-        float lift, fall, phase, speed, breath, limp; Vector3 last; bool started;
+        float lift, fall, phase, speed, breath, limp, strike, strikeClock, hold; SpringChain[] tails; Vector3 last; bool started;
 
         /// <summary>0 = on the ground, 1 = flying.</summary>
         public float Lift => lift;
         /// <summary>0..1 while breathing fire.</summary>
         public float Breath => breath;
         public float Phase => phase;
+        /// <summary>0..1 through one strike; the talons hit at 0.5.</summary>
+        public float StrikePhase => strike > 0f ? strikeClock : 0f;
         /// <summary>Where the fire leaves the mouth, and the way it goes.</summary>
         public Vector3 Mouth => jaw.position; public Vector3 Aim => animator.GetBoneTransform(HumanBodyBones.Head).rotation * headAhead;
         [SerializeField, HideInInspector] Vector3 headAhead;
@@ -120,7 +128,7 @@ namespace Beastron.Units
         {
             float dt = Time.deltaTime;
             if (animator == null || wings == null || dt <= 0f) return;
-            if (!started) { last = transform.position; lift = airborne ? 1f : 0f; started = true; }
+            if (!started) { tails = Spreads ? GetComponentsInChildren<SpringChain>() : new SpringChain[0]; last = transform.position; lift = airborne ? 1f : 0f; started = true; }
             var state = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
             bool dead = state.IsTag(ShieldGuard.LooseTag), up = airborne && !dead && !state.IsTag(GroundTag);
             Vector3 moved = Vector3.ProjectOnPlane(transform.position - last, transform.up); last = transform.position;
@@ -130,20 +138,28 @@ namespace Beastron.Units
             fall = dead ? Mathf.Min(1f, fall + dt / fallTime) : 0f;
             lift = dead ? Mathf.Min(lift, 1f - fall * fall) : Mathf.MoveTowards(lift, up ? 1f : 0f, dt / liftTime);
             limp = Mathf.MoveTowards(limp, dead ? 1f : 0f, dt / 0.35f);
+            foreach (var t in tails) t.limp = limp;
             breath = Mathf.MoveTowards(breath, !dead && (breathing || state.IsTag(BreathTag)) ? 1f : 0f, dt / 0.3f);
             float air = Mathf.SmoothStep(0f, 1f, lift), flap = air * (1f - limp);
             phase += dt * Mathf.PI * 2f * Mathf.Lerp(beat, fastBeat, fast) * (up ? 1f : 0.6f);
 
+            // a strike: draw back and up, come down with both feet, swing back
+            bool hit = up && (striking || state.IsTag(StrikeTag));
+            strikeClock = hit || strikeClock > 0.02f && strike > 0f ? strikeClock + dt / strikeTime : 0f; if (strikeClock >= 1f) strikeClock = hit ? strikeClock - 1f : 0f;
+            strike = Mathf.MoveTowards(strike, !dead && (hit || strikeClock > 0f) ? 1f : 0f, dt / 0.25f);
+            float rear = strike * Hump(strikeClock, 0f, 0.3f, 0.5f), slam = strike * Hump(strikeClock, 0.32f, 0.5f, 0.95f);
+
             // body: up, leaning forward, head level again, legs hanging
             Vector3 side = transform.right;
-            float pitch = Mathf.Lerp(lean, fastLean, fast) * air * (1f - limp);
+            float pitch = (Mathf.Lerp(lean, fastLean, fast) - 22f * rear - 38f * slam) * air * (1f - limp);
             var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
-            hips.position += transform.up * (height * air + bob * flap * Mathf.Sin(phase - 1.9f));     // the body rises after the downstroke
+            foreach (var t in tails) t.turn = Quaternion.AngleAxis(-0.8f * pitch, side);     // the tail trails behind instead of standing up with the leaning body
+            hips.position += transform.up * (height * air + bob * flap * Mathf.Sin(phase - 1.9f) + (0.3f * rear - strikeDrop * slam) * air) + transform.forward * ((strikeReach * slam - 0.2f * rear) * air);     // the body rises after the downstroke
             hips.rotation = Quaternion.AngleAxis(pitch, side) * hips.rotation;
             Turn(HumanBodyBones.Neck, side, -pitch * 0.45f); Turn(HumanBodyBones.Head, side, -pitch * 0.4f);
-            foreach (var leg in new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg }) Turn(leg, side, -(pitch * 0.75f + 14f * air));
-            foreach (var leg in new[] { HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg }) Turn(leg, side, 38f * air);
-            foreach (var leg in new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot }) Turn(leg, side, 30f * air);
+            foreach (var leg in new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg }) Turn(leg, side, -(pitch * 0.75f + (14f + 30f * rear + 52f * slam) * air));
+            foreach (var leg in new[] { HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg }) Turn(leg, side, (38f + 25f * rear - 30f * slam) * air);
+            foreach (var leg in new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot }) Turn(leg, side, (30f - 45f * slam) * air);
 
             // fire: the neck reaches for the target and the jaw drops
             if (breath > 0f)
@@ -160,14 +176,31 @@ namespace Beastron.Units
             }
             if (jaw != null) jaw.localRotation = jawRest * Quaternion.AngleAxis(jawOpen * Mathf.SmoothStep(0f, 1f, breath) * (0.9f + 0.1f * Mathf.Sin(Time.time * 23f)), jawAxis);
 
+            hold = 0.85f * slam;     // the wings are thrown up as the talons come down
             foreach (var w in wings) Pose(w, flap, fast);
-            if ((limp > 0f || lift < 1f) && !(feathered && dead)) foreach (var w in wings) KeepUp(w);
+            if (!(Spreads && dead)) foreach (var w in wings) KeepUp(w);
         }
 
         /// <summary>Lays the feathered wings of a fallen body on the ground; called once the body itself lies on it.</summary>
         public void SettleWings()
         {
-            if (feathered && limp > 0f && wings != null) foreach (var w in wings) KeepUp(w);
+            if (Spreads && limp > 0f && wings != null) foreach (var w in wings) { KeepUp(w); Sag(w); }
+        }
+
+        // Lets a dead wing that still hangs in the air sink to the ground, the more the lower its shoulder lies.
+        void Sag(Wing w)
+        {
+            float scale = transform.lossyScale.y, share = limp * Mathf.InverseLerp(0.95f, 0.5f, Height(w.root.position) / scale);
+            if (share <= 0f) return;
+            Vector3 low = w.root.position + transform.up * 1000f;
+            foreach (var p in Points(w)) if (Height(p) < Height(low)) low = p;
+            if (Height(low) < 0.13f) return;
+            Vector3 d = low - w.root.position, flat = Vector3.ProjectOnPlane(d, transform.up).normalized;
+            if (flat == Vector3.zero) return;
+            float rise = Mathf.Clamp((0.105f - Height(w.root.position)) / d.magnitude, -1f, 1f);
+            Quaternion down = Quaternion.FromToRotation(d, flat * Mathf.Sqrt(1f - rise * rise) + transform.up * rise);
+            w.root.rotation = Quaternion.Slerp(Quaternion.identity, down, share) * w.root.rotation;
+            KeepUp(w);
         }
 
         void Turn(HumanBodyBones bone, Vector3 axis, float degrees)
@@ -179,9 +212,10 @@ namespace Beastron.Units
         // Angles are given in the unit as it stands in the bind pose: wings spread in the plane of the back, spine up.
         void Pose(Wing w, float flap, float fast)
         {
-            float s = w.side, folded = (1f - flap) * (1f - (feathered ? 0.8f : 0.45f) * limp), droop = feathered ? 0f : limp;
+            float s = w.side, folded = (1f - flap) * (1f - (Spreads ? 0.8f : 0.45f) * limp), droop = Spreads ? 0f : limp;
             // the downstroke (towards the belly) is quicker than the way back; elbow and fingers follow later, and the fingers close a little on the way back
             float a = Beat(phase), a2 = Beat(phase - 0.7f), a3 = Beat(phase - 1.3f), back = Mathf.Max(0f, -Mathf.Cos(phase - 0.5f));
+            a = Mathf.Lerp(a, -1f, hold); a2 = Mathf.Lerp(a2, -1f, hold); a3 = Mathf.Lerp(a3, -0.6f, hold);     // -1 = the top of the upstroke
             float amount = stroke * (1f + 0.15f * fast) * flap * (1f - 0.3f * breath);     // shorter beats while breathing fire: the body is held steady
             Quaternion root = Quaternion.AngleAxis(-(sweep + 14f * fast) * flap - 55f * droop * (1f - folded), Vector3.right) * Quaternion.AngleAxis(-s * (a * amount - 6f * flap) + s * ((feathered ? 30f : 52f) * folded + 25f * droop), Vector3.up);
             Set(w, 0, root);
@@ -193,6 +227,9 @@ namespace Beastron.Units
                 Set(w, 2 + w.fingers.Length + i, Quaternion.AngleAxis(-s * Beat(phase - 1.9f) * amount * 0.35f, Vector3.up));
             }
         }
+
+        // 0 at a, 1 at b, 0 again at c
+        static float Hump(float t, float a, float b, float c) => t <= a || t >= c ? 0f : t < b ? Mathf.SmoothStep(0f, 1f, (t - a) / (b - a)) : Mathf.SmoothStep(1f, 0f, (t - b) / (c - b));
 
         static float Beat(float p) => Mathf.Sin(p + 0.35f * Mathf.Sin(p + Mathf.PI * 0.5f));
 

@@ -95,6 +95,7 @@ namespace Beastron.EditorTools
                 if (charge && n.Contains("Run")) s.tag = Beastron.Units.ShoulderCharge.StateTag;
                 if (dragon && stateName == "Breath") s.tag = Beastron.Units.DragonFlight.BreathTag;     // the hover clip again: the script does the breathing; a roar clip throws the body about in the air
                 if (dragon && (n.Contains("Walk") || n == "OrcIdle")) s.tag = Beastron.Units.DragonFlight.GroundTag;     // shown once on its feet, wings folded
+                if (dragon && stateName == "Strike") s.tag = Beastron.Units.DragonFlight.StrikeTag;
                 if (dragon && stateName.StartsWith("Ground")) s.tag = Beastron.Units.DragonFlight.GroundTag;
                 if (hammer && (n == "RifleIdle" || n == "RifleWalk" || n == "RifleRun")) s.tag = Beastron.Units.HeldHammer.CarryTag;     // both hands in front of the body
                 if (hammer && n == "StandingMeleeAttackDownward") s.tag = Beastron.Units.HeldHammer.SlamTag;

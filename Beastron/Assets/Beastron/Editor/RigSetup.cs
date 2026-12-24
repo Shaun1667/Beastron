@@ -16,6 +16,8 @@ namespace Beastron.EditorTools
         public const float MaxClothDistance = 0.6f;
         /// <summary>Collider radii are tuned for the Bear (scale 1); slimmer units pass a smaller scale.</summary>
         public static float ColliderScale = 1f;
+        /// <summary>The wings are the arms (wyvern, bat): skin wings without feathers on a lighter body.</summary>
+        public static bool ArmWings;
         /// <summary>Same for the torso alone, for slim units; 0 = use ColliderScale.</summary>
         public static float TorsoScale = 0f;
         /// <summary>Stiffer, more damped cloth with a finer solver step, for narrow panels that crumple in fast clips.</summary>
@@ -226,11 +228,14 @@ namespace Beastron.EditorTools
             if (wing != null)
             {
                 var flight = animator.gameObject.AddComponent<Beastron.Units.DragonFlight>(); flight.CaptureRest(animator);
-                if (!flight.HasJaw) { flight.feathered = true; flight.height = 1.2f; flight.bob = 0.09f; flight.beat = 1.6f; flight.fastBeat = 2.1f; flight.lean = 16f; flight.fastLean = 42f; }     // a winged warrior: smaller, quicker, more upright
+                if (ArmWings) { flight.armWings = true; flight.height = 1.3f; flight.beat = 1.15f; flight.fastBeat = 1.5f; flight.lean = 40f; flight.fastLean = 62f; }
+                else if (!flight.HasJaw) { flight.feathered = true; flight.height = 1.2f; flight.bob = 0.09f; flight.beat = 1.6f; flight.fastBeat = 2.1f; flight.lean = 16f; flight.fastLean = 42f; }     // a winged warrior: smaller, quicker, more upright
                 // a warrior falls on the thick shoulders of the wings; a dragon's thin ones are left out
-                foreach (var root in new[] { wing, wing.parent.Find("RightWing") }) weapons.Add(flight.HasJaw ? root : root.GetChild(0));
+                foreach (var root in new[] { wing, wing.parent.Find("RightWing") }) weapons.Add(!flight.feathered ? root : root.GetChild(0));
                 foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>()) { tail.ground = go.transform; // stiff enough not to swing in time with the wing beats
-                    tail.radius = 0.24f; tail.stiffness = 420f; tail.falloff = 0.92f; tail.damping = 12f; tail.maxAngle = 9f; }
+                    tail.radius = ArmWings ? 0.12f : 0.24f; tail.stiffness = 420f; tail.falloff = 0.92f; tail.damping = 12f; tail.maxAngle = 9f;
+                    // a tail of nine bones: what each bone lags behind adds up along the chain, so it is stiffer, drags less and settles (see SpringChain.settle)
+                    if (ArmWings) { tail.stiffness = 900f; tail.falloff = 0.95f; tail.damping = 4f; tail.settle = 45f; tail.maxAngle = 6f; } }
                 // the thick root of the tail is part of the body that has to lie on the ground; only its thin end is left out
                 var thin = go.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Tail4"); if (thin != null) weapons.Add(thin);
                 log.AppendLine($"wings under {wing.parent.name}");
@@ -277,7 +282,7 @@ namespace Beastron.EditorTools
                 log.AppendLine($"radar dish {dish.name} under {dish.parent.name}");
             }
             if (LongFeet) foreach (var staff in go.GetComponentsInChildren<Beastron.Units.UprightWeapon>()) weapons.Add(staff.transform);
-            if (LongFeet) foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>().Where(c => c.name == "Tail1")) { tail.ground = go.transform; tail.radius = 0.09f; weapons.Add(tail.transform); }
+            if (LongFeet && !ArmWings) foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>().Where(c => c.name == "Tail1")) { tail.ground = go.transform; tail.radius = 0.09f; weapons.Add(tail.transform); }
             // so far only for units with a shield, a rifle, a weapon arm, rocket pods, claws or a dish; the others get it when their weapons are left out in the same way
             if (LongFeet || weapons.Count > 0 || pods.Length > 0 || cannon != null || claws.Length > 0 || dish != null || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
             if (cannon != null && go.TryGetComponent<Beastron.Units.GroundFit>(out var fit)) fit.allowed = 0f;   // a big, heavy unit: its soles stay on top
