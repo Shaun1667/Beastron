@@ -1,0 +1,211 @@
+{
+ "unit": "DroneHangar",
+ "stem": "BST_RB_BLDG_DroneHangar",
+ "fit": {
+  "DroneHangar_RadarMast": [
+   {
+    "type": "split",
+    "part": "DroneHangar_Radar",
+    "half": [
+     [
+      [
+       0,
+       0,
+       2.56
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  "Ramp": {
+   "parent": "Body",
+   "head": [
+    0,
+    -1.3,
+    0.55
+   ],
+   "tail": [
+    0,
+    -1.8,
+    0.55
+   ]
+  },
+  "Radar": {
+   "parent": "Body",
+   "head": [
+    1.65,
+    0.87,
+    2.56
+   ],
+   "tail": [
+    1.65,
+    0.87,
+    2.9
+   ]
+  },
+  "Drone": {
+   "parent": "Body",
+   "head": [
+    0,
+    -0.2,
+    0.6
+   ],
+   "tail": [
+    0,
+    -0.2,
+    0.9
+   ]
+  },
+  "FootFrontLeft": {
+   "parent": "Body",
+   "head": [
+    1.65,
+    -1.5,
+    0.2
+   ],
+   "tail": [
+    1.65,
+    -1.5,
+    0.5
+   ]
+  },
+  "FootFrontRight": {
+   "parent": "Body",
+   "head": [
+    -1.65,
+    -1.5,
+    0.2
+   ],
+   "tail": [
+    -1.65,
+    -1.5,
+    0.5
+   ]
+  },
+  "FootSideLeft": {
+   "parent": "Body",
+   "head": [
+    2.3,
+    0.7,
+    0.2
+   ],
+   "tail": [
+    2.3,
+    0.7,
+    0.5
+   ]
+  },
+  "FootSideRight": {
+   "parent": "Body",
+   "head": [
+    -2.3,
+    0.7,
+    0.2
+   ],
+   "tail": [
+    -2.3,
+    0.7,
+    0.5
+   ]
+  },
+  "BladeFrontLeft": {
+   "parent": "Drone",
+   "head": [
+    0.395,
+    -0.595,
+    0.61
+   ],
+   "tail": [
+    0.395,
+    -0.595,
+    0.75
+   ]
+  },
+  "BladeFrontRight": {
+   "parent": "Drone",
+   "head": [
+    -0.395,
+    -0.595,
+    0.61
+   ],
+   "tail": [
+    -0.395,
+    -0.595,
+    0.75
+   ]
+  },
+  "BladeBackLeft": {
+   "parent": "Drone",
+   "head": [
+    0.395,
+    0.195,
+    0.61
+   ],
+   "tail": [
+    0.395,
+    0.195,
+    0.75
+   ]
+  },
+  "BladeBackRight": {
+   "parent": "Drone",
+   "head": [
+    -0.395,
+    0.195,
+    0.61
+   ],
+   "tail": [
+    -0.395,
+    0.195,
+    0.75
+   ]
+  }
+ },
+ "parts": {
+  "DroneHangar_Bunker": "Body",
+  "DroneHangar_LaunchPad": "Body",
+  "DroneHangar_RadarMast": "Body",
+  "DroneHangar_Radar": "Radar",
+  "DroneHangar_Ramp": "Ramp",
+  "DroneHangar_StabFootF.L": "FootFrontLeft",
+  "DroneHangar_StabFootF.R": "FootFrontRight",
+  "DroneHangar_StabFootS.L": "FootSideLeft",
+  "DroneHangar_StabFootS.R": "FootSideRight",
+  "DroneHangar_DroneHull": "Drone",
+  "DroneHangar_DroneGun.R": "Drone",
+  "DroneHangar_DroneGun.L": "Drone",
+  "DroneHangar_DroneEye": "Drone",
+  "DroneHangar_DroneBladeFront.L": "BladeFrontLeft",
+  "DroneHangar_DroneRingFront.L": "Drone",
+  "DroneHangar_DroneArmFront.L": "Drone",
+  "DroneHangar_DroneBladeFront.R": "BladeFrontRight",
+  "DroneHangar_DroneRingFront.R": "Drone",
+  "DroneHangar_DroneArmFront.R": "Drone",
+  "DroneHangar_DroneBladeBack.L": "BladeBackLeft",
+  "DroneHangar_DroneRingBack.L": "Drone",
+  "DroneHangar_DroneArmBack.L": "Drone",
+  "DroneHangar_DroneBladeBack.R": "BladeBackRight",
+  "DroneHangar_DroneRingBack.R": "Drone",
+  "DroneHangar_DroneArmBack.R": "Drone"
+ }
+}

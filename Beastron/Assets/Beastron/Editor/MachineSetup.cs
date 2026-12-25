@@ -41,6 +41,7 @@ namespace Beastron.EditorTools
             if (bones.ContainsKey("Skull") && bones.ContainsKey("BannerFront1")) { Watch(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("Reactor") && bones.ContainsKey("PylonFrontLeft")) { Core(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("Eagle") && bones.ContainsKey("Tusk1")) { Altar(go, bones, log); return Save(go, prefabPath, scenePath, log); }
+            if (bones.ContainsKey("Ramp") && bones.ContainsKey("Radar")) { Hangar(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             if (bones.ContainsKey("LeftRotorFront")) { Drone(go, bones, log); return Save(go, prefabPath, scenePath, log); }
             var walker = go.AddComponent<LegWalker>(); var legs = new List<LegWalker.Leg>();
             // neighbouring legs step in turn, the ones opposite each other in different groups: diagonal pairs with four legs, tripods with six
@@ -136,6 +137,14 @@ namespace Beastron.EditorTools
             var tusks = bones.Values.Where(b => b.name.StartsWith("Tusk")).OrderBy(b => b.name).ToArray();
             go.AddComponent<SpiritAltar>().CaptureRest(bones["Body"], bones["Pole"], bones["Eagle"], tusks, chains, beak);
             log.AppendLine($"altar, {tusks.Length} tusks, {chains.Length} banners, beak {beak:F2}");
+        }
+
+        static void Hangar(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)
+        {
+            var feet = bones.Values.Where(b => b.name.StartsWith("Foot")).OrderBy(b => b.name).ToArray();
+            var blades = new[] { "BladeFrontLeft", "BladeFrontRight", "BladeBackRight", "BladeBackLeft" }.Select(n => bones[n]).ToArray();   // neighbours turn against each other
+            go.AddComponent<HangarBay>().CaptureRest(bones["Body"], bones["Ramp"], bones["Radar"], bones["Drone"], feet, blades);
+            log.AppendLine($"hangar, {feet.Length} feet, {blades.Length} blades");
         }
 
         static void Watch(GameObject go, Dictionary<string, Transform> bones, System.Text.StringBuilder log)

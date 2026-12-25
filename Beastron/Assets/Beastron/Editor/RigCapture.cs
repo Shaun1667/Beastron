@@ -111,6 +111,8 @@ namespace Beastron.EditorTools
                 if (altar.target != null) t += $" off {Vector3.Angle(Vector3.ProjectOnPlane(altar.Direction, Vector3.up), Vector3.ProjectOnPlane(altar.target.position - m.transform.position, Vector3.up)):F1}";
                 return t;
             }
+            if (m.TryGetComponent<Beastron.Units.HangarBay>(out var hangar))
+                return $" low {low:F3} {lowest} fold {hangar.Fold:F2} ready {(hangar.Ready ? 1 : 0)} power {hangar.Power:F2} launches {hangar.Launches} drone {m.transform.InverseTransformPoint(hangar.Drone.position):F2} size {hangar.Drone.lossyScale.y / m.transform.lossyScale.y:F2}";
             if (m.TryGetComponent<Beastron.Units.WatchTower>(out var watch))
                 return $" low {low:F3} {lowest} lean {watch.Lean:F1} fold {watch.Fold:F2} shots {watch.Shots} muzzle {m.transform.InverseTransformPoint(watch.Muzzle):F2} aim {watch.AimError:F1}";
             if (m.TryGetComponent<Beastron.Units.TowerGun>(out var tower))
