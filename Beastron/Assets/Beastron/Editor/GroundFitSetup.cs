@@ -12,7 +12,7 @@ namespace Beastron.EditorTools
         // bones of weapons that keep themselves out of the ground
         static readonly string[] Own = { "Shield", "Bow", "Staff", "Railgun", "Hammer", "Flail1" };
 
-        public static string Apply(string prefabPath)
+        public static string Apply(string prefabPath, bool wrists = false)
         {
             var go = PrefabUtility.LoadPrefabContents(prefabPath);
             var log = new System.Text.StringBuilder(System.IO.Path.GetFileNameWithoutExtension(prefabPath) + ":");
@@ -31,7 +31,7 @@ namespace Beastron.EditorTools
                 }
                 var fit = go.GetComponent<Beastron.Units.GroundFit>();
                 if (fit == null) fit = go.AddComponent<Beastron.Units.GroundFit>();
-                fit.CaptureRest(animator, weapons);
+                fit.CaptureRest(animator, weapons); fit.wrists = wrists;
                 log.Append($" ground fit, left out: {string.Join(",", weapons.Select(w => w.name))}");
                 PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
             }
