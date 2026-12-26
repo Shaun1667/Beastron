@@ -379,60 +379,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7636072131457540009, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -7636072131457540009, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -7636072131457540009, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.z
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -7636072131457540009, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -7636072131457540009, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -7636072131457540009, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.z
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -7636072131457540009, guid: 18fccc074831581478159b78685585ee, type: 3}
       propertyPath: m_UpdateWhenOffscreen
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4093714133699947537, guid: 18fccc074831581478159b78685585ee, type: 3}
       propertyPath: m_UpdateWhenOffscreen
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -3201108592728701813, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -3201108592728701813, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -3201108592728701813, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.z
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -3201108592728701813, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -3201108592728701813, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -3201108592728701813, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.z
-      value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: -3201108592728701813, guid: 18fccc074831581478159b78685585ee, type: 3}
       propertyPath: m_UpdateWhenOffscreen
@@ -445,30 +397,6 @@ PrefabInstance:
     - target: {fileID: -1268767508178378206, guid: 18fccc074831581478159b78685585ee, type: 3}
       propertyPath: m_UpdateWhenOffscreen
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -560985192667279330, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -560985192667279330, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -560985192667279330, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Center.z
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -560985192667279330, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -560985192667279330, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: -560985192667279330, guid: 18fccc074831581478159b78685585ee, type: 3}
-      propertyPath: m_AABB.m_Extent.z
-      value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: -560985192667279330, guid: 18fccc074831581478159b78685585ee, type: 3}
       propertyPath: m_UpdateWhenOffscreen
