@@ -399,30 +399,6 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5642922300829539732, guid: a20504dc16a78174ca7e66f4d78cef76, type: 3}
-      propertyPath: m_AABB.m_Center.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: 5642922300829539732, guid: a20504dc16a78174ca7e66f4d78cef76, type: 3}
-      propertyPath: m_AABB.m_Center.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: 5642922300829539732, guid: a20504dc16a78174ca7e66f4d78cef76, type: 3}
-      propertyPath: m_AABB.m_Center.z
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: 5642922300829539732, guid: a20504dc16a78174ca7e66f4d78cef76, type: 3}
-      propertyPath: m_AABB.m_Extent.x
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: 5642922300829539732, guid: a20504dc16a78174ca7e66f4d78cef76, type: 3}
-      propertyPath: m_AABB.m_Extent.y
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: 5642922300829539732, guid: a20504dc16a78174ca7e66f4d78cef76, type: 3}
-      propertyPath: m_AABB.m_Extent.z
-      value: NaN
-      objectReference: {fileID: 0}
-    - target: {fileID: 5642922300829539732, guid: a20504dc16a78174ca7e66f4d78cef76, type: 3}
       propertyPath: m_UpdateWhenOffscreen
       value: 1
       objectReference: {fileID: 0}
