@@ -5,7 +5,7 @@ namespace Beastron.Game
     /// <summary>
     /// Decides what a unit or building does, by the rules of the design document (4-5): it waits out its deploy time, looks for the nearest enemy it may attack within
     /// sight, walks there (over a bridge if it has to), and strikes every <see cref="CardData.interval"/> seconds once in range; with nobody in sight it heads for the
-    /// nearest enemy building. Damage is dealt here, on the clock; <see cref="UnitView"/> only shows it.
+    /// nearest enemy building. The blows come from <see cref="UnitView"/>, at the moment the model lands one or lets a shot go; a shot deals its damage when it arrives.
     /// </summary>
     public class UnitBrain : MonoBehaviour
     {
@@ -13,9 +13,12 @@ namespace Beastron.Game
         public bool dormant;
         public bool Awakened { get; private set; }
         public Entity Target => target;
+        /// <summary>Blows dealt, and how many of them had to be dealt without the model (it showed none in time).</summary>
+        public int Strikes { get; private set; }
+        public int Late { get; private set; }
 
-        Entity me, target; CardData card; UnitView view; Match match;
-        float deploy, wait, look, run, emerge; bool fighting, under;
+        Entity me, target, shown; CardData card; UnitView view; Match match;
+        float deploy, since, look, run, emerge; bool fighting, under;
 
         public void Init(Entity entity, UnitView unitView, Match owner, float deployTime)
         {
@@ -23,6 +26,7 @@ namespace Beastron.Game
             me.untargetable = deploy > 0f; view.Fold(deploy > 0f);
             if (card.special == Special.Burrow) { under = true; view.Bury(true, true); }
             me.Died += e => { view.Die(); match.Fallen(me); };
+            view.Hit += OnHit;
         }
 
         void Update()
@@ -43,9 +47,10 @@ namespace Beastron.Game
             if (target != null && me.Gap(target) <= reach && emerge <= 0f && !Surfacing())
             {
                 Face(target.transform.position, dt, 540f); view.Move(0f);
-                if (!fighting) { fighting = true; wait = card.interval * 0.5f; view.Fight(target); }
-                wait -= dt;
-                if (wait <= 0f) { wait += Interval; Strike(); }
+                if (!fighting) { fighting = true; since = 0f; }
+                if (shown != target) { shown = target; view.Fight(target); }
+                since += dt;
+                if (since > Interval * 1.5f + 0.5f) { Late++; Strike(me.Aim.position, 1f); }      // the rules do not wait for a model that cannot show its blow
                 return;
             }
             Stop();
@@ -77,9 +82,20 @@ namespace Beastron.Game
             return true;
         }
 
-        void Stop() { if (fighting) { fighting = false; view.Fight(null); } }
+        void Stop() { if (fighting) { fighting = false; shown = null; view.Fight(null); } }
 
-        void Awaken() { Awakened = true; me.Stun(0.5f); Effects.Ring(transform.position, 1.5f, new Color(1f, 0.55f, 0.1f)); }
+        void Awaken()
+        {
+            Awakened = true; me.Stun(0.5f); Effects.Ring(transform.position, 1.5f, new Color(1f, 0.55f, 0.1f));
+            view.SetRate(card.interval / Interval);
+        }
+
+        // the model lands a blow or lets a shot go
+        void OnHit(Vector3 from, float share)
+        {
+            if (!fighting || !me.Alive || target == null || !target.Alive || match.Over || Time.time < me.StunnedUntil) return;
+            Strike(from, share);
+        }
 
         void Face(Vector3 at, float dt, float degrees)
         {
@@ -127,18 +143,19 @@ namespace Beastron.Game
             return push;
         }
 
-        void Strike()
+        void Strike(Vector3 from, float share)
         {
             if (target == null || !target.Alive) return;
-            float damage = card.damage;
+            since = 0f; Strikes++;
+            float damage = card.damage * share;
             if (card.special == Special.AwakenOnKill && Awakened) damage *= 1.3f;
             if (card.special == Special.ChargeFirstHit && run >= 3f * Arena.Tile) { damage *= 2f; Effects.Ring(target.transform.position, 1.2f, Color.white, 0.25f); }
             run = 0f;
-            bool ranged = card.range > 1.5f; Vector3 from = me.Aim.position, to = target.Aim.position;
+            Vector3 to = target.Aim.position;
             Color color = me.team == 0 ? new Color(1f, 0.35f, 0.25f) : new Color(1f, 0.85f, 0.35f);
             if (card.special == Special.Pierce)
             {
-                Vector3 along = to - from; along.y = 0f; along.Normalize(); float length = card.range * Arena.Tile + me.Radius;
+                Vector3 along = to - transform.position; along.y = 0f; along.Normalize(); float length = card.range * Arena.Tile + me.Radius;
                 Effects.Tracer(from, from + (to - from).normalized * length, color, 0.22f, 0.18f);
                 foreach (var e in Entity.All.ToArray())
                 {
@@ -148,13 +165,19 @@ namespace Beastron.Game
                 }
                 return;
             }
-            if (ranged) Effects.Tracer(from, to, color);
+            if (card.shot == Shot.None || card.shot == Shot.Beam || card.shot == Shot.Flame) { Land(target, target.transform.position, damage, color); return; }
+            Projectile.Launch(card, from, target, color, (e, at) => Land(e, at, damage, color));
+        }
+
+        // a blow or a shot arrives: at one target, or at everything around the point
+        void Land(Entity e, Vector3 at, float damage, Color color)
+        {
             if (card.splash > 0f)
             {
-                Vector3 at = target.transform.position; Effects.Ring(at, card.splash * Arena.Tile, color, 0.3f);
-                foreach (var e in Entity.All.ToArray()) if (May(e) && Arena.Flat(e.transform.position, at) <= card.splash * Arena.Tile + e.Radius) Hit(e, damage);
+                at.y = 0f; if (card.shot != Shot.Flame) Effects.Ring(at, card.splash * Arena.Tile, color, 0.3f);
+                foreach (var o in Entity.All.ToArray()) if (May(o) && Arena.Flat(o.transform.position, at) <= card.splash * Arena.Tile + o.Radius) Hit(o, damage);
             }
-            else Hit(target, damage);
+            else if (e != null && e.Alive) Hit(e, damage);
         }
 
         void Hit(Entity e, float damage)

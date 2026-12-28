@@ -24,6 +24,13 @@ namespace Beastron.Game
         Slam,
     }
 
+    /// <summary>What flies from a ranged attacker to its target.</summary>
+    public enum Shot { None, Bullet, Arrow, Shell, Bolt, Beam, Flame }
+
+    /// <summary>One blow of an animator unit: the state that shows it, and the seconds from its start to the moment it lands.</summary>
+    [System.Serializable]
+    public struct Swing { public string state; public float windup; }
+
     /// <summary>One card of the design document (3-5): distances in tiles, times in seconds; health and damage for one of <see cref="count"/>.</summary>
     [CreateAssetMenu(menuName = "Beastron/Card")]
     public class CardData : ScriptableObject
@@ -49,5 +56,11 @@ namespace Beastron.Game
         public float deployTime = 1f;
         [Tooltip("Metres: how wide it stands, and how high above the ground others aim at it.")]
         public float radius = 0.6f, aimHeight = 1.2f;
+        [Tooltip("Ranged: what flies, and how fast in metres per second. Damage is dealt when it arrives.")]
+        public Shot shot; public float shotSpeed = 40f;
+        [Tooltip("Shown as the shot; none = a plain shape.")]
+        public Mesh shotMesh; public Material shotMaterial;
+        [Tooltip("Animator units: the blows, one after another. None = the attack state loops and a hit lands every interval.")]
+        public Swing[] swings = new Swing[0];
     }
 }

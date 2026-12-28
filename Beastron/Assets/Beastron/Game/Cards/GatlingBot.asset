@@ -32,3 +32,8 @@ MonoBehaviour:
   deployTime: 1
   radius: 0.64995956
   aimHeight: 1.803315
+  shot: 1
+  shotSpeed: 70
+  shotMesh: {fileID: 0}
+  shotMaterial: {fileID: 0}
+  swings: []

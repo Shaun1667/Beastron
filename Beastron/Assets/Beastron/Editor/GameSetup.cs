@@ -21,7 +21,9 @@ namespace Beastron.EditorTools
             public string id, title, prefab; public CardType type = CardType.Unit; public int cost, count = 1; public float health, damage, interval, range = 0.8f, speed = 1f;
             public bool flying, big; public Targets targets = Targets.Ground; public Special special; public float splash, lifetime, deploy = 1f, aim = -1f;
             // clips: idle, move, attacks (hits = blows per round of them), death
-            public string idle, move, death; public string[] attacks; public int hits = 1; public bool footIK;
+            public string idle, move, death; public string[] attacks; public int hits = 1; public bool footIK, loop;
+            // ranged: what flies and how fast (metres per second)
+            public Shot shot; public float shotSpeed = 40f;
         }
 
         static readonly Row[] Rows =
@@ -30,30 +32,30 @@ namespace Beastron.EditorTools
             new Row { id = "HeavyBot", title = "헤비 봇", prefab = "Robot/Units/HeavyBot", cost = 5, health = 2400, damage = 150, interval = 1.5f, speed = 0.75f,
                 idle = "ShieldIdle", move = "ShieldWalk", attacks = new[] { "JabPunch" }, death = "ShieldDeathBackward" },
             new Row { id = "DrillBot", title = "공성 드릴봇", prefab = "Robot/Units/DrillBot", cost = 5, health = 1500, damage = 260, interval = 1.4f, speed = 1.5f, targets = Targets.BuildingsOnly, special = Special.Burrow },
-            new Row { id = "GatlingBot", title = "개틀링 봇", prefab = "Robot/Units/GatlingBot", cost = 4, health = 600, damage = 32, interval = 0.2f, range = 5.5f, targets = Targets.GroundAndAir,
+            new Row { id = "GatlingBot", title = "개틀링 봇", prefab = "Robot/Units/GatlingBot", cost = 4, health = 600, damage = 32, interval = 0.2f, range = 5.5f, targets = Targets.GroundAndAir, shot = Shot.Bullet, shotSpeed = 70f, loop = true,
                 idle = "PistolIdle", move = "PistolWalk", attacks = new[] { "HandCannonFire" }, death = "TwoKneesDying" },
-            new Row { id = "Drone", title = "드론 편대", prefab = "Robot/Units/Drone", cost = 2, count = 3, health = 90, damage = 45, interval = 1f, range = 2.5f, speed = 1.5f, flying = true, targets = Targets.GroundAndAir, aim = 2.2f },
-            new Row { id = "Turret", title = "레일건 포탑", prefab = "Robot/Units/Turret", type = CardType.Building, cost = 4, health = 950, damage = 240, interval = 2.2f, range = 7.5f, speed = 0f, targets = Targets.GroundAndAir, special = Special.Pierce, lifetime = 35f },
+            new Row { id = "Drone", title = "드론 편대", prefab = "Robot/Units/Drone", cost = 2, count = 3, health = 90, damage = 45, interval = 1f, range = 2.5f, speed = 1.5f, flying = true, targets = Targets.GroundAndAir, aim = 2.2f, shot = Shot.Bullet, shotSpeed = 60f },
+            new Row { id = "Turret", title = "레일건 포탑", prefab = "Robot/Units/Turret", type = CardType.Building, cost = 4, health = 950, damage = 240, interval = 2.2f, range = 7.5f, speed = 0f, targets = Targets.GroundAndAir, special = Special.Pierce, lifetime = 35f, shot = Shot.Beam },
             new Row { id = "Titan", title = "타이탄", prefab = "Robot/Units/Titan", cost = 8, health = 4200, damage = 420, interval = 1.9f, speed = 0.75f, big = true, special = Special.WreckBots, splash = 1f, deploy = 1.5f,
                 idle = "OrcIdle", move = "MutantWalking", attacks = new[] { "StandingMeleeAttackHorizontal", "StandingMeleeAttackDownward" }, hits = 2, death = "MutantDying", footIK = true },
             new Row { id = "ScrapHead", title = "잔해 머리 봇", prefab = "Robot/Units/TitanScrap|TitanScrapHead", cost = 0, health = 500, damage = 120, interval = 1.3f, deploy = 0f },
-            new Row { id = "ScrapCannon", title = "잔해 대포 봇", prefab = "Robot/Units/TitanScrap|TitanScrapCannon", cost = 0, health = 400, damage = 150, interval = 1.3f, range = 5f, targets = Targets.GroundAndAir, deploy = 0f },
-            new Row { id = "RobotTower", title = "로봇 방어탑", prefab = "Robot/Buildings/RobotTower", type = CardType.Building, health = 2500, damage = 100, interval = 0.8f, range = 7.5f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f },
-            new Row { id = "RobotCore", title = "로봇 코어", prefab = "Robot/Buildings/RobotCore", type = CardType.Building, health = 4000, damage = 110, interval = 1f, range = 7f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f },
+            new Row { id = "ScrapCannon", title = "잔해 대포 봇", prefab = "Robot/Units/TitanScrap|TitanScrapCannon", cost = 0, health = 400, damage = 150, interval = 1.3f, range = 5f, targets = Targets.GroundAndAir, deploy = 0f, shot = Shot.Shell, shotSpeed = 26f },
+            new Row { id = "RobotTower", title = "로봇 방어탑", prefab = "Robot/Buildings/RobotTower", type = CardType.Building, health = 2500, damage = 100, interval = 0.8f, range = 7.5f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f, shot = Shot.Bolt, shotSpeed = 34f },
+            new Row { id = "RobotCore", title = "로봇 코어", prefab = "Robot/Buildings/RobotCore", type = CardType.Building, health = 4000, damage = 110, interval = 1f, range = 7f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f, shot = Shot.Bolt, shotSpeed = 34f },
             // beastfolk
             new Row { id = "Bear", title = "곰 전사", prefab = "Beast/Units/Bear", cost = 5, health = 2300, damage = 190, interval = 1.5f, special = Special.AwakenLowHealth,
                 idle = "MutantBreathingIdle", move = "MutantWalking", attacks = new[] { "StandingMeleeAttackHorizontal", "StandingMeleeAttackDownward" }, hits = 2, death = "MutantDying" },
             new Row { id = "Boar", title = "멧돼지 돌격병", prefab = "Beast/Units/Boar", cost = 4, health = 1300, damage = 180, interval = 1.5f, speed = 2f, targets = Targets.BuildingsOnly, special = Special.ChargeFirstHit,
                 idle = "OrcIdle", move = "WeightedRun", attacks = new[] { "StandingMeleeAttackHorizontal", "StandingMeleeAttackDownward" }, hits = 2, death = "MutantDying" },
-            new Row { id = "Rabbit", title = "토끼 궁수", prefab = "Beast/Units/Rabbit", cost = 3, count = 2, health = 260, damage = 55, interval = 0.7f, range = 5f, targets = Targets.GroundAndAir,
+            new Row { id = "Rabbit", title = "토끼 궁수", prefab = "Beast/Units/Rabbit", cost = 3, count = 2, health = 260, damage = 55, interval = 0.7f, range = 5f, targets = Targets.GroundAndAir, shot = Shot.Arrow, shotSpeed = 30f,
                 idle = "BowIdle", move = "BowWalk", attacks = new[] { "BowDraw", "BowRelease" }, death = "BowDeathBackward" },
             new Row { id = "Wolf", title = "늑대 무리", prefab = "Beast/Units/Wolf", cost = 2, count = 3, health = 190, damage = 60, interval = 1f, speed = 1.5f, special = Special.AwakenOnKill,
                 idle = "MutantBreathingIdle", move = "MutantRun", attacks = new[] { "StandingMeleeAttackHorizontal", "StandingMeleeAttackDownward" }, hits = 2, death = "MutantDying" },
             new Row { id = "EarthSlam", title = "대지 강타", type = CardType.Spell, cost = 3, damage = 280, splash = 3f, special = Special.Slam },
-            new Row { id = "Dragon", title = "파이어 드래곤", prefab = "Beast/Units/Dragon", cost = 7, health = 1900, damage = 190, interval = 1.6f, range = 3.5f, flying = true, big = true, targets = Targets.GroundAndAir, splash = 1.5f,
+            new Row { id = "Dragon", title = "파이어 드래곤", prefab = "Beast/Units/Dragon", cost = 7, health = 1900, damage = 190, interval = 1.6f, range = 3.5f, flying = true, big = true, targets = Targets.GroundAndAir, splash = 1.5f, shot = Shot.Flame, loop = true,
                 idle = "MutantBreathingIdle", move = "Fly=MutantBreathingIdle", attacks = new[] { "Breath=MutantBreathingIdle" }, death = "MutantDying" },
-            new Row { id = "BeastTower", title = "수인 방어탑", prefab = "Beast/Buildings/BeastTower", type = CardType.Building, health = 2500, damage = 100, interval = 0.8f, range = 7.5f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f },
-            new Row { id = "BeastCore", title = "수인 코어", prefab = "Beast/Buildings/BeastCore", type = CardType.Building, health = 4000, damage = 110, interval = 1f, range = 7f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f },
+            new Row { id = "BeastTower", title = "수인 방어탑", prefab = "Beast/Buildings/BeastTower", type = CardType.Building, health = 2500, damage = 100, interval = 0.8f, range = 7.5f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f, shot = Shot.Arrow, shotSpeed = 34f },
+            new Row { id = "BeastCore", title = "수인 코어", prefab = "Beast/Buildings/BeastCore", type = CardType.Building, health = 4000, damage = 110, interval = 1f, range = 7f, speed = 0f, targets = Targets.GroundAndAir, deploy = 0f, shot = Shot.Bolt, shotSpeed = 34f },
         };
 
         static readonly string[] RobotDeck = { "HeavyBot", "DrillBot", "GatlingBot", "Drone", "Turret", "Titan" }, BeastDeck = { "Bear", "Boar", "Rabbit", "Wolf", "EarthSlam", "Dragon" };
@@ -69,7 +71,9 @@ namespace Beastron.EditorTools
                 if (card == null) { card = ScriptableObject.CreateInstance<CardData>(); AssetDatabase.CreateAsset(card, path); }
                 card.title = r.title; card.type = r.type; card.cost = r.cost; card.count = r.count; card.health = r.health; card.damage = r.damage; card.interval = r.interval; card.range = r.range;
                 card.speed = r.speed; card.flying = r.flying; card.big = r.big; card.targets = r.type == CardType.Spell ? Targets.Ground : r.targets; card.special = r.special; card.splash = r.splash;
-                card.lifetime = r.lifetime; card.deployTime = r.deploy; card.prefab = null; card.controller = null;
+                card.lifetime = r.lifetime; card.deployTime = r.deploy; card.prefab = null; card.controller = null; card.swings = new Swing[0];
+                card.shot = r.shot; card.shotSpeed = r.shotSpeed; bool arrow = r.shot == Shot.Arrow;
+                card.shotMesh = arrow ? AssetDatabase.LoadAssetAtPath<Mesh>(ArrowSetup.Folder + "/Arrow.asset") : null; card.shotMaterial = arrow ? AssetDatabase.LoadAssetAtPath<Material>(ArrowSetup.Folder + "/M_Arrow.mat") : null;
                 if (r.prefab != null)
                 {
                     string folder = r.prefab.Split('|')[0], name = r.prefab.Contains("|") ? r.prefab.Split('|')[1] : folder.Substring(folder.LastIndexOf('/') + 1);
@@ -89,10 +93,10 @@ namespace Beastron.EditorTools
                     if (r.idle != null)
                     {
                         AnimSetup.FootIK = r.footIK;
-                        card.controller = AnimSetup.BuildGameController(Out + "Animations/" + r.id + "_Game.controller", r.idle, r.move, r.attacks, r.hits, r.interval, r.death, prefabPath);
+                        card.controller = AnimSetup.BuildGameController(Out + "Animations/" + r.id + "_Game.controller", r.idle, r.move, r.attacks, r.hits, r.interval, r.death, prefabPath, r.loop, out card.swings);
                         AnimSetup.FootIK = false;
                     }
-                    log.AppendLine($"{r.id}: radius {card.radius:F2} aim {card.aimHeight:F2} size {b.size:F1}" + (card.controller != null ? " controller" : ""));
+                    log.AppendLine($"{r.id}: radius {card.radius:F2} aim {card.aimHeight:F2} size {b.size:F1}" + (card.controller != null ? " controller" : "") + string.Concat(card.swings.Select(w => $" {w.state} {w.windup:F2}")));
                 }
                 EditorUtility.SetDirty(card); cards[r.id] = card;
             }

@@ -50,7 +50,7 @@ namespace Beastron.EditorTools
                     if (an != null && an.runtimeAnimatorController != null) { var c = an.GetCurrentAnimatorClipInfo(0); clip = c.Length > 0 ? c[0].clip.name : ""; }
                     Vector3 p = e.transform.position; float low = float.MaxValue; bool nan = float.IsNaN(p.x + p.y + p.z);
                     foreach (var r in e.GetComponentsInChildren<Renderer>()) { var b = r.bounds; if (float.IsNaN(b.min.y)) nan = true; else low = Mathf.Min(low, b.min.y); }
-                    log.Append($"{e.name} hp {e.health:F0}/{e.maxHealth:F0} at {p.x:F1} {p.z:F1} y {p.y:F2} low {low:F2} target {(brain != null && brain.Target != null ? brain.Target.name : "-")} {clip}{(e.untargetable ? " untargetable" : "")}{(brain != null && brain.Awakened ? " awakened" : "")}{(nan ? " NaN" : "")}\n");
+                    log.Append($"{e.name} hp {e.health:F0}/{e.maxHealth:F0} at {p.x:F1} {p.z:F1} y {p.y:F2} low {low:F2} target {(brain != null && brain.Target != null ? brain.Target.name : "-")} {clip}{(brain != null ? $" blows {brain.Strikes} late {brain.Late}" : "")}{(e.untargetable ? " untargetable" : "")}{(brain != null && brain.Awakened ? " awakened" : "")}{(nan ? " NaN" : "")}\n");
                     if (Follow != "" && e.name.StartsWith(Follow) && (watch == null || e.Alive && !watch.Alive)) watch = e;
                 }
                 Shot(cam, cam.transform.position, cam.transform.position + cam.transform.forward, $"{dir}/o_{shots:00}.png", 960, 720);

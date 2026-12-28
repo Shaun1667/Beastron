@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Beastron.Game;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
@@ -105,11 +106,13 @@ namespace Beastron.EditorTools
         }
 
         /// <summary>
-        /// Controller for a unit in play: Idle and Move (float "Speed" above 0.1), the attack states one after another for as long as bool "Attacking" is set
-        /// (their speed fitted so that <paramref name="hits"/> blows take <paramref name="interval"/> seconds each), and Death on bool "Dead".
+        /// Controller for a unit in play: Idle and Move (float "Speed" above 0.1) and Death on bool "Dead". With <paramref name="loop"/> the attack states follow each
+        /// other for as long as bool "Attacking" is set. Otherwise the game starts every blow itself (it cross-fades into the state named in <paramref name="swings"/>):
+        /// with as many clips as <paramref name="hits"/> each clip is one blow, landing where a hand reaches furthest forward; with one hit the clips are one blow
+        /// that lands when the last of them begins (a bow: draw, then let go). Clips longer than <paramref name="interval"/> are sped up to fit.
         /// Entries as for the demo controller; the states get the same tags.
         /// </summary>
-        public static AnimatorController BuildGameController(string controllerPath, string idle, string move, string[] attacks, int hits, float interval, string death, string prefabPath)
+        public static AnimatorController BuildGameController(string controllerPath, string idle, string move, string[] attacks, int hits, float interval, string death, string prefabPath, bool loop, out Swing[] swings)
         {
             var all = AssetDatabase.FindAssets("t:Model", new[] { Folder }).Select(AssetDatabase.GUIDToAssetPath)
                 .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>()).Where(c => !c.name.StartsWith("__preview")).ToDictionary(c => c.name);
@@ -121,25 +124,70 @@ namespace Beastron.EditorTools
             var order = new[] { idle, move }.Concat(attacks).Append(death).ToArray();
             var states = AddStates(sm, order, all, prefabPath);
             AnimatorState idleState = states[0], moveState = states[1], deathState = states[states.Count - 1]; var hit = states.Skip(2).Take(attacks.Length).ToArray();
-            float total = hit.Sum(s => ((AnimationClip)s.motion).length), speed = Mathf.Clamp(total / Mathf.Max(0.05f, interval * hits), 0.6f, 2.5f);
+            float Length(AnimatorState s) => ((AnimationClip)s.motion).length;
             AnimatorStateTransition Link(AnimatorState from, AnimatorState to, float blend)
             {
                 var t = from.AddTransition(to); t.hasExitTime = false; t.hasFixedDuration = true; t.duration = blend; return t;
             }
             Link(idleState, moveState, 0.15f).AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
             Link(moveState, idleState, 0.15f).AddCondition(AnimatorConditionMode.Less, 0.1f, "Speed");
-            foreach (var from in new[] { idleState, moveState }) Link(from, hit[0], 0.12f).AddCondition(AnimatorConditionMode.If, 0f, "Attacking");
-            for (int i = 0; i < hit.Length; i++)
+            var list = new List<Swing>();
+            if (loop)
             {
-                hit[i].speed = speed;
-                var next = Link(hit[i], hit[(i + 1) % hit.Length], hit.Length > 1 && attacks[(i + 1) % hit.Length].EndsWith("BowRelease") ? 0.03f : 0.1f);
-                next.hasExitTime = true; next.exitTime = 1f; next.AddCondition(AnimatorConditionMode.If, 0f, "Attacking");
-                Link(hit[i], idleState, 0.2f).AddCondition(AnimatorConditionMode.IfNot, 0f, "Attacking");
+                float speed = Mathf.Clamp(hit.Sum(Length) / Mathf.Max(0.05f, interval * hits), 0.6f, 2.5f);
+                foreach (var from in new[] { idleState, moveState }) Link(from, hit[0], 0.12f).AddCondition(AnimatorConditionMode.If, 0f, "Attacking");
+                for (int i = 0; i < hit.Length; i++)
+                {
+                    hit[i].speed = speed;
+                    var next = Link(hit[i], hit[(i + 1) % hit.Length], 0.1f); next.hasExitTime = true; next.exitTime = 1f; next.AddCondition(AnimatorConditionMode.If, 0f, "Attacking");
+                    Link(hit[i], idleState, 0.2f).AddCondition(AnimatorConditionMode.IfNot, 0f, "Attacking");
+                }
             }
+            else
+            {
+                bool chain = hits == 1 && hit.Length > 1;
+                float together = Mathf.Clamp(hit.Sum(Length) / Mathf.Max(0.05f, interval), 1f, 2.5f);
+                for (int i = 0; i < hit.Length; i++)
+                {
+                    float speed = chain ? together : Mathf.Clamp(Length(hit[i]) / Mathf.Max(0.05f, interval), 1f, 2.5f); hit[i].speed = speed;
+                    bool last = !chain || i == hit.Length - 1;
+                    if (!last) { var next = Link(hit[i], hit[i + 1], attacks[i + 1].EndsWith("BowRelease") ? 0.03f : 0.1f); next.hasExitTime = true; next.exitTime = 1f; }
+                    else { var back = Link(hit[i], idleState, 0.2f); back.hasExitTime = true; back.exitTime = 0.95f; }
+                    Link(hit[i], moveState, 0.15f).AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
+                    if (!chain) list.Add(new Swing { state = hit[i].name, windup = HitTime(prefabPath, (AnimationClip)hit[i].motion) / speed });
+                }
+                if (chain) list.Add(new Swing { state = hit[0].name, windup = hit.Take(hit.Length - 1).Sum(Length) / together + 0.03f });
+            }
+            swings = list.ToArray();
             var die = sm.AddAnyStateTransition(deathState); die.hasExitTime = false; die.hasFixedDuration = true; die.duration = 0.15f; die.canTransitionToSelf = false;
             die.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
             sm.defaultState = idleState; EditorUtility.SetDirty(ctrl);
             return ctrl;
+        }
+
+        /// <summary>Seconds into a clip at which its blow lands: where the hand that travels furthest along the unit's facing is furthest ahead of the hips.</summary>
+        public static float HitTime(string prefabPath, AnimationClip clip)
+        {
+            var go = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath)); go.hideFlags = HideFlags.HideAndDontSave;
+            try
+            {
+                var an = go.GetComponent<Animator>(); if (an == null || !an.isHuman) return clip.length * 0.45f;
+                Transform hips = an.GetBoneTransform(HumanBodyBones.Hips); var hands = new[] { an.GetBoneTransform(HumanBodyBones.LeftHand), an.GetBoneTransform(HumanBodyBones.RightHand) };
+                const int steps = 60; float bestRange = 0f, at = clip.length * 0.45f;
+                foreach (var hand in hands)
+                {
+                    float low = float.MaxValue, high = float.MinValue, when = 0f;
+                    for (int i = 0; i <= steps; i++)
+                    {
+                        float t = clip.length * i / steps; clip.SampleAnimation(go, t);
+                        float z = Vector3.Dot(hand.position - hips.position, go.transform.forward);
+                        low = Mathf.Min(low, z); if (z > high) { high = z; when = t; }
+                    }
+                    if (high - low > bestRange) { bestRange = high - low; at = when; }
+                }
+                return at;
+            }
+            finally { Object.DestroyImmediate(go); }
         }
 
         /// <summary>Controller that plays the given clips one after another, for checking a rig.</summary>

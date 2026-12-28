@@ -6,7 +6,7 @@ namespace Beastron.Game
     public class Effects : MonoBehaviour
     {
         static Material material;
-        static Material Shared => material != null ? material : material = new Material(Shader.Find("Sprites/Default"));
+        public static Material Shared => material != null ? material : material = new Material(Shader.Find("Sprites/Default"));
 
         LineRenderer line; float life, total, grow; Color color;
 

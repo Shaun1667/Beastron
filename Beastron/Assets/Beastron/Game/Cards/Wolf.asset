@@ -32,3 +32,12 @@ MonoBehaviour:
   deployTime: 1
   radius: 0.35
   aimHeight: 1.2171249
+  shot: 0
+  shotSpeed: 40
+  shotMesh: {fileID: 0}
+  shotMaterial: {fileID: 0}
+  swings:
+  - state: StandingMeleeAttackHorizontal
+    windup: 0.38333333
+  - state: StandingMeleeAttackDownward
+    windup: 0.36666667

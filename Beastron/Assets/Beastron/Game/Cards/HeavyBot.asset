@@ -32,3 +32,10 @@ MonoBehaviour:
   deployTime: 1
   radius: 0.3678255
   aimHeight: 1.1894349
+  shot: 0
+  shotSpeed: 40
+  shotMesh: {fileID: 0}
+  shotMaterial: {fileID: 0}
+  swings:
+  - state: JabPunch
+    windup: 0.5683334
