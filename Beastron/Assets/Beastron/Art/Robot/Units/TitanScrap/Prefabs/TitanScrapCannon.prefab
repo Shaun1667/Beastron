@@ -97,6 +97,9 @@ PrefabInstance:
       addedObject: {fileID: 7168939783069792372}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bed7ca306af37644adfef93d81df5c6, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 2757423009643706143}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bed7ca306af37644adfef93d81df5c6, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 392322655363257263}
   m_SourcePrefab: {fileID: 100100000, guid: 7bed7ca306af37644adfef93d81df5c6, type: 3}
 --- !u!4 &460407468970418826 stripped
@@ -107,6 +110,16 @@ Transform:
 --- !u!4 &529280566257717139 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8852802628428323682, guid: 7bed7ca306af37644adfef93d81df5c6, type: 3}
+  m_PrefabInstance: {fileID: 9044099728061650161}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &577493983384339084 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -756407378552891779, guid: 7bed7ca306af37644adfef93d81df5c6, type: 3}
+  m_PrefabInstance: {fileID: 9044099728061650161}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4535171600907291426 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4860283682446286803, guid: 7bed7ca306af37644adfef93d81df5c6, type: 3}
   m_PrefabInstance: {fileID: 9044099728061650161}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5276287187231146484 stripped
@@ -190,6 +203,40 @@ MonoBehaviour:
     shinLength: 0.3438469
   bodyRest: {x: 0, y: 0.7379999, z: -0.000000059604645}
   bodyRestRotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &2757423009643706143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8161209827211569568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b7c7582f3057c4a8ac76f2232ffde8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Units.ScrapCannon
+  target: {fileID: 0}
+  yawSpeed: 150
+  yawLimit: 75
+  pitchSpeed: 100
+  pitchLimits: {x: -25, y: 50}
+  interval: 1.3
+  tolerance: 3
+  recoil: 0.07
+  recoilTime: 0.55
+  push: 0.035
+  rock: 5
+  walker: {fileID: 7168939783069792372}
+  cannon: {fileID: 577493983384339084}
+  barrel: {fileID: 4535171600907291426}
+  rest: {x: -0.00000005338508, y: 0.7071068, z: 0.7071067, w: -0.000000053385072}
+  place: {x: -0, y: 0.49799997, z: -0.084}
+  up: {x: 0, y: 0.9999999, z: 0.000000059604645}
+  ahead: {x: 0, y: -0.000000059604645, z: 0.9999999}
+  right: {x: 1, y: 0, z: 0}
+  inAhead: {x: 1.6105478e-14, y: 0.9999998, z: -0.00000011920929}
+  barrelPlace: {x: -0.000000004196295, y: 0.174, z: 0.048000097}
+  muzzle: {x: 0.005536076, y: 0.18127754, z: 0.008690982}
 --- !u!114 &392322655363257263
 MonoBehaviour:
   m_ObjectHideFlags: 0

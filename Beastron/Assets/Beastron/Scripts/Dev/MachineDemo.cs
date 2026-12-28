@@ -23,7 +23,7 @@ namespace Beastron.Dev
         void Start() { startPosition = transform.position; startRotation = transform.rotation; Enter(); }
 
         bool Can(string state) => GetComponent<DroneFlight>() != null ? state != "Repair" && state != "Dig" && state != "Emerge" : GetComponent<RailTurret>() != null || GetComponent<TotemPole>() != null || GetComponent<TowerGun>() != null || GetComponent<WatchTower>() != null || GetComponent<ReactorCore>() != null || GetComponent<SpiritAltar>() != null || GetComponent<HangarBay>() != null ? state != "Walk" && state != "Turn" && state != "Stop" && state != "Repair" && state != "Dig" && state != "Emerge"
-            : state == "AttackAir" ? GetComponent<WalkerGuns>() != null : state == "Unfold" ? false : state == "Repair" ? GetComponent<RepairArms>() != null : state == "Attack" ? GetComponent<WalkerGuns>() != null || GetComponent<LegStab>() != null || GetComponent<DrillRam>() != null
+            : state == "AttackAir" ? GetComponent<WalkerGuns>() != null || GetComponent<ScrapCannon>() != null : state == "Unfold" ? false : state == "Repair" ? GetComponent<RepairArms>() != null : state == "Attack" ? GetComponent<WalkerGuns>() != null || GetComponent<LegStab>() != null || GetComponent<DrillRam>() != null || GetComponent<ScrapCannon>() != null || GetComponent<ScrapRam>() != null
             : state != "Dig" && state != "Emerge" || GetComponent<DrillRam>() != null;
 
         void Enter()
@@ -89,6 +89,12 @@ namespace Beastron.Dev
                 for (int i = 0; i < wingmen.Length; i++) Fly(wingmen[i], i);
                 if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
             }
+            if (TryGetComponent<ScrapCannon>(out var cannon))
+            {
+                cannon.target = State == "Attack" && block != null ? block.transform.GetChild(0) : State == "AttackAir" && airBlock != null ? airBlock.transform.GetChild(0) : null;
+                if (airBlock != null) { airBlock.SetActive(State == "AttackAir"); airBlock.transform.SetPositionAndRotation(transform.position, transform.rotation); }
+            }
+            if (TryGetComponent<ScrapRam>(out var scrapRam)) { scrapRam.attacking = State == "Attack"; scrapRam.target = State == "Attack" && block != null ? block.transform.GetChild(0) : null; }
             if (stab != null) stab.attacking = State == "Attack";
             if (block != null) { block.SetActive(State == "Repair" || State == "Attack"); block.transform.SetPositionAndRotation(transform.position, transform.rotation); }
         }

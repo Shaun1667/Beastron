@@ -93,6 +93,9 @@ PrefabInstance:
       addedObject: {fileID: 1170441183436445659}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1d09491966945094e8f1c52f405db69b, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 3370713391052851885}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1d09491966945094e8f1c52f405db69b, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 4047756360336479599}
   m_SourcePrefab: {fileID: 100100000, guid: 1d09491966945094e8f1c52f405db69b, type: 3}
 --- !u!4 &1407553475289440834 stripped
@@ -113,6 +116,11 @@ Transform:
 --- !u!4 &4647589052020038904 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4287039385694687482, guid: 1d09491966945094e8f1c52f405db69b, type: 3}
+  m_PrefabInstance: {fileID: 8863385358114933762}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5305549487521581295 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3647927947352605933, guid: 1d09491966945094e8f1c52f405db69b, type: 3}
   m_PrefabInstance: {fileID: 8863385358114933762}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5841485123069903148 stripped
@@ -196,6 +204,40 @@ MonoBehaviour:
     shinLength: 0.3438469
   bodyRest: {x: 0, y: 0.7379999, z: -0.000000059604645}
   bodyRestRotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &3370713391052851885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8629033036603453779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ddc1ba60b208544aaa1eb698e098ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Units.ScrapRam
+  attacking: 0
+  target: {fileID: 0}
+  windUp: 0.42
+  strikeTime: 0.09
+  holdTime: 0.14
+  recoverTime: 0.38
+  pause: 0.3
+  rear: 0.08
+  lunge: 0.2
+  thrust: 0.09
+  rearTilt: 10
+  lungeTilt: 13
+  lookSpeed: 120
+  lookLimit: 32
+  walker: {fileID: 1170441183436445659}
+  head: {fileID: 5305549487521581295}
+  rest: {x: 0, y: -0, z: -0, w: 1}
+  place: {x: -0, y: 0.07800001, z: 0.228}
+  up: {x: 0, y: 0.9999999, z: 0.000000059604645}
+  ahead: {x: 0, y: -0.000000059604645, z: 0.9999999}
+  right: {x: 1, y: 0, z: 0}
+  tip: {x: 0.025508681, y: 0.030962884, z: 0.1918758}
 --- !u!114 &4047756360336479599
 MonoBehaviour:
   m_ObjectHideFlags: 0

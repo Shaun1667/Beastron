@@ -1817,6 +1817,9 @@ MonoBehaviour:
   stagger: 0.5
   buildTime: 1.1
   rest: 0.25
+  clear: 1.5
+  botRadius: 0.5
+  botHeight: 1.4
   spawn: 1
 --- !u!4 &8370493629481396828 stripped
 Transform:

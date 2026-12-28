@@ -75,6 +75,19 @@ namespace Beastron.EditorTools
                 go.AddComponent<LegStab>().CaptureRest(walker, bones["Head"], bones["Abdomen"]);
                 log.AppendLine($"spider, drop {walker.drop:F3}");
             }
+            if (bones.ContainsKey("Cannon") && bones.ContainsKey("CannonBarrel"))       // scrap bot with the Titan's shoulder cannon
+            {
+                var barrel = bones["CannonBarrel"]; var v = Vertices(go, barrel).ToArray(); float end = v.Max(p => p.z); var rim = v.Where(p => p.z > end - 0.01f).ToArray();
+                var muzzle = new Vector3((rim.Min(p => p.x) + rim.Max(p => p.x)) / 2f, (rim.Min(p => p.y) + rim.Max(p => p.y)) / 2f, end);
+                go.AddComponent<ScrapCannon>().CaptureRest(walker, bones["Cannon"], barrel, muzzle);
+                log.AppendLine($"scrap cannon, muzzle {muzzle:F3}");
+            }
+            if (bones.ContainsKey("Head") && !bones.ContainsKey("Abdomen") && legs.Count == 2 && !bones.ContainsKey("Yaw"))       // scrap bot with the Titan's head
+            {
+                var tip = Vertices(go, bones["Head"]).OrderByDescending(p => p.z).First();
+                go.AddComponent<ScrapRam>().CaptureRest(walker, bones["Head"], tip);
+                log.AppendLine($"scrap ram, tip {tip:F3}");
+            }
             if (bones.ContainsKey("Torso") && bones.ContainsKey("LeftGun"))
             {
                 walker.stride = 0.5f; walker.lift = 0.14f; walker.minStepTime = 0.3f; walker.maxStepTime = 0.5f; walker.hitScale = 0.45f; walker.breathing = 0.004f;
@@ -326,13 +339,19 @@ namespace Beastron.EditorTools
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.2f, 1.72f), new Vector3(0.7f, 0.4f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
+            if (inst.GetComponent<ScrapRam>() != null)
+            {
+                var block = new GameObject("Target"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block, scene);
+                Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.6f, 0.98f), new Vector3(0.7f, 1.2f, 0.5f));
+                demo.block = block; block.SetActive(false);
+            }
             if (inst.GetComponent<DrillRam>() != null)
             {
                 var block = new GameObject("Wall"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block, scene);
                 Make(PrimitiveType.Cube, "Block", block.transform, new Vector3(0f, 0.9f, 3.0f), new Vector3(2.4f, 1.8f, 0.6f));
                 demo.block = block; block.SetActive(false);
             }
-            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null || inst.GetComponent<TowerGun>() != null || inst.GetComponent<WatchTower>() != null || inst.GetComponent<ReactorCore>() != null || inst.GetComponent<SpiritAltar>() != null)
+            if (inst.GetComponent<RailTurret>() != null || inst.GetComponent<TotemPole>() != null || inst.GetComponent<WalkerGuns>() != null || inst.GetComponent<ScrapCannon>() != null || inst.GetComponent<TowerGun>() != null || inst.GetComponent<WatchTower>() != null || inst.GetComponent<ReactorCore>() != null || inst.GetComponent<SpiritAltar>() != null)
             {
                 GameObject Target(string name, Vector3 at)
                 {
