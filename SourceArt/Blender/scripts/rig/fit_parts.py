@@ -46,6 +46,7 @@
   {"type":"peel","part":new name,"sat":f,"z":[lo,hi],"near":[x,y,z],"edge":m}   take cloth that was modelled as one piece with a grey body off it: the faces between these heights whose colour is
         stronger than `sat` and that hang together with the one nearest `near`; both holes are closed, long edges of the new part are divided down to `edge` so that it can drape
   {"type":"ball","center":[x,y,z],"r":radius,"uv_at":[x,y,z]}   add a ball to this part (a joint that fills the socket a thin limb comes out of), coloured like the part at uv_at
+  {"type":"decimate","ratio":f}   thin the part's faces out to this share (a unit a little over its triangle budget); shape, UVs and seams are kept as well as edge collapse can
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
@@ -373,6 +374,11 @@ def ball(o,c):
         g.smooth=True
         for l in g.loops: d=(l.vert.co-ctr)/r; l[L].uv=(t[0]+.001*d.x,t[1]+.001*d.z)      # a tiny patch, so that the tangents stay valid
     bm.to_mesh(o.data); bm.free(); o.data.update(); print('FIT ball',o.name,'faces',len(new),'uv',t.round(3).tolist(),flush=True)
+def decimate(o,c):
+    o.data.calc_loop_triangles(); n=len(o.data.loop_triangles); bpy.context.view_layer.objects.active=o
+    m=o.modifiers.new('Low','DECIMATE'); m.ratio=c['ratio']; m.use_collapse_triangulate=True
+    while o.modifiers[0]!=m: bpy.ops.object.modifier_move_up(modifier=m.name)
+    bpy.ops.object.modifier_apply(modifier=m.name); o.data.calc_loop_triangles(); print('FIT decimate',o.name,n,'->',len(o.data.loop_triangles),flush=True)
 def texel(k):
     o=bpy.data.objects[k[0]]; q=np.array(k[1],float); M=o.matrix_world; f=min(o.data.polygons,key=lambda f:np.linalg.norm(np.array(M@f.center)-q)); uv=o.data.uv_layers.active.data; return np.mean([uv[i].uv[:] for i in f.loop_indices],0)
 def tube(o,c):
@@ -423,6 +429,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'fan':fan,'pinch':pinch,'rebend':rebend,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'ball':ball,'tube':tube,'array':array,'links':links}
+    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'fan':fan,'pinch':pinch,'rebend':rebend,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'ball':ball,'decimate':decimate,'tube':tube,'array':array,'links':links}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)

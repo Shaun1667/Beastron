@@ -1,6 +1,50 @@
 {
  "unit": "BeastTower",
  "stem": "BST_BS_BLDG_BeastTower",
+ "fit": {
+  "BeastTower_Banner": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "BeastTower_Banner.02": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "BeastTower_Banner.03": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "BeastTower_Banner.04": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "BeastTower_Frame": [
+   {
+    "type": "decimate",
+    "ratio": 0.94
+   }
+  ],
+  "BeastTower_Platform": [
+   {
+    "type": "decimate",
+    "ratio": 0.94
+   }
+  ],
+  "BeastTower_StoneBase": [
+   {
+    "type": "decimate",
+    "ratio": 0.94
+   }
+  ]
+ },
  "bones": {
   "Body": {
    "parent": null,

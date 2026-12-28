@@ -234,7 +234,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6525481232572498071, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.06112075
+      value: 0.060862303
       objectReference: {fileID: 0}
     - target: {fileID: 6525481232572498071, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3812,7 +3812,7 @@ MonoBehaviour:
   archer: {fileID: 4839206964327822526}
   bowHand: {fileID: 2801554913628645130}
   drawHand: {fileID: 3997923473488709002}
-  archerRest: {x: 0, y: 0.06112075, z: 0}
+  archerRest: {x: 0, y: 0.060862303, z: 0}
 --- !u!114 &4747059010798568983
 MonoBehaviour:
   m_ObjectHideFlags: 0
