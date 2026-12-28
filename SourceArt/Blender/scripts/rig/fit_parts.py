@@ -45,6 +45,7 @@
   {"type":"plug","at":[x,y,z],"n":out,"r":radius,"from":[x,y,z],"from_n":out,"sink":m}   close a hole in a flat side with a disc lying just below the surface around it, coloured like the sound spot at `from`
   {"type":"peel","part":new name,"sat":f,"z":[lo,hi],"near":[x,y,z],"edge":m}   take cloth that was modelled as one piece with a grey body off it: the faces between these heights whose colour is
         stronger than `sat` and that hang together with the one nearest `near`; both holes are closed, long edges of the new part are divided down to `edge` so that it can drape
+  {"type":"ball","center":[x,y,z],"r":radius,"uv_at":[x,y,z]}   add a ball to this part (a joint that fills the socket a thin limb comes out of), coloured like the part at uv_at
 A part name may carry "#2", "#3" ... to be fitted again after other parts.
 "offset" (top level): [x,y,z] added to every part first, for units not modelled around the origin; all other coordinates are after it"""
 import bpy,math,numpy as np
@@ -361,6 +362,17 @@ def bellows(o,c):
     for g in bm.faces:
         for l in g.loops: v=l.vert.co; w=math.atan2(v.y-y,v.x-x); l[L].uv=(t[0]+.001*abs(w)/math.pi,t[1]+.001*(v.z-a)/(b-a))      # a tiny patch, so that the tangents stay valid
     n.data.clear_geometry(); bm.to_mesh(n.data); m=len(bm.faces); bm.free(); n.data.update(); print('FIT bellows',n.name,'faces',m,'materials',[x.name for x in n.data.materials],'uv',t.round(3).tolist(),flush=True)
+def ball(o,c):
+    import bmesh
+    from mathutils import Matrix
+    q=np.array(c['uv_at'],float); M=o.matrix_world; f=min(o.data.polygons,key=lambda f:np.linalg.norm(np.array(M@f.center)-q)); uv=o.data.uv_layers.active.data; t=np.mean([uv[i].uv[:] for i in f.loop_indices],0)
+    bm=bmesh.new(); bm.from_mesh(o.data); L=bm.loops.layers.uv.verify(); old=set(bm.faces); r=c['r']
+    bmesh.ops.create_uvsphere(bm,u_segments=c.get('seg',16),v_segments=c.get('rings',10),radius=r,matrix=M.inverted()@Matrix.Translation(Vector(c['center'])))
+    new=[g for g in bm.faces if g not in old]; new=bmesh.ops.triangulate(bm,faces=new)['faces']; ctr=M.inverted()@Vector(c['center'])
+    for g in new:
+        g.smooth=True
+        for l in g.loops: d=(l.vert.co-ctr)/r; l[L].uv=(t[0]+.001*d.x,t[1]+.001*d.z)      # a tiny patch, so that the tangents stay valid
+    bm.to_mesh(o.data); bm.free(); o.data.update(); print('FIT ball',o.name,'faces',len(new),'uv',t.round(3).tolist(),flush=True)
 def texel(k):
     o=bpy.data.objects[k[0]]; q=np.array(k[1],float); M=o.matrix_world; f=min(o.data.polygons,key=lambda f:np.linalg.norm(np.array(M@f.center)-q)); uv=o.data.uv_layers.active.data; return np.mean([uv[i].uv[:] for i in f.loop_indices],0)
 def tube(o,c):
@@ -411,6 +423,6 @@ def apply(C):
     if 'offset' in C:
         for o in bpy.data.objects:
             if o.type=='MESH': write(o,world(o)+np.array(C['offset']))
-    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'fan':fan,'pinch':pinch,'rebend':rebend,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'tube':tube,'array':array,'links':links}
+    F={'peel':peel,'plug':plug,'carve':carve,'belt':belt,'tail_root':tail_root,'move':move,'tuck':tuck,'cut_inside':cut_inside,'over':over,'curl':curl,'fan':fan,'pinch':pinch,'rebend':rebend,'hold':hold,'split':split,'stretch':stretch,'loose':loose,'bow':bow,'string':string,'glove':glove,'mirror_patch':mirror_patch,'shrink':shrink,'follow':follow,'join':join,'thumb':thumb,'mirror':mirror,'lay':lay,'bellows':bellows,'ball':ball,'tube':tube,'array':array,'links':links}
     for n,cs in C.get('fit',{}).items():
         for c in (cs if isinstance(cs,list) else [cs]): F[c['type']](bpy.data.objects[n.split('#')[0]],c)
