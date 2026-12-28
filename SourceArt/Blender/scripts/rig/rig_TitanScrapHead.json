@@ -1,0 +1,128 @@
+{
+ "unit": "TitanScrapHead",
+ "stem": "BST_RB_UNIT_TitanScrapHead",
+ "fit": {
+  "TitanScrapHead_Body": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapHead_Foot.L": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapHead_Foot.R": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapHead_Head": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapHead_Shin.L": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapHead_Shin.R": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapHead_Thigh.L": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapHead_Thigh.R": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    0.738
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.936
+   ]
+  },
+  "Thigh.L": {
+   "parent": "Body",
+   "head": [
+    0.204,
+    0.012,
+    0.738
+   ],
+   "tail": [
+    0.204,
+    0.1154,
+    0.4821
+   ]
+  },
+  "Shin.L": {
+   "parent": "Thigh.L",
+   "head": [
+    0.204,
+    0.1154,
+    0.4821
+   ],
+   "tail": [
+    0.204,
+    -0.0245,
+    0.168
+   ]
+  },
+  "Foot.L": {
+   "parent": "Shin.L",
+   "head": [
+    0.204,
+    -0.0245,
+    0.168
+   ],
+   "tail": [
+    0.204,
+    -0.2401,
+    0.0677
+   ]
+  },
+  "Head": {
+   "parent": "Body",
+   "head": [
+    0.0,
+    -0.228,
+    0.816
+   ],
+   "tail": [
+    0.0,
+    -0.228,
+    0.996
+   ]
+  }
+ },
+ "parts": {
+  "TitanScrapHead_Body": "Body",
+  "TitanScrapHead_Thigh.L": "Thigh.L",
+  "TitanScrapHead_Shin.L": "Shin.L",
+  "TitanScrapHead_Foot.L": "Foot.L",
+  "TitanScrapHead_Head": "Head"
+ }
+}

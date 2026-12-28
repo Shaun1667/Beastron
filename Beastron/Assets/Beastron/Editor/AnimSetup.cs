@@ -14,6 +14,8 @@ namespace Beastron.EditorTools
         static readonly string[] Looping = { "Idle", "Walk", "Run" };
         /// <summary>Set before BuildDemoController: feet follow the clip on legs of other proportions, in all states.</summary>
         public static bool FootIK = false;
+        /// <summary>Set before BuildDemoController: seconds the demo stays in the death pose before it starts over (for what happens to a wreck, see WreckRebuild).</summary>
+        public static float DeathHold = 0f;
 
         /// <summary>Degrees each clip is turned so that a weapon worn as the forearm, without a wrist to correct it, points straight ahead.</summary>
         static readonly Dictionary<string, float> Turn = new Dictionary<string, float> { { "PistolIdle", -19f }, { "HandCannonFire", -13.5f } };
@@ -112,6 +114,7 @@ namespace Beastron.EditorTools
                 bool loop = all[clipNames[i]].isLooping;
                 t.hasExitTime = true; t.duration = 0.25f; t.hasFixedDuration = true;
                 t.exitTime = loop ? Mathf.Max(1f, Mathf.Round(2.5f / all[clipNames[i]].length)) : 0.9f;
+                if (DeathHold > 0f && states[i].tag == Beastron.Units.ShieldGuard.LooseTag) t.exitTime = 1f + DeathHold / all[clipNames[i]].length;
                 // an arrow is let go at once, from the fully drawn pose
                 string next = clipNames[(i + 1) % states.Count];
                 if (next == "BowRelease" || next == "BowOverdraw") { t.exitTime = 1f; t.duration = next == "BowRelease" ? 0.03f : 0.1f; }

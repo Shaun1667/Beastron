@@ -1,0 +1,148 @@
+{
+ "unit": "TitanScrapCannon",
+ "stem": "BST_RB_UNIT_TitanScrapCannon",
+ "fit": {
+  "TitanScrapCannon_Body": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_Cannon": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_CannonBarrel": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_Foot.L": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_Foot.R": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_Shin.L": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_Shin.R": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_Thigh.L": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ],
+  "TitanScrapCannon_Thigh.R": [
+   {
+    "type": "decimate",
+    "ratio": 0.5
+   }
+  ]
+ },
+ "bones": {
+  "Body": {
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    0.738
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.936
+   ]
+  },
+  "Thigh.L": {
+   "parent": "Body",
+   "head": [
+    0.204,
+    0.012,
+    0.738
+   ],
+   "tail": [
+    0.204,
+    0.1154,
+    0.4821
+   ]
+  },
+  "Shin.L": {
+   "parent": "Thigh.L",
+   "head": [
+    0.204,
+    0.1154,
+    0.4821
+   ],
+   "tail": [
+    0.204,
+    -0.0245,
+    0.168
+   ]
+  },
+  "Foot.L": {
+   "parent": "Shin.L",
+   "head": [
+    0.204,
+    -0.0245,
+    0.168
+   ],
+   "tail": [
+    0.204,
+    -0.2401,
+    0.0677
+   ]
+  },
+  "Cannon": {
+   "parent": "Body",
+   "head": [
+    0.0,
+    0.084,
+    1.236
+   ],
+   "tail": [
+    0.0,
+    -0.09,
+    1.236
+   ]
+  },
+  "CannonBarrel": {
+   "parent": "Cannon",
+   "head": [
+    0.0,
+    -0.09,
+    1.284
+   ],
+   "tail": [
+    0.0,
+    -0.27,
+    1.284
+   ]
+  }
+ },
+ "parts": {
+  "TitanScrapCannon_Body": "Body",
+  "TitanScrapCannon_Thigh.L": "Thigh.L",
+  "TitanScrapCannon_Shin.L": "Shin.L",
+  "TitanScrapCannon_Foot.L": "Foot.L",
+  "TitanScrapCannon_Cannon": "Cannon",
+  "TitanScrapCannon_CannonBarrel": "CannonBarrel"
+ }
+}
