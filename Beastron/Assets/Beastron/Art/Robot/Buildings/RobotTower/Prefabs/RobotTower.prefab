@@ -105,8 +105,12 @@ MonoBehaviour:
   folded: 0
   yawSpeed: 160
   pitchSpeed: 80
-  maxPitch: 24
-  minPitch: -26
+  maxPitch: 35
+  minPitch: -45
+  freeUp: 22
+  freeDown: -24
+  risePerDegree: 0.0085
+  foldedPitch: -26
   interval: 1.2
   chargeTime: 0.35
   recoil: 0.16
@@ -122,6 +126,8 @@ MonoBehaviour:
   headTurn: {x: 0, y: 0, z: 0, w: 1}
   bodyPlace: {x: 0, y: 0, z: 0}
   neck: {x: 0, y: 3.6199994, z: 0}
+  headPlace: {x: -0, y: 0.55999994, z: 0}
+  lift: {x: 0, y: 0.9999999, z: 0.000000059604645}
   barrelPlace: {x: 0, y: 0.28999925, z: 0.72}
   muzzle: {x: 5.013417e-10, y: 0.40411302, z: -0.0033202767}
   headForward: {x: 0, y: -0.000000059604645, z: 0.9999999}
