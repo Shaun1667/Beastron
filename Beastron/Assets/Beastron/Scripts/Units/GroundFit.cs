@@ -18,6 +18,8 @@ namespace Beastron.Units
         public float blendTime = 0.2f;
         [Tooltip("For a blade that is part of the hand: the wrist turns until the blade is out of the ground, in all states.")]
         public bool wrists;
+        [Tooltip("Above 0: a foot that is a tall block under a high ankle. Height of the ankle over the sole, in the unit's own size; the hips are lifted until both ankles are at least this high, so that the feet need not be turned.")]
+        public float ankleHeight;
 
         [SerializeField, HideInInspector] Animator animator;
         [SerializeField, HideInInspector] Transform[] bones;
@@ -99,6 +101,12 @@ namespace Beastron.Units
             float floor = -allowed * transform.lossyScale.y;
             if (weight < 1f)
             {
+                if (ankleHeight > 0f)
+                {
+                    float low = Mathf.Min(Height(animator.GetBoneTransform(HumanBodyBones.LeftFoot).position), Height(animator.GetBoneTransform(HumanBodyBones.RightFoot).position));
+                    float lacking = ankleHeight * transform.lossyScale.y - low;
+                    if (lacking > 0f) animator.GetBoneTransform(HumanBodyBones.Hips).position += transform.up * (lacking * (1f - weight));
+                }
                 Lay(3, animator.GetBoneTransform(HumanBodyBones.LeftFoot), floor, 1f - weight);
                 Lay(4, animator.GetBoneTransform(HumanBodyBones.RightFoot), floor, 1f - weight);
                 float left = floor - Mathf.Min(Height(Lowest(3)), Height(Lowest(4)));    // the ankle itself is too low

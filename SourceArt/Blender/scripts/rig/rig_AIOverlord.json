@@ -263,6 +263,19 @@
     0,
     1.6
    ]
+  },
+  "Halo": {
+   "bone": "UpperChest",
+   "head": [
+    0,
+    0.35,
+    3.947
+   ],
+   "tail": [
+    0,
+    0.65,
+    3.947
+   ]
   }
  },
  "parts": {
@@ -289,7 +302,7 @@
   },
   "AIOverlord_Halo": {
    "mode": "rigid",
-   "bone": "UpperChest"
+   "bone": "Halo"
   },
   "AIOverlord_Skirt": {
    "mode": "rigid",

@@ -26,6 +26,10 @@ namespace Beastron.EditorTools
         public static bool CalmCloth = false;
         /// <summary>Long animal feet under a high ankle: keeps the soles (and a fallen body and its tail) on the ground for units whose weapon has no bone of its own.</summary>
         public static bool LongFeet = false;
+        /// <summary>Above 0: broad feet; the ankles are kept at least this share of their bind-pose distance apart (WideStance).</summary>
+        public static float WideStance = 0f;
+        /// <summary>Feet that are tall blocks under a high ankle: the body is lifted until the ankles are as high as in the bind pose, instead of turning the feet out of the ground (needs LongFeet).</summary>
+        public static bool TallFeet = false;
         /// <summary>Test switch: a walking bomb gets ArmClear.</summary>
         public static bool ClearArms = true;
         /// <summary>For a shield on the arm of a unit with a thick torso: centre (unit space) and radius (w) of a ball for the torso, which shield and forearms stay out of (the shield also out of pelvis, head and legs, sized after it); the shield also follows the arm more. w = 0: not used.</summary>
@@ -174,6 +178,14 @@ namespace Beastron.EditorTools
                 log.AppendLine($"upright weapon {t.name} under {t.parent.name}");
             }
 
+            // a ring with its own bone hovers and turns
+            foreach (var t in go.GetComponentsInChildren<Transform>())
+            {
+                if (t.name != "Halo" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
+                t.gameObject.AddComponent<Beastron.Units.FloatingHalo>().CaptureRest(animator);
+                log.AppendLine($"floating halo {t.name} under {t.parent.name}");
+            }
+
             var weapons = new System.Collections.Generic.List<Transform>();     // left out when the body is fitted to the ground
             // a tower shield with its own bone under the hand stays in front of the unit
             foreach (var t in go.GetComponentsInChildren<Transform>())
@@ -297,11 +309,18 @@ namespace Beastron.EditorTools
                 animator.gameObject.AddComponent<Beastron.Units.DishScan>().CaptureRest(animator, dish);
                 log.AppendLine($"radar dish {dish.name} under {dish.parent.name}");
             }
+            if (WideStance > 0f) { animator.gameObject.AddComponent<Beastron.Units.WideStance>().CaptureRest(animator, WideStance); log.AppendLine("wide stance"); }
             if (LongFeet) foreach (var staff in go.GetComponentsInChildren<Beastron.Units.UprightWeapon>()) weapons.Add(staff.transform);
             if (LongFeet && !ArmWings) foreach (var tail in go.GetComponentsInChildren<Beastron.Units.SpringChain>().Where(c => c.name == "Tail1")) { tail.ground = go.transform; tail.radius = 0.09f; weapons.Add(tail.transform); }
             // so far only for units with a shield, a rifle, a weapon arm, rocket pods, claws or a dish; the others get it when their weapons are left out in the same way
             if (LongFeet || weapons.Count > 0 || pods.Length > 0 || cannon != null || claws.Length > 0 || dish != null || go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.GroundFit>().CaptureRest(animator, weapons);
             if (cannon != null && go.TryGetComponent<Beastron.Units.GroundFit>(out var fit)) fit.allowed = 0f;   // a big, heavy unit: its soles stay on top
+            if (TallFeet && go.TryGetComponent<Beastron.Units.GroundFit>(out var soles))
+            {
+                Transform ankle = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                soles.ankleHeight = go.transform.InverseTransformPoint(ankle.position).y;
+                log.AppendLine($"tall feet: ankle {soles.ankleHeight:F2} over the sole");
+            }
 
             if (go.GetComponentInChildren<Beastron.Units.HoseBetween>() != null) animator.gameObject.AddComponent<Beastron.Units.ArmAim>();   // weapon worn as the right forearm
             // the barrels of a rotary gun have a bone of their own

@@ -72,6 +72,7 @@ namespace Beastron.EditorTools
             var clipNames = order.Select(e => e.Contains("=") ? e.Substring(e.IndexOf('=') + 1) : e).ToArray();
             bool hammer = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponentInChildren<Beastron.Units.HeldHammer>() != null;
             var staff = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponentInChildren<Beastron.Units.UprightWeapon>(); bool spear = staff != null && staff.Spear;
+            bool halo = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponentInChildren<Beastron.Units.FloatingHalo>() != null;
             foreach (var entry in order)
             {
                 // "State=Clip" plays a clip a second time under another state name
@@ -100,6 +101,7 @@ namespace Beastron.EditorTools
                 if (hammer && (n == "RifleIdle" || n == "RifleWalk" || n == "RifleRun")) s.tag = Beastron.Units.HeldHammer.CarryTag;     // both hands in front of the body
                 if (hammer && n == "StandingMeleeAttackDownward") s.tag = Beastron.Units.HeldHammer.SlamTag;
                 if (hammer && n == "StandingMeleeAttackHorizontal") s.tag = Beastron.Units.HeldHammer.SweepTag;
+                if (halo && !spear && (n.Contains("Magic") || n.Contains("CastSpell"))) s.tag = Beastron.Units.FloatingHalo.CastTag;     // the ring spins up
                 if (stateName == "Explode") s.tag = Beastron.Units.SelfDestruct.StateTag;     // only a walking bomb reacts
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
