@@ -56,22 +56,15 @@ namespace Beastron.EditorTools
             return log.ToString();
         }
 
-        /// <summary>Controller that plays the given clips one after another, for checking a rig.</summary>
-        public static string BuildDemoController(string controllerPath, string[] order, string prefabPath, string scenePath)
+        /// <summary>One state per entry ("Clip" or "State=Clip"), tagged for the scripts on the prefab that pose weapons, wings and the like.</summary>
+        static List<AnimatorState> AddStates(AnimatorStateMachine sm, string[] order, Dictionary<string, AnimationClip> all, string prefabPath)
         {
-            var all = AssetDatabase.FindAssets("t:Model", new[] { Folder }).Select(AssetDatabase.GUIDToAssetPath)
-                .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>()).Where(c => !c.name.StartsWith("__preview")).ToDictionary(c => c.name);
-            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(controllerPath));
-            AssetDatabase.DeleteAsset(controllerPath);
-            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
-            var sm = ctrl.layers[0].stateMachine;
             var states = new List<AnimatorState>();
             bool claws = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ClawDischarge>() != null;
             bool dish = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.DishScan>() != null;
             bool fists = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.FistGrip>() != null;
             bool charge = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.ShoulderCharge>() != null;
             bool dragon = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<Beastron.Units.DragonFlight>() != null;
-            var clipNames = order.Select(e => e.Contains("=") ? e.Substring(e.IndexOf('=') + 1) : e).ToArray();
             bool hammer = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponentInChildren<Beastron.Units.HeldHammer>() != null;
             var staff = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponentInChildren<Beastron.Units.UprightWeapon>(); bool spear = staff != null && staff.Spear;
             bool halo = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponentInChildren<Beastron.Units.FloatingHalo>() != null;
@@ -108,6 +101,58 @@ namespace Beastron.EditorTools
                 if (n == "RifleRaise") s.tag = Beastron.Units.HeldRifle.AimTag;
                 if (n == "RifleFire") s.tag = Beastron.Units.HeldRifle.FireTag;
             }
+            return states;
+        }
+
+        /// <summary>
+        /// Controller for a unit in play: Idle and Move (float "Speed" above 0.1), the attack states one after another for as long as bool "Attacking" is set
+        /// (their speed fitted so that <paramref name="hits"/> blows take <paramref name="interval"/> seconds each), and Death on bool "Dead".
+        /// Entries as for the demo controller; the states get the same tags.
+        /// </summary>
+        public static AnimatorController BuildGameController(string controllerPath, string idle, string move, string[] attacks, int hits, float interval, string death, string prefabPath)
+        {
+            var all = AssetDatabase.FindAssets("t:Model", new[] { Folder }).Select(AssetDatabase.GUIDToAssetPath)
+                .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>()).Where(c => !c.name.StartsWith("__preview")).ToDictionary(c => c.name);
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(controllerPath));
+            AssetDatabase.DeleteAsset(controllerPath);
+            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+            ctrl.AddParameter("Speed", AnimatorControllerParameterType.Float); ctrl.AddParameter("Attacking", AnimatorControllerParameterType.Bool); ctrl.AddParameter("Dead", AnimatorControllerParameterType.Bool);
+            var sm = ctrl.layers[0].stateMachine;
+            var order = new[] { idle, move }.Concat(attacks).Append(death).ToArray();
+            var states = AddStates(sm, order, all, prefabPath);
+            AnimatorState idleState = states[0], moveState = states[1], deathState = states[states.Count - 1]; var hit = states.Skip(2).Take(attacks.Length).ToArray();
+            float total = hit.Sum(s => ((AnimationClip)s.motion).length), speed = Mathf.Clamp(total / Mathf.Max(0.05f, interval * hits), 0.6f, 2.5f);
+            AnimatorStateTransition Link(AnimatorState from, AnimatorState to, float blend)
+            {
+                var t = from.AddTransition(to); t.hasExitTime = false; t.hasFixedDuration = true; t.duration = blend; return t;
+            }
+            Link(idleState, moveState, 0.15f).AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
+            Link(moveState, idleState, 0.15f).AddCondition(AnimatorConditionMode.Less, 0.1f, "Speed");
+            foreach (var from in new[] { idleState, moveState }) Link(from, hit[0], 0.12f).AddCondition(AnimatorConditionMode.If, 0f, "Attacking");
+            for (int i = 0; i < hit.Length; i++)
+            {
+                hit[i].speed = speed;
+                var next = Link(hit[i], hit[(i + 1) % hit.Length], hit.Length > 1 && attacks[(i + 1) % hit.Length].EndsWith("BowRelease") ? 0.03f : 0.1f);
+                next.hasExitTime = true; next.exitTime = 1f; next.AddCondition(AnimatorConditionMode.If, 0f, "Attacking");
+                Link(hit[i], idleState, 0.2f).AddCondition(AnimatorConditionMode.IfNot, 0f, "Attacking");
+            }
+            var die = sm.AddAnyStateTransition(deathState); die.hasExitTime = false; die.hasFixedDuration = true; die.duration = 0.15f; die.canTransitionToSelf = false;
+            die.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
+            sm.defaultState = idleState; EditorUtility.SetDirty(ctrl);
+            return ctrl;
+        }
+
+        /// <summary>Controller that plays the given clips one after another, for checking a rig.</summary>
+        public static string BuildDemoController(string controllerPath, string[] order, string prefabPath, string scenePath)
+        {
+            var all = AssetDatabase.FindAssets("t:Model", new[] { Folder }).Select(AssetDatabase.GUIDToAssetPath)
+                .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>()).Where(c => !c.name.StartsWith("__preview")).ToDictionary(c => c.name);
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(controllerPath));
+            AssetDatabase.DeleteAsset(controllerPath);
+            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+            var sm = ctrl.layers[0].stateMachine;
+            var clipNames = order.Select(e => e.Contains("=") ? e.Substring(e.IndexOf('=') + 1) : e).ToArray();
+            var states = AddStates(sm, order, all, prefabPath);
             for (int i = 0; i < states.Count; i++)
             {
                 var t = states[i].AddTransition(states[(i + 1) % states.Count]);

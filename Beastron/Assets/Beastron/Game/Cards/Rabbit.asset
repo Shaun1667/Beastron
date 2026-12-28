@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ab381611f153e4fb33c540447c0eb2, type: 3}
+  m_Name: Rabbit
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Game.CardData
+  title: "\uD1A0\uB07C \uAD81\uC218"
+  type: 0
+  cost: 3
+  count: 2
+  prefab: {fileID: 5892109327128730157, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  controller: {fileID: 9100000, guid: 5fdfcfc7449b3e447ba707705130cdde, type: 2}
+  health: 260
+  damage: 55
+  interval: 0.7
+  range: 5
+  speed: 1
+  flying: 0
+  big: 0
+  targets: 1
+  special: 0
+  splash: 0
+  lifetime: 0
+  deployTime: 1
+  radius: 0.4868449
+  aimHeight: 0.7936687

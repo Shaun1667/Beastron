@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ab381611f153e4fb33c540447c0eb2, type: 3}
+  m_Name: Drone
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Game.CardData
+  title: "\uB4DC\uB860 \uD3B8\uB300"
+  type: 0
+  cost: 2
+  count: 3
+  prefab: {fileID: 515273537239587083, guid: c3d9a96af9f58814190035a0883dc25c, type: 3}
+  controller: {fileID: 0}
+  health: 90
+  damage: 45
+  interval: 1
+  range: 2.5
+  speed: 1.5
+  flying: 1
+  big: 0
+  targets: 1
+  special: 0
+  splash: 0
+  lifetime: 0
+  deployTime: 1
+  radius: 0.8726678
+  aimHeight: 2.2

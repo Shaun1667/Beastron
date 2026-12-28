@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ab381611f153e4fb33c540447c0eb2, type: 3}
+  m_Name: Wolf
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Game.CardData
+  title: "\uB291\uB300 \uBB34\uB9AC"
+  type: 0
+  cost: 2
+  count: 3
+  prefab: {fileID: 2756448828728603998, guid: 3abff2b9a19cdf54991244a80614ee45, type: 3}
+  controller: {fileID: 9100000, guid: cbdd5d1de6d221f4ca66e6c73cd0b65d, type: 2}
+  health: 190
+  damage: 60
+  interval: 1
+  range: 0.8
+  speed: 1.5
+  flying: 0
+  big: 0
+  targets: 0
+  special: 1
+  splash: 0
+  lifetime: 0
+  deployTime: 1
+  radius: 0.35
+  aimHeight: 1.2171249

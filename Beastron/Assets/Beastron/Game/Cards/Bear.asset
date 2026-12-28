@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ab381611f153e4fb33c540447c0eb2, type: 3}
+  m_Name: Bear
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Game.CardData
+  title: "\uACF0 \uC804\uC0AC"
+  type: 0
+  cost: 5
+  count: 1
+  prefab: {fileID: 2688745823636343799, guid: 77fb3e41d4926eb4b80bd2e3aa00969a, type: 3}
+  controller: {fileID: 9100000, guid: f4907084deeb62048be8cf992f9c452f, type: 2}
+  health: 2300
+  damage: 190
+  interval: 1.5
+  range: 0.8
+  speed: 1
+  flying: 0
+  big: 0
+  targets: 0
+  special: 2
+  splash: 0
+  lifetime: 0
+  deployTime: 1
+  radius: 0.35
+  aimHeight: 1.2034051

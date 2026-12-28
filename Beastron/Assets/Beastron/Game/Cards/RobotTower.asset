@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ab381611f153e4fb33c540447c0eb2, type: 3}
+  m_Name: RobotTower
+  m_EditorClassIdentifier: Assembly-CSharp::Beastron.Game.CardData
+  title: "\uB85C\uBD07 \uBC29\uC5B4\uD0D1"
+  type: 1
+  cost: 0
+  count: 1
+  prefab: {fileID: 3274711589726993441, guid: 62e3c51127e36de42a1c7e26f2bf559a, type: 3}
+  controller: {fileID: 0}
+  health: 2500
+  damage: 100
+  interval: 0.8
+  range: 7.5
+  speed: 0
+  flying: 0
+  big: 0
+  targets: 1
+  special: 0
+  splash: 0
+  lifetime: 0
+  deployTime: 0
+  radius: 1.2383178
+  aimHeight: 2.1554577
