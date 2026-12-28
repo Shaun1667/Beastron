@@ -117,6 +117,15 @@ namespace Beastron.EditorTools
             m.SetColor("_BaseColor", color); m.SetFloat("_Smoothness", 0.1f); EditorUtility.SetDirty(m); return m;
         }
 
+        static Material Hologram()
+        {
+            string path = Out + "Materials/Hologram.mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(Shader.Find("Universal Render Pipeline/Unlit")); AssetDatabase.CreateAsset(m, path); }
+            m.SetFloat("_Surface", 1f); m.SetFloat("_Blend", 0f); m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha); m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+            m.SetFloat("_ZWrite", 0f); m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); m.SetOverrideTag("RenderType", "Transparent"); m.renderQueue = 3000;
+            m.SetColor("_BaseColor", new Color(0.3f, 0.85f, 1f, 0.45f)); EditorUtility.SetDirty(m); return m;
+        }
+
         static string Scene(Dictionary<string, CardData> cards)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -133,7 +142,16 @@ namespace Beastron.EditorTools
             var bridge = Mat("Bridge", new Color(0.5f, 0.45f, 0.38f));
             foreach (float x in new[] { -Arena.LaneX, Arena.LaneX }) Box("Bridge", new Vector3(x, -0.1f, 0f), new Vector3(Arena.BridgeHalf * 2f, 0.2f, Arena.River * 2f + 0.4f), bridge);
 
-            var cam = Camera.main; cam.transform.position = new Vector3(0f, 58f, -50f); cam.transform.LookAt(new Vector3(0f, 0f, -4f)); cam.fieldOfView = 42f; cam.farClipPlane = 300f;
+            // the camera of the tablet's map looks at the whole field; the player's own eyes are on the field
+            var cam = Camera.main; cam.name = "Tablet Camera"; cam.tag = "Untagged"; Object.DestroyImmediate(cam.GetComponent<AudioListener>()); cam.depth = -2f;
+            cam.transform.position = new Vector3(0f, 58f, -50f); cam.transform.LookAt(new Vector3(0f, 0f, -4f)); cam.fieldOfView = 42f; cam.farClipPlane = 300f;
+            var commander = new GameObject("Commander").AddComponent<Commander>(); commander.transform.position = new Vector3(0f, 0f, -20f);
+            var eye = new GameObject("Eye") { tag = "MainCamera" }.AddComponent<Camera>(); eye.transform.SetParent(commander.transform, false); eye.transform.localPosition = Vector3.up * 1.65f;
+            eye.fieldOfView = 62f; eye.nearClipPlane = 0.1f; eye.farClipPlane = 300f; eye.depth = 1f; eye.gameObject.AddComponent<AudioListener>(); commander.eye = eye;
+            // the hologram's body: its own eyes are inside it and do not see it
+            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule); body.name = "Hologram"; Object.DestroyImmediate(body.GetComponent<Collider>());
+            body.transform.SetParent(commander.transform, false); body.transform.localPosition = Vector3.up * 0.9f; body.transform.localScale = new Vector3(0.6f, 0.9f, 0.6f);
+            var holo = body.GetComponent<Renderer>(); holo.sharedMaterial = Hologram(); holo.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var match = new GameObject("Match").AddComponent<Match>();
             match.sides = new[]
             {
@@ -141,7 +159,7 @@ namespace Beastron.EditorTools
                 new Match.Side { tower = cards["BeastTower"], core = cards["BeastCore"], deck = BeastDeck.Select(n => cards[n]).ToArray() },
             };
             match.scrapBots = new[] { cards["ScrapHead"], cards["ScrapCannon"] };
-            var hud = match.gameObject.AddComponent<Hud>(); hud.match = match; hud.team = 0;
+            var hud = match.gameObject.AddComponent<Hud>(); hud.match = match; hud.team = 0; hud.map = cam; hud.commander = commander;
             for (int t = 0; t < 2; t++) { var o = match.gameObject.AddComponent<Opponent>(); o.match = match; o.team = t; }
             EditorSceneManager.SaveScene(scene, ScenePath);
             return "scene " + ScenePath;

@@ -27,11 +27,11 @@ namespace Beastron.EditorTools
 
         static void Shot(Camera cam, Vector3 from, Vector3 at, string file, int w, int h)
         {
-            Vector3 p = cam.transform.position; Quaternion r = cam.transform.rotation;
+            Vector3 p = cam.transform.position; Quaternion r = cam.transform.rotation; var screen = cam.targetTexture; float aspect = cam.aspect;
             cam.transform.position = from; cam.transform.LookAt(at);
-            var rt = new RenderTexture(w, h, 24); cam.targetTexture = rt; cam.Render(); RenderTexture.active = rt;
+            var rt = new RenderTexture(w, h, 24); cam.targetTexture = rt; cam.aspect = (float)w / h; cam.Render(); RenderTexture.active = rt;
             var tex = new Texture2D(w, h, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, w, h), 0, 0); tex.Apply();
-            cam.targetTexture = null; RenderTexture.active = null; cam.transform.SetPositionAndRotation(p, r);
+            cam.targetTexture = screen; cam.aspect = aspect; RenderTexture.active = null; cam.transform.SetPositionAndRotation(p, r);
             System.IO.File.WriteAllBytes(file, tex.EncodeToPNG()); Object.Destroy(rt); Object.Destroy(tex);
         }
 
@@ -41,7 +41,7 @@ namespace Beastron.EditorTools
             if (Time.frameCount - start >= (shots + 1) * every)
             {
                 shots++;
-                var match = Object.FindFirstObjectByType<Match>(); var cam = Camera.main;
+                var match = Object.FindFirstObjectByType<Match>(); var hud = Object.FindFirstObjectByType<Hud>(); var cam = hud != null && hud.map != null ? hud.map : Camera.main;
                 log.Append($"# {shots} t {Time.timeSinceLevelLoad:F1} left {match.TimeLeft:F0} energy {match.sides[0].energy:F1}/{match.sides[1].energy:F1} towers lost {match.sides[0].TowersLost}/{match.sides[1].TowersLost} played {match.Played} over {match.Over} winner {match.Winner}\n");
                 Entity watch = null;
                 foreach (var e in Object.FindObjectsByType<Entity>(FindObjectsSortMode.None).OrderBy(x => x.team).ThenBy(x => x.name))
