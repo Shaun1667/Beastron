@@ -8,6 +8,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 193350517876158139}
     m_Modifications:
+    - target: {fileID: 486777537928038238, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 6953355315667794907, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 486777537928038238, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.0010385364
+      objectReference: {fileID: 0}
+    - target: {fileID: 486777537928038238, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.092687376
+      objectReference: {fileID: 0}
+    - target: {fileID: 486777537928038238, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.009621635
+      objectReference: {fileID: 0}
+    - target: {fileID: 486777537928038238, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.18010384
+      objectReference: {fileID: 0}
+    - target: {fileID: 486777537928038238, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.09489662
+      objectReference: {fileID: 0}
+    - target: {fileID: 486777537928038238, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.178504
+      objectReference: {fileID: 0}
     - target: {fileID: 895941787284904685, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
       propertyPath: m_Controller
       value: 
@@ -15,6 +43,174 @@ PrefabInstance:
     - target: {fileID: 895941787284904685, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
       propertyPath: m_CullingMode
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1299583553809344683, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -6231012370396162, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 1299583553809344683, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.4892226
+      objectReference: {fileID: 0}
+    - target: {fileID: 1299583553809344683, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.34398603
+      objectReference: {fileID: 0}
+    - target: {fileID: 1299583553809344683, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.06293096
+      objectReference: {fileID: 0}
+    - target: {fileID: 1299583553809344683, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.11017668
+      objectReference: {fileID: 0}
+    - target: {fileID: 1299583553809344683, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.052963942
+      objectReference: {fileID: 0}
+    - target: {fileID: 1299583553809344683, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.06684682
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582078861040939976, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 2278291662505014202, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 1582078861040939976, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.00023087859
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582078861040939976, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.25504035
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582078861040939976, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.08096777
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582078861040939976, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.24486998
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582078861040939976, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.2555452
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582078861040939976, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.19312112
+      objectReference: {fileID: 0}
+    - target: {fileID: 3308335945535795412, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1714050401520850960, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 3308335945535795412, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.00001642108
+      objectReference: {fileID: 0}
+    - target: {fileID: 3308335945535795412, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.3053882
+      objectReference: {fileID: 0}
+    - target: {fileID: 3308335945535795412, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.032565296
+      objectReference: {fileID: 0}
+    - target: {fileID: 3308335945535795412, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.16139948
+      objectReference: {fileID: 0}
+    - target: {fileID: 3308335945535795412, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.20265919
+      objectReference: {fileID: 0}
+    - target: {fileID: 3308335945535795412, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.17043775
+      objectReference: {fileID: 0}
+    - target: {fileID: 3669168718730010449, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5494251771283704847, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 3669168718730010449, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.00092832744
+      objectReference: {fileID: 0}
+    - target: {fileID: 3669168718730010449, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.069252744
+      objectReference: {fileID: 0}
+    - target: {fileID: 3669168718730010449, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.003709212
+      objectReference: {fileID: 0}
+    - target: {fileID: 3669168718730010449, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.22558405
+      objectReference: {fileID: 0}
+    - target: {fileID: 3669168718730010449, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.23962669
+      objectReference: {fileID: 0}
+    - target: {fileID: 3669168718730010449, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.22667402
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806827459245290962, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8497064879242580214, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 4806827459245290962, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.024893329
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806827459245290962, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.37662828
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806827459245290962, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.25193602
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806827459245290962, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.20008302
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806827459245290962, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.2997533
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806827459245290962, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.16856605
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783632763016321610, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -4057135673988274971, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 5783632763016321610, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.5820725
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783632763016321610, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.29293984
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783632763016321610, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.04683101
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783632763016321610, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.12768362
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783632763016321610, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.09258299
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783632763016321610, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.64871246
       objectReference: {fileID: 0}
     - target: {fileID: 5892109327128730157, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
       propertyPath: m_Name
@@ -72,11 +268,1394 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 6806865344681355729, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 6235943005053355591, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 7792156641912934244, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -3866172253842897701, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 7792156641912934244, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.099481165
+      objectReference: {fileID: 0}
+    - target: {fileID: 7792156641912934244, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.4042158
+      objectReference: {fileID: 0}
+    - target: {fileID: 7792156641912934244, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.013405696
+      objectReference: {fileID: 0}
+    - target: {fileID: 7792156641912934244, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.0957811
+      objectReference: {fileID: 0}
+    - target: {fileID: 7792156641912934244, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.17677163
+      objectReference: {fileID: 0}
+    - target: {fileID: 7792156641912934244, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.11889121
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847281487397478258, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -8605577690723438750, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 7847281487397478258, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.106021665
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847281487397478258, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.4042341
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847281487397478258, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.017691087
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847281487397478258, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.09494733
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847281487397478258, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.17607647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847281487397478258, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.11581604
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550814459601388392, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -5105304150854766233, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 8550814459601388392, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.6462118
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550814459601388392, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.3304225
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550814459601388392, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.03764306
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550814459601388392, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.076005995
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550814459601388392, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.054278046
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550814459601388392, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.06921585
+      objectReference: {fileID: 0}
+    - target: {fileID: 8858852911722795493, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -762745636652865075, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 8858852911722795493, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.00007420778
+      objectReference: {fileID: 0}
+    - target: {fileID: 8858852911722795493, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.29850155
+      objectReference: {fileID: 0}
+    - target: {fileID: 8858852911722795493, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.026129652
+      objectReference: {fileID: 0}
+    - target: {fileID: 8858852911722795493, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.12725356
+      objectReference: {fileID: 0}
+    - target: {fileID: 8858852911722795493, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.17480633
+      objectReference: {fileID: 0}
+    - target: {fileID: 8858852911722795493, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.14317256
+      objectReference: {fileID: 0}
+    - target: {fileID: 8992723857209385876, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4925141077408662482, guid: b46effd33f758cd49a150420d9c8591e, type: 3}
+    - target: {fileID: 8992723857209385876, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.0017930567
+      objectReference: {fileID: 0}
+    - target: {fileID: 8992723857209385876, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.07665211
+      objectReference: {fileID: 0}
+    - target: {fileID: 8992723857209385876, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.014709905
+      objectReference: {fileID: 0}
+    - target: {fileID: 8992723857209385876, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.71683836
+      objectReference: {fileID: 0}
+    - target: {fileID: 8992723857209385876, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.85343987
+      objectReference: {fileID: 0}
+    - target: {fileID: 8992723857209385876, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.27338475
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 5303338594667710332, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+    - {fileID: 814763920544905870, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+    - {fileID: 701448702993754387, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4742037005947408124, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 494948516953155887}
+    - targetCorrespondingSourceObject: {fileID: 370359706450663816, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4902669774870451421}
+    - targetCorrespondingSourceObject: {fileID: 3946178409317607365, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5114783739767506752}
   m_SourcePrefab: {fileID: 100100000, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+--- !u!136 &970172792292234947 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 4769848931771447440, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1047173633426858159 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4742037005947408124, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!183 &494948516953155887
+Cloth:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1047173633426858159}
+  m_Enabled: 1
+  m_StretchingStiffness: 1
+  m_BendingStiffness: 0.95
+  m_UseTethers: 1
+  m_UseGravity: 1
+  m_Damping: 0.4
+  m_ExternalAcceleration: {x: 0, y: 0, z: 0}
+  m_RandomAcceleration: {x: 0, y: 0, z: 0}
+  m_WorldVelocityScale: 0.5
+  m_WorldAccelerationScale: 0.5
+  m_Friction: 0.3
+  m_CollisionMassScale: 0
+  m_UseContinuousCollision: 1
+  m_UseVirtualParticles: 1
+  m_SolverFrequency: 240
+  m_SleepThreshold: 0.1
+  m_Coefficients:
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.042352945
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.011764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.021176472
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.011764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.021176472
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.011764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.021176472
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.011764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.042352945
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.011764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.011764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  m_CapsuleColliders:
+  - {fileID: 3139361971097122789}
+  - {fileID: 8011471407615949997}
+  - {fileID: 4528878462981031815}
+  - {fileID: 3103395743162032072}
+  - {fileID: 970172792292234947}
+  - {fileID: 1198471792690832701}
+  m_SphereColliders: []
+  m_SelfCollisionDistance: 0
+  m_SelfCollisionStiffness: 0.2
+  m_SelfAndInterCollisionIndices: 
+  m_VirtualParticleWeights:
+  - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+  - {x: 0.6666667, y: 0.16666667, z: 0.16666667}
+  - {x: 0.5, y: 0.5, z: 0}
+  m_VirtualParticleIndices: 
+--- !u!136 &1198471792690832701 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 6910356817217915758, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1569642788522749636 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6525481232572498071, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
@@ -87,9 +1666,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7612851447235168601, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
   m_PrefabInstance: {fileID: 5712630684687838803}
   m_PrefabAsset: {fileID: 0}
+--- !u!136 &3103395743162032072 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 7230017564325278107, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &3139361971097122789 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 7266019526386227638, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3997923473488709002 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8663849677146106841, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &4528878462981031815 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 8187150088657070548, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
   m_PrefabInstance: {fileID: 5712630684687838803}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &4839206964327822526 stripped
@@ -97,6 +1691,1871 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 895941787284904685, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
   m_PrefabInstance: {fileID: 5712630684687838803}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5360584723687847899 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 370359706450663816, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!183 &4902669774870451421
+Cloth:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5360584723687847899}
+  m_Enabled: 1
+  m_StretchingStiffness: 1
+  m_BendingStiffness: 0.95
+  m_UseTethers: 1
+  m_UseGravity: 1
+  m_Damping: 0.4
+  m_ExternalAcceleration: {x: 0, y: 0, z: 0}
+  m_RandomAcceleration: {x: 0, y: 0, z: 0}
+  m_WorldVelocityScale: 0.5
+  m_WorldAccelerationScale: 0.5
+  m_Friction: 0.3
+  m_CollisionMassScale: 0
+  m_UseContinuousCollision: 1
+  m_UseVirtualParticles: 1
+  m_SolverFrequency: 240
+  m_SleepThreshold: 0.1
+  m_Coefficients:
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.12941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.12941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.13176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.13882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.12235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.14352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.14352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.13411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.12235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.120000005
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.13176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.12941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.12941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.13411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.042352945
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.110588245
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.120000005
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.12235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.120000005
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  m_CapsuleColliders:
+  - {fileID: 3139361971097122789}
+  - {fileID: 8011471407615949997}
+  - {fileID: 4528878462981031815}
+  - {fileID: 3103395743162032072}
+  - {fileID: 970172792292234947}
+  - {fileID: 1198471792690832701}
+  m_SphereColliders: []
+  m_SelfCollisionDistance: 0
+  m_SelfCollisionStiffness: 0.2
+  m_SelfAndInterCollisionIndices: 
+  m_VirtualParticleWeights:
+  - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+  - {x: 0.6666667, y: 0.16666667, z: 0.16666667}
+  - {x: 0.5, y: 0.5, z: 0}
+  m_VirtualParticleIndices: 
+--- !u!136 &8011471407615949997 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 2335434832293991166, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8756390809561041302 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3946178409317607365, guid: 19943ba09ed6fe044ab8b480a74b5f99, type: 3}
+  m_PrefabInstance: {fileID: 5712630684687838803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!183 &5114783739767506752
+Cloth:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8756390809561041302}
+  m_Enabled: 1
+  m_StretchingStiffness: 1
+  m_BendingStiffness: 0.95
+  m_UseTethers: 1
+  m_UseGravity: 1
+  m_Damping: 0.4
+  m_ExternalAcceleration: {x: 0, y: 0, z: 0}
+  m_RandomAcceleration: {x: 0, y: 0, z: 0}
+  m_WorldVelocityScale: 0.5
+  m_WorldAccelerationScale: 0.5
+  m_Friction: 0.3
+  m_CollisionMassScale: 0
+  m_UseContinuousCollision: 1
+  m_UseVirtualParticles: 1
+  m_SolverFrequency: 240
+  m_SleepThreshold: 0.1
+  m_Coefficients:
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.1082353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.061176475
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.042352945
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.110588245
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.021176472
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.1082353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.1082353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.061176475
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.061176475
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.1082353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.11294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.042352945
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.061176475
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.021176472
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.061176475
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.021176472
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.061176475
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.1082353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03764706
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.042352945
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.1082353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.1082353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.110588245
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.110588245
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.032941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.014117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.103529416
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.051764708
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.016470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.028235296
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.042352945
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.007058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.044705886
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.065882355
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08470589
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.040000003
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.030588238
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09411766
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10117648
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.10588236
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0682353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.023529414
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.04941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0047058826
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08705883
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.096470594
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.080000006
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.09176471
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08235295
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07294118
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07764707
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.058823533
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.025882354
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.009411765
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.08941177
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.05647059
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.03529412
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.01882353
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.0023529413
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.06352942
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07058824
+    collisionSphereDistance: 3.4028235e+38
+  - maxDistance: 0.07529412
+    collisionSphereDistance: 3.4028235e+38
+  m_CapsuleColliders:
+  - {fileID: 3139361971097122789}
+  - {fileID: 8011471407615949997}
+  - {fileID: 4528878462981031815}
+  - {fileID: 3103395743162032072}
+  - {fileID: 970172792292234947}
+  - {fileID: 1198471792690832701}
+  m_SphereColliders: []
+  m_SelfCollisionDistance: 0
+  m_SelfCollisionStiffness: 0.2
+  m_SelfAndInterCollisionIndices: 
+  m_VirtualParticleWeights:
+  - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+  - {x: 0.6666667, y: 0.16666667, z: 0.16666667}
+  - {x: 0.5, y: 0.5, z: 0}
+  m_VirtualParticleIndices: 
 --- !u!1001 &5993822758745453364
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -353,6 +3812,7 @@ MonoBehaviour:
   archer: {fileID: 4839206964327822526}
   bowHand: {fileID: 2801554913628645130}
   drawHand: {fileID: 3997923473488709002}
+  archerRest: {x: 0, y: 0.06112075, z: 0}
 --- !u!114 &4747059010798568983
 MonoBehaviour:
   m_ObjectHideFlags: 0

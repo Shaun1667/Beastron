@@ -7,6 +7,7 @@ namespace Beastron.Units
     /// until its lower end rests on the ground. In animator states with the tag <see cref="DrawTag"/> the string follows the other hand
     /// once that hand has reached it, and the bow turns to point along the arrow; leaving such a state lets the string go.
     /// Sits on the bow's own bone, a child of the hand; the middle of the string has a bone "BowString" below it.
+    /// With an arrow (<see cref="SetArrow"/>) one lies on the drawn string.
     /// </summary>
     public class HeldBow : MonoBehaviour
     {
@@ -39,8 +40,12 @@ namespace Beastron.Units
         [SerializeField, HideInInspector] Vector3 stringRest;         // in the bow
         [SerializeField, HideInInspector] Transform drawHand;
         [SerializeField, HideInInspector] Vector3 fingers;            // in the drawing hand
+        [SerializeField, HideInInspector] Transform arrow;            // a child of the bow: 1 long, from the nock at its origin to the tip at +z
+        [SerializeField, HideInInspector] float arrowLength;          // in the bow
+        [SerializeField, HideInInspector] Vector3 arrowRest;          // where the shaft passes the bow, just above the grip; in the bow
 
         bool caught;
+        float arrowShown;
         float letGo = -1f, letGoDraw;       // time since the string was let go, and how far it was drawn
         float aim;
         Vector3 aimLine;                    // from the grip to the drawing hand, in the unit
@@ -76,6 +81,14 @@ namespace Beastron.Units
             drawHand = owner.GetBoneTransform(left ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand);
             Vector3 arm = drawHand.position - owner.GetBoneTransform(left ? HumanBodyBones.RightLowerArm : HumanBodyBones.LeftLowerArm).position;
             fingers = drawHand.InverseTransformPoint(drawHand.position + arm * 0.28f);
+        }
+
+        /// <summary>Call after CaptureRest. The arrow sits on the string from the moment the drawing hand takes it, and is gone when the string is let go.</summary>
+        public void SetArrow(Transform shaft)
+        {
+            arrow = shaft; arrowLength = (stringRest.magnitude + maxDraw + 0.04f) / 0.9f;      // at full draw the whole head, a tenth of the arrow, is past the bow
+            arrowRest = (ends[0] - ends[1]).normalized * 0.065f;
+            arrow.localPosition = stringRest; arrow.localRotation = Quaternion.LookRotation(arrowRest - stringRest, ends[0] - ends[1]); arrow.localScale = Vector3.zero;
         }
 
         void PullString()
@@ -117,6 +130,15 @@ namespace Beastron.Units
                 }
             }
             bowString.localPosition = target;
+
+            if (arrow == null) return;
+            arrowShown = caught ? Mathf.MoveTowards(arrowShown, 1f, Time.deltaTime / 0.1f) : 0f;
+            if (caught)
+            {
+                arrow.localPosition = target;
+                arrow.localRotation = Quaternion.LookRotation(arrowRest - target, ends[0] - ends[1]);     // over the hand that holds the bow
+            }
+            arrow.localScale = Vector3.one * (arrowLength * arrowShown);
         }
 
         // Turns the bow so that the string faces the given way and the bow stands nearly upright; forearm and wrist share the roll.

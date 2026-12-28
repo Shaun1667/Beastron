@@ -154,6 +154,8 @@ namespace Beastron.EditorTools
         public static Vector3[] Views;
         /// <summary>Moves the point the cameras look at, in metres.</summary>
         public static Vector3 Focus;
+        /// <summary>The cameras look at this instead of the unit, e.g. at the archer of a tower.</summary>
+        public static Transform Follow;
 
         static void Tick()
         {
@@ -177,6 +179,7 @@ namespace Beastron.EditorTools
                     log.Append(shots + " " + (clips.Length > 0 ? clips[0].clip.name : "") + Measure(an) + "\n");
                     c = an.GetBoneTransform(HumanBodyBones.Hips).position;
                 }
+                if (Follow != null) c = Follow.position;
                 c += Focus; var cam = Camera.main;
                 for (int k = 0; k < 2; k++)
                 {

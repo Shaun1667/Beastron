@@ -55,15 +55,18 @@ namespace Beastron.Units
         [SerializeField, HideInInspector] float rail;
         [SerializeField, HideInInspector] Animator archer;
         [SerializeField, HideInInspector] Transform bowHand, drawHand;
+        [SerializeField, HideInInspector] Vector3 archerRest;                      // where the archer stands, in the platform
 
         /// <summary>How far the archer's arrow pointed past the target at the last shot, in degrees (sideways); for the capture log.</summary>
         public float AimError { get; private set; }
         float archerYaw, archerPitch, aiming; bool releasing;
+        Vector3 archerSlide;
+        static readonly HumanBodyBones[] Ends = { HumanBodyBones.Head, HumanBodyBones.Hips, HumanBodyBones.LeftHand, HumanBodyBones.RightHand, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot, HumanBodyBones.LeftToes, HumanBodyBones.RightToes };
 
         /// <summary>Call after CaptureRest: the archer stands on the platform as a child of its bone; bow = the bone of its bow, below the hand.</summary>
         public void SetArcher(Animator who, Transform bow)
         {
-            archer = who; bowHand = bow.parent;
+            archer = who; bowHand = bow.parent; archerRest = who.transform.localPosition;
             var left = who.GetBoneTransform(HumanBodyBones.LeftHand); drawHand = bowHand == left ? who.GetBoneTransform(HumanBodyBones.RightHand) : left;
         }
 
@@ -96,8 +99,30 @@ namespace Beastron.Units
                 Quaternion half = Quaternion.AngleAxis(-archerPitch * aiming * 0.5f, axis);
                 spine.rotation = half * spine.rotation; if (chest != null) chest.rotation = half * chest.rotation;
             }
+            Slide(dt, transform.rotation * platform);
             if (letGo && !releasing && target != null && !dead) { Shots++; swayVelocity += new Vector2(Mathf.Sin(archerYaw * Mathf.Deg2Rad), Mathf.Cos(archerYaw * Mathf.Deg2Rad)) * -2f; Fired?.Invoke(bowHand.position, target.position); }
             releasing = letGo;
+        }
+
+        // Fallen, the archer is moved so that it lies in the middle of the platform, which is hardly longer than the archer: no foot through the rail.
+        void Slide(float dt, Quaternion frame)
+        {
+            Vector3 want = Vector3.zero;
+            if (dead)
+            {
+                Vector2 low = Vector2.one * float.MaxValue, high = -low; Quaternion back = Quaternion.Inverse(frame);
+                Vector3 middle = top.TransformPoint(archerRest);
+                void Reach(Vector3 world) { Vector3 p = back * (world - middle) - archerSlide; Vector2 flat = new Vector2(p.x, p.z); low = Vector2.Min(low, flat); high = Vector2.Max(high, flat); }   // as if it had not been moved
+                foreach (var end in Ends)
+                {
+                    var bone = archer.GetBoneTransform(end); if (bone == null) continue;
+                    Reach(bone.position);
+                    if (end == HumanBodyBones.LeftToes || end == HumanBodyBones.RightToes) Reach(bone.position * 2f - bone.parent.position);      // the tip of the foot
+                }
+                want = new Vector3(-(low.x + high.x) * 0.5f, 0f, -(low.y + high.y) * 0.5f);
+            }
+            archerSlide = Vector3.Lerp(archerSlide, want, 1f - Mathf.Exp(-5f * dt));
+            archer.transform.localPosition = archerRest + top.InverseTransformVector(frame * archerSlide);
         }
 
         float fold, clock, wait, broken, rattle, rattleSpeed, grown = 1f; bool dead;

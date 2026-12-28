@@ -164,6 +164,8 @@ namespace Beastron.EditorTools
             if (rabbit == null) return;
             float stand = Vertices(go, top).Where(v => Mathf.Abs(v.x - go.transform.position.x) < 0.45f && Mathf.Abs(v.z - go.transform.position.z) < 0.45f && v.y < Mathf.Lerp(floor, roof, 0.3f)).Max(v => v.y);
             var archer = (GameObject)PrefabUtility.InstantiatePrefab(rabbit); archer.name = "Archer";
+            // seen small and from far: a low-poly copy of the rabbit's meshes is enough (swapped before it is moved and scaled: cloth is fitted at full size)
+            if (System.IO.File.Exists(ArcherMesh)) log.AppendLine(LowMesh.Apply(archer, ArcherMesh));
             archer.transform.SetParent(top, true); archer.transform.SetPositionAndRotation(new Vector3(go.transform.position.x, stand, go.transform.position.z), go.transform.rotation);
             archer.transform.localScale = Vector3.one * (ArcherScale / top.lossyScale.x);
             var animator = archer.GetComponent<Animator>(); animator.runtimeAnimatorController = ArcherController(System.IO.Path.GetDirectoryName(System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(go)))).Replace('\\', '/') + "/Animations/BeastTower_Archer.controller", 1.1f);
@@ -174,6 +176,7 @@ namespace Beastron.EditorTools
         }
 
         public static float ArcherScale = 0.62f;
+        public static string ArcherMesh = "Assets/Beastron/Art/Beast/Units/Rabbit/Mesh/BST_BS_UNIT_Rabbit_Low.fbx";
 
         // idle, and on the trigger "Shoot" a draw and release that fit into the time between two shots; "Dead" drops it
         static RuntimeAnimatorController ArcherController(string path, float interval)

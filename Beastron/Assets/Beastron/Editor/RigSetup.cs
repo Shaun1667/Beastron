@@ -60,6 +60,44 @@ namespace Beastron.EditorTools
             return "material " + matPath;
         }
 
+        /// <summary>Sets how far each particle of a cloth may move: the red vertex colour of the mesh times <see cref="MaxClothDistance"/>. The unit must be in its bind pose.</summary>
+        public static string FitCloth(Cloth cloth, SkinnedMeshRenderer smr)
+        {
+            var mesh = smr.sharedMesh; var colors = mesh.colors;
+            var byPos = new Dictionary<Vector3Int, float>();
+            var verts = mesh.vertices;
+            // Cloth.vertices are expressed in the root bone's space; the instance is still in its bind pose here.
+            var root = smr.rootBone != null ? smr.rootBone : smr.transform;
+            var toCloth = root.worldToLocalMatrix * smr.transform.localToWorldMatrix;
+            for (int i = 0; i < verts.Length; i++)
+            {
+                var k = Key(toCloth.MultiplyPoint3x4(verts[i]));
+                if (!byPos.TryGetValue(k, out float f) || colors[i].r < f) byPos[k] = colors[i].r;
+            }
+            var cv = cloth.vertices;
+            var co = new ClothSkinningCoefficient[cv.Length];
+            int pinned = 0, missed = 0;
+            for (int i = 0; i < cv.Length; i++)
+            {
+                if (!byPos.TryGetValue(Key(cv[i]), out float f))
+                {
+                    // rounding put the two copies in different cells: take the closest mesh vertex
+                    missed++;
+                    float best = float.MaxValue;
+                    for (int j = 0; j < verts.Length; j++)
+                    {
+                        float d = (toCloth.MultiplyPoint3x4(verts[j]) - cv[i]).sqrMagnitude;
+                        if (d < best) { best = d; f = colors[j].r; }
+                    }
+                }
+                co[i].maxDistance = f * MaxClothDistance;
+                co[i].collisionSphereDistance = float.MaxValue;
+                if (f <= 0f) pinned++;
+            }
+            cloth.coefficients = co;
+            return $"cloth {smr.name}: {cv.Length} particles, {pinned} pinned, {missed} matched by distance, mesh verts {verts.Length}";
+        }
+
         public static string Setup(string fbxPath, string prefabPath, string scenePath)
         {
             var log = new System.Text.StringBuilder();
@@ -90,37 +128,7 @@ namespace Beastron.EditorTools
                 smr.updateWhenOffscreen = true;
                 if (colors.Length == 0) continue;
                 var cloth = smr.gameObject.AddComponent<Cloth>();
-                var byPos = new Dictionary<Vector3Int, float>();
-                var verts = mesh.vertices;
-                // Cloth.vertices are expressed in the root bone's space; the instance is still in its bind pose here.
-                var root = smr.rootBone != null ? smr.rootBone : smr.transform;
-                var toCloth = root.worldToLocalMatrix * smr.transform.localToWorldMatrix;
-                for (int i = 0; i < verts.Length; i++)
-                {
-                    var k = Key(toCloth.MultiplyPoint3x4(verts[i]));
-                    if (!byPos.TryGetValue(k, out float f) || colors[i].r < f) byPos[k] = colors[i].r;
-                }
-                var cv = cloth.vertices;
-                var co = new ClothSkinningCoefficient[cv.Length];
-                int pinned = 0, missed = 0;
-                for (int i = 0; i < cv.Length; i++)
-                {
-                    if (!byPos.TryGetValue(Key(cv[i]), out float f))
-                    {
-                        // rounding put the two copies in different cells: take the closest mesh vertex
-                        missed++;
-                        float best = float.MaxValue;
-                        for (int j = 0; j < verts.Length; j++)
-                        {
-                            float d = (toCloth.MultiplyPoint3x4(verts[j]) - cv[i]).sqrMagnitude;
-                            if (d < best) { best = d; f = colors[j].r; }
-                        }
-                    }
-                    co[i].maxDistance = f * MaxClothDistance;
-                    co[i].collisionSphereDistance = float.MaxValue;
-                    if (f <= 0f) pinned++;
-                }
-                cloth.coefficients = co;
+                string fitted = FitCloth(cloth, smr);
                 cloth.capsuleColliders = colliders;
                 cloth.stretchingStiffness = 0.9f;
                 cloth.bendingStiffness = 0.6f;
@@ -130,7 +138,7 @@ namespace Beastron.EditorTools
                 cloth.worldVelocityScale = 0.5f;
                 cloth.worldAccelerationScale = 0.5f;
                 cloth.useGravity = true;
-                log.AppendLine($"cloth {smr.name}: {cv.Length} particles, {pinned} pinned, {missed} matched by distance, mesh verts {verts.Length}");
+                log.AppendLine(fitted);
             }
 
             // robots have no cloth: drop the colliders that only cloth uses
@@ -197,7 +205,7 @@ namespace Beastron.EditorTools
             foreach (var t in go.GetComponentsInChildren<Transform>())
             {
                 if (t.name != "Bow" || t.GetComponent<SkinnedMeshRenderer>() != null) continue;
-                t.gameObject.AddComponent<Beastron.Units.HeldBow>().CaptureRest(animator);
+                var bow = t.gameObject.AddComponent<Beastron.Units.HeldBow>(); bow.CaptureRest(animator); ArrowSetup.Add(bow);
                 log.AppendLine($"held bow {t.name} under {t.parent.name}");
             }
 
