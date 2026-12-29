@@ -129,18 +129,7 @@ namespace Beastron.EditorTools
         static string Scene(Dictionary<string, CardData> cards)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-            GameObject Box(string name, Vector3 at, Vector3 size, Material m)
-            {
-                var g = GameObject.CreatePrimitive(PrimitiveType.Cube); g.name = name; Object.DestroyImmediate(g.GetComponent<Collider>());
-                g.transform.position = at; g.transform.localScale = size; g.GetComponent<Renderer>().sharedMaterial = m; return g;
-            }
-            float w = Arena.HalfWidth * 2f, l = Arena.HalfLength * 2f;
-            Box("Surround", new Vector3(0f, -0.3f, 0f), new Vector3(w + 60f, 0.2f, l + 60f), Mat("Surround", new Color(0.13f, 0.14f, 0.16f)));
-            Box("Field Robot", new Vector3(0f, -0.1f, -(Arena.HalfLength + Arena.River) / 2f), new Vector3(w, 0.2f, Arena.HalfLength - Arena.River), Mat("FieldRobot", new Color(0.33f, 0.36f, 0.4f)));
-            Box("Field Beast", new Vector3(0f, -0.1f, (Arena.HalfLength + Arena.River) / 2f), new Vector3(w, 0.2f, Arena.HalfLength - Arena.River), Mat("FieldBeast", new Color(0.42f, 0.4f, 0.3f)));
-            Box("River", new Vector3(0f, -0.22f, 0f), new Vector3(w, 0.2f, Arena.River * 2f), Mat("River", new Color(0.12f, 0.3f, 0.45f)));
-            var bridge = Mat("Bridge", new Color(0.5f, 0.45f, 0.38f));
-            foreach (float x in new[] { -Arena.LaneX, Arena.LaneX }) Box("Bridge", new Vector3(x, -0.1f, 0f), new Vector3(Arena.BridgeHalf * 2f, 0.2f, Arena.River * 2f + 0.4f), bridge);
+            string arena = ArenaSetup.Build();      // floor, border, river and bridges out of the modelled pieces
 
             // the camera of the tablet's map looks at the whole field; the player's own eyes are on the field
             var cam = Camera.main; cam.name = "Tablet Camera"; cam.tag = "Untagged"; Object.DestroyImmediate(cam.GetComponent<AudioListener>()); cam.depth = -2f;
@@ -162,7 +151,7 @@ namespace Beastron.EditorTools
             var hud = match.gameObject.AddComponent<Hud>(); hud.match = match; hud.team = 0; hud.map = cam; hud.commander = commander;
             for (int t = 0; t < 2; t++) { var o = match.gameObject.AddComponent<Opponent>(); o.match = match; o.team = t; }
             EditorSceneManager.SaveScene(scene, ScenePath);
-            return "scene " + ScenePath;
+            return "scene " + ScenePath + ", " + arena;
         }
     }
 }
