@@ -93,6 +93,8 @@ namespace Beastron.Units
             return found;
         }
 
+        void OnDisable() { weight = 0f; }
+
         void LateUpdate()
         {
             if (animator == null || bones == null) return;

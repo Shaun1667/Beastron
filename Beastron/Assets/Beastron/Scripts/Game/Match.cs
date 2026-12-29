@@ -35,10 +35,24 @@ namespace Beastron.Game
         /// <summary>0 or 1; -1 while it is running or for a draw.</summary>
         public int Winner { get; private set; } = -1;
         public int Played { get; private set; }
+        /// <summary>The models are drawn and the match runs; before that <see cref="Loading"/> goes from 0 to 1.</summary>
+        public bool Ready { get; private set; }
+        public float Loading { get; private set; }
 
-        void Start()
+        readonly UnitPool pool = new UnitPool();
+
+        IEnumerator Start()
         {
             TimeLeft = length;
+            var eye = Camera.main != null ? Camera.main.transform : null; Vector3 seen = eye != null ? eye.position + Vector3.ProjectOnPlane(eye.forward, Vector3.up).normalized * 9f : Vector3.zero; seen.y = 0f;
+            var cards = new List<CardData>(); foreach (var s in sides) { cards.Add(s.tower); cards.Add(s.core); cards.AddRange(s.deck); }
+            cards.AddRange(scrapBots);
+            yield return pool.Warm(cards, seen, p => Loading = p);
+            Begin(); Ready = true;
+        }
+
+        void Begin()
+        {
             for (int t = 0; t < 2; t++)
             {
                 var s = sides[t]; s.energy = startEnergy; float f = Arena.Forward(t);
@@ -55,7 +69,7 @@ namespace Beastron.Game
 
         void Update()
         {
-            if (Over) return;
+            if (!Ready || Over) return;
             float dt = Time.deltaTime; TimeLeft -= dt;
             float rate = (Overtime || TimeLeft <= 60f ? 2f : 1f) / chargeTime;
             foreach (var s in sides) s.energy = Mathf.Min(maxEnergy, s.energy + rate * dt);
@@ -87,7 +101,7 @@ namespace Beastron.Game
 
         public bool CanPlay(int team, CardData card, Vector3 at)
         {
-            if (Over || card == null || !sides[team].hand.Contains(card) || sides[team].energy < card.cost) return false;
+            if (!Ready || Over || card == null || !sides[team].hand.Contains(card) || sides[team].energy < card.cost) return false;
             if (card.type == CardType.Spell) return Arena.Inside(at);
             return Arena.CanDeploy(team, at, TowerDown(1 - team, true), TowerDown(1 - team, false));
         }
@@ -112,7 +126,7 @@ namespace Beastron.Game
         /// <summary>Puts one unit or building of a card on the field without paying for it.</summary>
         public Entity Spawn(CardData card, int team, Vector3 at, float deployTime)
         {
-            var go = Instantiate(card.prefab, at, Quaternion.Euler(0f, team == 0 ? 0f : 180f, 0f));
+            var go = pool.Take(card, at, Quaternion.Euler(0f, team == 0 ? 0f : 180f, 0f));
             return Adopt(go, card, team, deployTime);
         }
 
@@ -144,7 +158,14 @@ namespace Beastron.Game
         public void Fallen(Entity e)
         {
             if (e.card.special == Special.WreckBots && e.TryGetComponent<WreckRebuild>(out var wreck)) StartCoroutine(Rebuild(e, wreck));
+            else if (pool.Keeps(e.card)) StartCoroutine(Rest(e.gameObject, e.card));
             else Destroy(e.gameObject, e.building ? 6f : 4f);
+        }
+
+        IEnumerator Rest(GameObject body, CardData card)
+        {
+            yield return new WaitForSeconds(4f);
+            if (body != null) pool.Return(body, card);
         }
 
         IEnumerator Rebuild(Entity titan, WreckRebuild wreck)

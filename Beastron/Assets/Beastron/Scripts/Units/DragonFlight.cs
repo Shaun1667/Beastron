@@ -128,6 +128,9 @@ namespace Beastron.Units
 
         float Height(Vector3 p) => Vector3.Dot(p - transform.position, transform.up);
 
+        // a unit that is used again starts in the air like a new one
+        void OnDisable() { started = false; fall = limp = breath = speed = strike = strikeClock = hold = 0f; }
+
         void LateUpdate()
         {
             float dt = Time.deltaTime;

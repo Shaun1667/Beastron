@@ -17,7 +17,7 @@ namespace Beastron.Game
 
         void Update()
         {
-            if (match == null || match.Over || team == 0 && !match.autoPlay) return;
+            if (match == null || !match.Ready || match.Over || team == 0 && !match.autoPlay) return;
             wait -= Time.deltaTime; if (wait > 0f) return;
             wait = Random.Range(think.x, think.y);
             var side = match.sides[team]; float f = Arena.Forward(team);

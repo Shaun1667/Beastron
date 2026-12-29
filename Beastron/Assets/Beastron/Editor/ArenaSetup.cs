@@ -18,6 +18,7 @@ namespace Beastron.EditorTools
         public const string Folder = "Assets/Beastron/Art/Shared/Arena/";
         const float Bed = -1.65f, Water = -0.55f, Bank = 1.7f;      // the river's floor and surface, and how far from the middle its walls stand
 
+        const float LodBias = 2f;      // how many steps sooner than usual the rough pieces go to their simpler versions; smooth metal shows it at once and the stone slabs tear at the rim, so those keep Unity's own choice
         const float PanelTurn = -40f;      // the painted side of the beast pillar is not square to its front
 
         static readonly string[] Parts =
@@ -44,6 +45,7 @@ namespace Beastron.EditorTools
                 if (model == null) { log.AppendLine(part + ": no model"); continue; }
                 model.animationType = ModelImporterAnimationType.None; model.importAnimation = false; model.importBlendShapes = false; model.importCameras = false; model.importLights = false;
                 model.materialImportMode = ModelImporterMaterialImportMode.None; model.importNormals = ModelImporterNormals.Import; model.importTangents = ModelImporterTangents.CalculateMikk;
+                model.generateMeshLods = true;      // simpler versions inside the same mesh, picked by size on screen
                 model.SaveAndReimport();
                 Texture2D Tex(string kind, bool colour, bool normal)
                 {
@@ -95,11 +97,16 @@ namespace Beastron.EditorTools
             }
             GameObject Put(string tag, string group, Vector3 at, float yaw, Vector3? scale = null)
             {
+                // what lies flat or low throws no shadow worth its cost; it still receives the shadows of the units. Not marked static: batching would drop the simpler versions
+                bool flat = tag.Contains("Floor") || tag.Contains("Curb") || tag == "BS_Arena_Wall" || group == "River";
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "Prefabs/" + tag + ".prefab");
                 if (prefab == null) return null;
                 var g = (GameObject)PrefabUtility.InstantiatePrefab(prefab, Group(group)); g.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, yaw, 0f));
                 if (scale.HasValue) g.transform.localScale = scale.Value;
-                foreach (var t in g.GetComponentsInChildren<Transform>(true)) GameObjectUtility.SetStaticEditorFlags(t.gameObject, StaticEditorFlags.BatchingStatic);
+                foreach (var r in g.GetComponentsInChildren<MeshRenderer>())
+                {
+                    r.meshLodSelectionBias = tag.Contains("Grandstand") || tag == "BS_Arena_HighWall" || tag == "BS_Arena_WallPillar" || tag == "BS_Arena_Wall" ? LodBias : 0f; if (flat) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
                 count++; return g;
             }
             void Box(string name, Vector3 min, Vector3 max, Material m)

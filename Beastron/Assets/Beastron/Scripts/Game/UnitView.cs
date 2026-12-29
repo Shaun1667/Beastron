@@ -24,9 +24,7 @@ namespace Beastron.Game
         public void Init(CardData data)
         {
             card = data;
-            // the rig tests' drivers are not part of a unit in play
-            foreach (var d in GetComponents<Beastron.Dev.MachineDemo>()) Destroy(d);
-            foreach (var d in GetComponents<Beastron.Dev.RigTestMotion>()) Destroy(d);
+            UnitPool.DropTests(gameObject);
             if (TryGetComponent(out animator) && card.controller != null) { animator.runtimeAnimatorController = card.controller; animator.applyRootMotion = false; } else animator = null;
             machine = GetComponent<IMachine>();
             TryGetComponent(out rail); TryGetComponent(out gun); TryGetComponent(out reactor); TryGetComponent(out watch); TryGetComponent(out altar); TryGetComponent(out drone);

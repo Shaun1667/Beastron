@@ -51,6 +51,17 @@ namespace Beastron.Units
             }
         }
 
+        // switched on again somewhere else (a unit that is used again): at rest there, not flung over from where it was
+        void OnEnable()
+        {
+            limp = 0f; turn = Quaternion.identity;
+            for (int i = 0; i < links.Count; i++)
+            {
+                var l = links[i]; l.bone.localRotation = l.restLocal;
+                l.tip = l.lastRest = l.bone.TransformPoint(l.tipLocal); l.vel = Vector3.zero; links[i] = l;
+            }
+        }
+
         void LateUpdate()
         {
             float dt = Mathf.Min(Time.deltaTime, 1f / 20f);

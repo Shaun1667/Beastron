@@ -17,11 +17,14 @@ namespace Beastron.Game
         public Camera map;
         public Commander commander;
 
+        [Tooltip("How many times a second the map's picture is taken anew, with the tablet carried low and held up. The camera draws the whole field, so not every frame.")]
+        public float mapRateLow = 5f, mapRateRaised = 20f;
+
         /// <summary>The tablet is held up.</summary>
         public bool raised;
 
         CardData chosen; Texture2D white; GUIStyle label, big, small; RenderTexture screen;
-        readonly Rect[] slots = new Rect[4]; Rect frame, mapRect, bar; float lift, cardTop, cardHigh; string note = ""; float noteUntil;
+        readonly Rect[] slots = new Rect[4]; Rect frame, mapRect, bar; float lift, cardTop, cardHigh, mapNext; string note = ""; float noteUntil;
 
         static readonly Color Glow = new Color(0.35f, 0.9f, 1f);
 
@@ -40,9 +43,15 @@ namespace Beastron.Game
 
         void Update()
         {
+            // the map camera is on only for the frames in which it takes a picture; lifting the tablet takes one at once
+            if (map != null)
+            {
+                float now = Time.unscaledTime, wait = 1f / Mathf.Max(0.5f, raised ? mapRateRaised : mapRateLow); mapNext = Mathf.Min(mapNext, now + wait);
+                map.enabled = now >= mapNext; if (map.enabled) mapNext = now + wait;
+            }
             if (match == null) return;
             lift = Mathf.MoveTowards(lift, raised ? 1f : 0f, Time.unscaledDeltaTime / 0.18f);
-            bool mine = !match.autoPlay && !match.Over, free = mine && !raised && Application.isFocused;
+            bool mine = match.Ready && !match.autoPlay && !match.Over, free = mine && !raised && Application.isFocused;
             // with the tablet down the mouse looks around; with it up the mouse points at it
             Cursor.lockState = free ? CursorLockMode.Locked : CursorLockMode.None; Cursor.visible = !free;
             if (commander != null) commander.look = free;
@@ -120,6 +129,14 @@ namespace Beastron.Game
                 white = Texture2D.whiteTexture;
                 label = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 15, fontStyle = FontStyle.Bold, wordWrap = true };
                 big = new GUIStyle(label) { fontSize = 34 }; small = new GUIStyle(label) { fontSize = 12, fontStyle = FontStyle.Normal };
+            }
+            if (!match.Ready)
+            {
+                // the models are drawn once behind this
+                float w = Screen.width, h = Screen.height; Box(new Rect(0f, 0f, w, h), new Color(0.03f, 0.05f, 0.08f, 1f));
+                GUI.Label(new Rect(0f, h / 2f - 70f, w, 50f), "경기 준비 중", big);
+                var line = new Rect(w / 2f - 180f, h / 2f, 360f, 8f); Box(line, new Color(1f, 1f, 1f, 0.12f)); line.width *= match.Loading; Box(line, Glow);
+                return;
             }
             Layout();
 
